@@ -14,7 +14,7 @@ type Renderer = (el: Element) => TemplateResult | typeof nothing;
 /**
  * Track only:
  * - child add/remove or
- * - `disabled` attribute change on an existing child
+ * - `disabled` or `target` attribute change on an existing child
  * ignore other subtree changes
  */
 const isRelevant =
@@ -50,7 +50,7 @@ export class NavItemsController implements ReactiveController {
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: ['disabled'],
+      attributeFilter: ['disabled', 'target'],
     });
     this.#sync();
   }
@@ -66,6 +66,10 @@ export class NavItemsController implements ReactiveController {
     this.#items.forEach((el, index) => {
       const name = slotName(index);
       if (el.slot !== name) el.slot = name;
+      el.setAttribute(
+        'appearance',
+        el.getAttribute('target') === '_blank' ? 'link' : 'filled',
+      );
     });
     this.#host.requestUpdate();
   }
