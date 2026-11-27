@@ -1,7 +1,8 @@
-import { html } from 'lit';
+import { html, unsafeCSS } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
+import styles from './anchor.css?inline';
 import { ButtonBase } from './base';
 
 /**
@@ -30,6 +31,8 @@ import { ButtonBase } from './base';
  */
 @customElement('mh-a')
 export class Anchor extends ButtonBase {
+  static override readonly styles = [...ButtonBase.styles, unsafeCSS(styles)];
+
   @property() href!: string;
 
   /** Tells the browser where to open the link. Only used when `href` is present. */
@@ -40,6 +43,12 @@ export class Anchor extends ButtonBase {
 
   /** Tells the browser to download the linked file as this filename. */
   @property() download?: string;
+
+  /**
+   * Marks the link as an external redirection (leaving the app). Changes its appearance: the label is blue and
+   * underlined, and a nav-list shows another icon instead of the chevron.
+   */
+  @property({ type: Boolean, reflect: true }) external = false;
 
   /** Disables the hyperlink even though not natively supported. */
   @property({ type: Boolean, reflect: true }) disabled = false;
