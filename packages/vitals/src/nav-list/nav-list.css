@@ -76,6 +76,14 @@ li:not(:first-child) ::slotted(mh-nav-group) {
   hyphens: auto;
 }
 
+/** Links that open in a new tab or window leave the app, so they get the look of an external link
+ * (the underline comes from the button's `link` appearance, set by the items controller). */
+::slotted(mh-a[slot^='nav-item-'][target='_blank']:not(.mh-nav-content)) {
+  --mh-button__color-type: var(--mh-color-brand-type);
+  --mh-button__color-type__hover: var(--mh-color-brand-type-loud);
+  --mh-button__color-type__active: var(--mh-color-brand-type-louder);
+}
+
 /**
  * Position the chevron on top of the projected contents, so that they take up the entire width of the li,
  * making the whole thing clickable/focusable.
