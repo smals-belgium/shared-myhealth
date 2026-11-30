@@ -9,6 +9,7 @@ on:
         required: true
         type: choice
         options:
+          - ehealth-iam
           - vitals
           - vitals-ng
 
@@ -42,11 +43,9 @@ jobs:
           git config user.email "mags-team@smals.be"
           git config user.name "SMALS Belgium - MAGS team"
 
-      - name: Bundle project
-        run: npx nx bundle ${{ inputs.project }}
-
-      - name: Verify package
-        run: npx nx run ${{ inputs.project }}:verify-package
+      # Projects without a bundle/verify-package target (e.g. plain vite libraries) are skipped by run-many
+      - name: Bundle project and verify package
+        run: npx nx run-many -t bundle verify-package -p ${{ inputs.project }}
 
       - name: Create release
         run: npx nx release --projects=${{ inputs.project }}

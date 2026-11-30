@@ -8,6 +8,7 @@ on:
         required: true
         type: choice
         options:
+          - ehealth-iam
           - vitals
           - vitals-ng
 
@@ -34,11 +35,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Bundle project
-        run: npx nx bundle ${{ inputs.project }}
-
-      - name: Verify package
-        run: npx nx run ${{ inputs.project }}:verify-package
+      # Projects without a bundle/verify-package target (e.g. plain vite libraries) are skipped by run-many
+      - name: Bundle project and verify package
+        run: npx nx run-many -t bundle verify-package -p ${{ inputs.project }}
 
       - name: Version and publish prerelease
         run: node tools/prerelease.mjs ${{ inputs.project }}
