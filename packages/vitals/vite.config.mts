@@ -5,7 +5,10 @@ import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
 
+import { hoverIOS } from './tools/hover-ios.postcss.mjs';
+
 export default defineConfig(() => ({
+  css: { postcss: { plugins: [hoverIOS] } },
   root: import.meta.dirname,
   cacheDir: '../../node_modules/.vite/packages/vitals',
   plugins: [
