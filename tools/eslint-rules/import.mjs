@@ -81,7 +81,7 @@ export const importPluginConfig = [
   },
   // library barrels: allow as imports as needed
   {
-    files: ['**/index.ts'],
+    files: ['**/index.ts', '**/test.ts'],
     rules: {
       'import/max-dependencies': 'off',
     },

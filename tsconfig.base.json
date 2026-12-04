@@ -94,6 +94,9 @@
       ],
       "@smals-belgium-shared/vitals-ng/nav-menu": [
         "./packages/vitals-ng/src/nav-menu/index.ts"
+      ],
+      "@smals-belgium-shared/ehealth-iam": [
+        "./packages/ehealth-iam/src/index.ts"
       ]
     },
     "noUncheckedSideEffectImports": false,
