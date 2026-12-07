@@ -1,0 +1,35 @@
+{
+  "name": "@smals-belgium-shared/ehealth-iam",
+  "version": "0.0.0",
+  "license": "SEE LICENSE IN ./dist/LICENSE.md",
+  "repository": {
+    "url": "https://github.com/smals-belgium/shared-myhealth"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "jwt-decode": "^4.0.0"
+  },
+  "files": [
+    "dist",
+    "*.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./testing": {
+      "types": "./dist/test.d.ts",
+      "import": "./dist/testing.js",
+      "default": "./dist/testing.js"
+    }
+  }
+}

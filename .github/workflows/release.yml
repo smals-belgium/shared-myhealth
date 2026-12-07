@@ -43,9 +43,9 @@ jobs:
           git config user.email "mags-team@smals.be"
           git config user.name "SMALS Belgium - MAGS team"
 
-      # Projects without a bundle/verify-package target (e.g. plain vite libraries) are skipped by run-many
-      - name: Bundle project and verify package
-        run: npx nx run-many -t bundle verify-package -p ${{ inputs.project }}
+      # Using run-many on a single project: automatically skips targets that are not available
+      - name: Build/bundle project and verify package integrity
+        run: npx nx run-many -t build bundle verify-package -p ${{ inputs.project }}
 
       - name: Create release
         run: npx nx release --projects=${{ inputs.project }}
