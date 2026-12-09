@@ -19,6 +19,9 @@ export const typedConfig = [
       },
     },
     rules: {
+      // already checked by compiler, so adds nothing for TS files; leave it on for JS files
+      'no-redeclare': 'off',
+
       ...configs.strictTypeChecked[configs.strictTypeChecked.length - 1].rules,
       '@typescript-eslint/no-confusing-void-expression': 'off',
     },

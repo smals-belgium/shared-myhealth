@@ -11,6 +11,7 @@ on:
           - ehealth-iam
           - vitals
           - vitals-ng
+          - web-component-integration
 
 permissions:
   contents: read

@@ -1,0 +1,9 @@
+{
+  "name": "web-component-integration",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/web-component-integration/src",
+  "projectType": "library",
+  "tags": ["type:integration"],
+  "// targets": "to see all targets run: nx show project web-component-integration --web",
+  "targets": {}
+}
