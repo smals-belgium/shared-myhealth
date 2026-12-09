@@ -15,6 +15,7 @@ const jsRules = {
   'no-multi-assign': 'off',
   'no-ternary': 'off',
   'no-undefined': 'off',
+  'no-void': 'off',
   'one-var': 'off',
   'sort-keys': 'off',
 };
