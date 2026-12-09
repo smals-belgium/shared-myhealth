@@ -40,26 +40,28 @@ export class CustomWebComponent {}
 
 This will ensure your Angular component behaves as a true web component with proper encapsulation.
 
-## My Health Design Kit
+## Design system
 
-Styling is based on Material Design version 3 with the MyHealth Design Kit on top.
+Styling of your web component must follow the MyHealth design system.
 
-Web components and integrators using the Angular framework are strongly invited to leverage Angular Materials v19+.
+Web components and integrators are strongly encouraged to use [Vitals](../../vitals/README.md), a web-component-based
+UI component library that implements the design system.
 
-The MyHealth Design Kit is intended for building web components that integrate with
+Since Vitals uses pure HTML technologies, it works with any frontend framework that you see fit for the development of
+your MyHealth module. However, we also put at your disposal an Angular wrapper library
+[VitalsNg](../../vitals-ng/README.md), which provides a bit more comfort for using Vitals in an Angular context.
+
+Vitals ans VitalsNg are intended for building web components that integrate with
 [MyHealthBelgium.be](http://myhealthbelgium.be/).
 
-In its current version (version `3.0.2`), the design kit supports only SCSS and Angular.
-It's built to work alongside Angular Material and customizes its styles to match the MyHealth design language.
+If you choose not to use Vitals, you are still required to ensure your components align visually with the
+design system, so they maintain a consistent look and feel with the rest of the MyHealth UI.
 
-If you're not using Angular nor Angular Material, you should still ensure your components align visually with the
-design kit, so they maintain a consistent look and feel with the rest of the MyHealth UI.
-
-[Storybook](https://smals-belgium.github.io/myhealth-storybook-design-kit)
+Have a look at the (StoryBook-like) [Vitals demo page](https://smals-belgium.github.io/shared-myhealth/)
 
 ## CSS variables (–*)
 
-If the MyHealth Design Kit does not meet your styling needs, use CSS variables for any necessary customizations.
+If Vitals does not meet your styling needs, use CSS variables for any necessary customizations.
 CSS variables (or CSS custom properties) are reusable style values that you can update dynamically.
 These powerful properties enhance style maintainability and flexibility, particularly when implementing themes or
 maintaining consistent design elements across your components.
@@ -67,7 +69,7 @@ maintaining consistent design elements across your components.
 Property names beginning with `--`, such as `--example-name`, and function as custom properties that store values
 which can be referenced in other style declarations through the `var()` function.
 
-CSS variables are defined inside a `:root` selector or within any element.
+CSS variables are defined inside a `:root` selector or can be scoped within any element.
 
 ### How to Use It:
 
