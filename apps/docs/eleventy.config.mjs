@@ -28,6 +28,7 @@ export default function (config) {
     'lit-html',
     'lit-element',
     '@lit/reactive-element',
+    '@lit/context',
   ]) {
     config.addPassthroughCopy({
       [path.join(workspaceRoot, 'node_modules', pkg)]: `assets/vendor/${pkg}`,
