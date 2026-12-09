@@ -43,7 +43,7 @@ or it's already available on the client.
 **Client**  
 A document that is already available on the client, i.e. it must no longer be downloaded from a server.
 We need a mime type to tell the host what kind of document is contained in the `content` property.
-If the mime type matches `text/*`, the content can be a simple string.
+If the mime type matches `text/*` or is `image/svg+xml`, the content can be a simple string.
 Otherwise the content is considered binary and can be provided as a Blob or a base64-encoded string.
 
 - `content`: The content of the document in string or blob format. If the document format is binary, the content must
