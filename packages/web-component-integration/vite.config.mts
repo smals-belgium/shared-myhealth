@@ -6,10 +6,11 @@ import dts from 'vite-plugin-dts';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
 
 import pkg from './package.json' with { type: 'json' };
+import { SpecVersion } from './src/manifest/spec-version.js';
 
 export default defineConfig(() => ({
   root: import.meta.dirname,
-  define: { LIB_VERSION: JSON.stringify(pkg.version) },
+  define: { LIB_VERSION: JSON.stringify(SpecVersion.parse(pkg.version)) },
   cacheDir: '../../node_modules/.vite/packages/web-component-integration',
   plugins: [
     dts({
