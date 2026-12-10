@@ -3,8 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "build": "eleventy --config=eleventy.config.mjs",
-    "serve": "eleventy --serve --watch --config=eleventy.config.mjs",
+    "build": "npm run clean && eleventy --config=eleventy.config.mjs && node merge-sites.mjs",
     "clean": "rm -rf dist"
   },
   "nx": {

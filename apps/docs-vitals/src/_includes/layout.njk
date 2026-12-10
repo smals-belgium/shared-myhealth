@@ -1,0 +1,51 @@
+{% extends "base.njk" %}
+{% set siteTitle = "Vitals" %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ '/assets/vitals/theme.css' | url }}"/>
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "{{ '/assets/vendor/lit/index.js' | url }}",
+          "lit/": "{{ '/assets/vendor/lit/' | url }}",
+          "lit-html": "{{ '/assets/vendor/lit-html/lit-html.js' | url }}",
+          "lit-html/": "{{ '/assets/vendor/lit-html/' | url }}",
+          "lit-element": "{{ '/assets/vendor/lit-element/index.js' | url }}",
+          "lit-element/": "{{ '/assets/vendor/lit-element/' | url }}",
+          "@lit/reactive-element": "{{ '/assets/vendor/@lit/reactive-element/reactive-element.js' | url }}",
+          "@lit/reactive-element/": "{{ '/assets/vendor/@lit/reactive-element/' | url }}",
+          "@lit/context": "{{ '/assets/vendor/@lit/context/index.js' | url }}",
+          "@lit/context/": "{{ '/assets/vendor/@lit/context/' | url }}"
+        }
+      }
+    </script>
+    <script type="module" src="{{ '/assets/vitals/index.js' | url }}"></script>
+    <script defer src="{{ '/scripts/docs-controls.js' | url }}"></script>
+{% endblock %}
+
+{% block brand %}
+          <a href="{{ '/' | url }}" aria-label="Vitals docs home">
+            <span class="sidebar-brand-name">Design Kit</span>
+            <span class="sidebar-brand-version">{{ designKit.version }}</span>
+          </a>
+{% endblock %}
+
+{% block nav %}
+          <div class="nav-group">
+            <a href="{{ '/' | url }}" class="nav-item{% if page.url === '/' %} is-active{% endif %}">Introduction</a>
+          </div>
+          <div class="nav-group">
+            <span class="nav-group-label">Components</span>
+            {% for component in components.components %}
+              <a href="{{ ('/components/' + component.slug + '/') | url }}" class="nav-item{% if page.url === '/components/' + component.slug + '/' %} is-active{% endif %}">
+                {{ component.name }}
+              </a>
+            {% endfor %}
+          </div>
+          <div class="nav-group">
+            <span class="nav-group-label">Tokens</span>
+            <a href="{{ '/tokens/color/' | url }}" class="nav-item{% if page.url === '/tokens/color/' %} is-active{% endif %}">
+              Color
+            </a>
+          </div>
+{% endblock %}

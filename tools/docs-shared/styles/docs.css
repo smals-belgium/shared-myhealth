@@ -152,7 +152,8 @@ code {
   color: var(--mh-color-neutral-type-louder);
 }
 
-.nav-item.is-active {
+.nav-item.is-active,
+.nav-item.is-current-site {
   background: var(--mh-color-brand-fill-quieter);
   color: var(--mh-color-brand-fill);
   font-weight: 600;

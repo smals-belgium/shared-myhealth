@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>
+      {% if title %}{{ title }} – {% endif %}{{ siteTitle or "Documentation" }}</title>
+    <link rel="stylesheet" href="{{ '/styles/docs.css' | url }}"/>
+    {% block head %}{% endblock %}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          {% block brand %}
+            <a href="{{ '/' | url }}" aria-label="{{ siteTitle }} home">
+              <span class="sidebar-brand-name">{{ siteTitle }}</span>
+            </a>
+          {% endblock %}
+        </div>
+        <nav aria-label="Documentation">
+          {% block nav %}{% endblock %}
+          <div class="nav-group">
+            <span class="nav-group-label">All documentation</span>
+            <a href="{{ docsRootUrl }}" class="nav-item{% if not docsSlug %} is-active{% endif %}">Overview</a>
+            {% for site in docsSites %}
+              <a href="{{ site.url }}" class="nav-item{% if site.slug === docsSlug %} is-current-site{% endif %}">{{ site.title }}</a>
+            {% endfor %}
+          </div>
+        </nav>
+      </aside>
+      <div class="main-panel">
+        <main id="main-content" tabindex="-1" class="content">
+          {% block content %}{{ content | safe }}{% endblock %}
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

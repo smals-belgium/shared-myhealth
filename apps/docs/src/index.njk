@@ -1,25 +1,19 @@
 ---
 layout: layout.njk
-title: Introduction
+title: Overview
 ---
 
 <div class="page-header">
-  <h1>Design Kit Documentation</h1>
-  <p class="page-subtitle">
-    Auto-generated reference for all components in
-    <code>packages/vitals/src</code>.
-  </p>
-  <p>Generated at: {{ components.generatedAt | formatDate }}</p>
+  <h1>MyHealth Documentation</h1>
+  <p class="page-subtitle">Documentation for every package in the shared MyHealth repository.</p>
 </div>
-<section aria-labelledby="components-heading">
-  <h2 id="components-heading">Components</h2>
+<section aria-labelledby="sites-heading">
+  <h2 id="sites-heading">Packages</h2>
   <div class="component-list">
-    {% for component in components.components %}
-      <a href="{{ ('/components/' + component.slug + '/') | url }}" class="component-entry">
-        <span class="component-entry-name">{{ component.name }}</span>
-        {% if component.tags.length %}
-          <span class="component-entry-tags">{{ component.tags | join(', ') }}</span>
-        {% endif %}
+    {% for site in docsSites %}
+      <a href="{{ site.url }}" class="component-entry">
+        <span class="component-entry-name">{{ site.title }}</span>
+        <span class="component-entry-tags">{{ site.description }}</span>
       </a>
     {% endfor %}
   </div>
