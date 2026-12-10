@@ -7,9 +7,8 @@ export default [
   // revert back from strict for now
   { ...jsTsConfig[0], rules: setLevel('warn', jsTsConfig[0].rules) },
   {
-    files: ['**/_data/*.mjs'],
+    files: ['**/eleventy.config.mjs'],
     rules: {
-      // Eleventy convention-based imports
       'import/no-default-export': 'off',
     },
   },

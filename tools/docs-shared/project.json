@@ -1,0 +1,8 @@
+{
+  "name": "docs-shared",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "tools/docs-shared",
+  "projectType": "library",
+  "tags": ["type:tool", "scope:docs"],
+  "targets": {}
+}
