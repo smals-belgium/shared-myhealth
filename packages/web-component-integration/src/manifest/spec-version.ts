@@ -47,3 +47,25 @@ export type SpecVersion = {
    */
   patch: number;
 };
+
+const int = (number: string) => Number.parseInt(number, 10);
+
+/**
+ * Convert a semver string (e.g. `6.0.1`) into a `SpecVersion`.
+ * Pre-release and build suffixes (e.g. `-pre.0`) are not part of the spec version and are dropped.
+ * Throws if the string is not a valid semver version.
+ */
+const parse = (version: string): SpecVersion => {
+  const match =
+    /^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)(?:[-+].*)?$/u.exec(version);
+  if (!match?.groups) throw new Error(`Invalid semver version: "${version}"`);
+
+  const { major, minor, patch } = match.groups;
+  return { major: int(major), minor: int(minor), patch: int(patch) };
+};
+
+/** Convert a `SpecVersion` into a `major.minor.patch` string. */
+const stringify = ({ major, minor, patch }: SpecVersion): string =>
+  [major, minor, patch].join('.');
+
+export const SpecVersion = { parse, stringify };
