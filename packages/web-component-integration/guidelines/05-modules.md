@@ -17,10 +17,11 @@ A module must export
 - a module manifest
 - a bootstrap function
 
-```ts
-// index.ts
-
-import type { MyHealthModuleBootstrap, MyHealthModuleManifest } from '@smals-belgium/myhealth-wc-integration';
+```ts title="index.ts"
+import type {
+  MyHealthModuleBootstrap,
+  MyHealthModuleManifest,
+} from '@smals-belgium-shared/web-component-integration';
 
 export const manifest: MyHealthModuleManifest = { ... };
 export const bootstrap: MyHealthModuleBootstrap = config => { ... };
@@ -43,8 +44,8 @@ More on the concept of prefetching in the [chapter dedicated this topic](./06-da
 
 How you deal with the provided settings and services is entirely up to you and may depend on your framework of choice.
 
-```ts
-import type { MyHealthModuleBootstrap } from '@smals-belgium/myhealth-wc-integration';
+```ts title="index.ts"
+import type { MyHealthModuleBootstrap } from '@smals-belgium-shared/web-component-integration';
 import { hostSettings, hostServices } from './host';
 import { MyComponent } from './my-component';
 
@@ -62,8 +63,8 @@ Also do not forget that all web components receive the [host settings](./02-host
 more convenient for you to use those and ignore these bootstrap parameters altogether.
 
 ```ts
-import type { WebComponentAttribute, MyHealthModuleBootstrap } from '@smals-belgium/myhealth-wc-integration';
-import { WebComponentElement } from '@smals-belgium/myhealth-wc-integration';
+import type { WebComponentAttribute, MyHealthModuleBootstrap } from '@smals-belgium-shared/web-component-integration';
+import { WebComponentElement } from '@smals-belgium-shared/web-component-integration';
 
 class MyComponent extends WebComponentElement {
   constructor() {
@@ -71,7 +72,9 @@ class MyComponent extends WebComponentElement {
   }
 
   attributeChangedCallback(name: WebComponentAttribute) {
-    if (name === 'user-language') console.log(`I will deal with the new user language "${this.userLanguage}" here`);
+    if (name === 'user-language') {
+      console.log(`I will deal with the new user language "${this.userLanguage}" here`);
+    }
   }
 }
 
@@ -85,12 +88,12 @@ export const bootstrap: MyHealthModuleBootstrap = () => {
 If you use Angular as a framework, you probably want to register these artifacts in the application's
 [providers](https://angular.dev/guide/di/dependency-injection-providers) at this point.
 
-```ts
+```ts title="main.ts"
 import { createCustomElement } from '@angular/elements';
 import { createApplication } from '@angular/platform-browser';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 
-import type { MyHealthModuleBootstrap } from '@smals-belgium/myhealth-wc-integration';
+import type { MyHealthModuleBootstrap } from '@smals-belgium-shared/web-component-integration';
 
 import { HostEvents } from './host'; // this is just an injection token
 import { MyComponent } from './my-component';
@@ -106,7 +109,7 @@ export const bootstrap: MyHealthModuleBootstrap = ({ services }) => {
 
 This way you can use dependency injection to access these artifacts anywhere in your web component module / Angular app.
 
-```ts
+```ts title="language.service.ts"
 @Injectable({ providedIn: 'root' })
 export class LanguageService {
   readonly #eventSub = fromEvent<SettingsChangeEvent>(inject(HostEvents), 'settings-change')

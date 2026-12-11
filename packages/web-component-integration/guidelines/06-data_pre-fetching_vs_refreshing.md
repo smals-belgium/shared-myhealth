@@ -34,7 +34,7 @@ const preFetch = () =>
 Or more realistically, including module bootstrap:
 
 ```ts
-import type { MyHealthModuleBootstrap } from '@smals-belgium/myhealth-wc-integration';
+import type { MyHealthModuleBootstrap } from '@smals-belgium-shared/web-component-integration';
 
 const bootstrap: MyHealthModuleBootstrap = ({ services }) =>
   services
@@ -73,7 +73,7 @@ The [base web component](./04-component_base_class.md) already handles this case
 If you must roll your own:
 
 ```ts
-import { type RefreshEvent, refreshEvent } from '@smals-belgium/myhealth-wc-integration';
+import { type RefreshEvent, refreshEvent } from '@smals-belgium-shared/web-component-integration';
 
 export class MyWebComponent {
   connectedCallback() {

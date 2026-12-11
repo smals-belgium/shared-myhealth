@@ -146,7 +146,7 @@ Use ESlint to assist with discovery of accessibility issues.
 This can be used in your IDE while coding and at build time as a CI quality gate.  
 Example configuration for an Angular module.
 
-```json
+```json title=".eslintrc.json"
 {
   "overrides": [
     {

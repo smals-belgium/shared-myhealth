@@ -24,7 +24,7 @@ export const shareEvent = (detail: ShareEventDetail) =>
  *
  * @example
  * ```ts
- * import { shareEvent } from '@smals-belgium/myhealth-wc-integration';
+ * import { shareEvent } from '@smals-belgium-shared/web-component-integration';
  *
  * export class MyWebComponent {
  *   onButtonClick() {

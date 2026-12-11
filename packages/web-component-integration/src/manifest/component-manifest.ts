@@ -14,7 +14,7 @@ import type { selectEventType } from '../event/select.event.js';
  *
  * @example
  * ```ts
- * import type { MyHealthComponentManifest } from '@smals-belgium/myhealth-wc-integration';
+ * import type { MyHealthComponentManifest } from '@smals-belgium-shared/web-component-integration';
  *
  * export const manifest: MyHealthComponentManifest = {
  *   tagName: 'my-component',

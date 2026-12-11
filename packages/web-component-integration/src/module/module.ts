@@ -25,7 +25,7 @@ import type { MyHealthModuleBootstrap } from './module-bootstrap.js';
  * ```ts
  * // index.ts
  *
- * import type { MyHealthModuleBootstrap, MyHealthModuleManifest } from '@smals-belgium/myhealth-wc-integration';
+ * import type { MyHealthModuleBootstrap, MyHealthModuleManifest } from '@smals-belgium-shared/web-component-integration';
  *
  * export const manifest: MyHealthModuleManifest = { ... };
  * export const bootstrap: MyHealthModuleBootstrap = config => { ... };

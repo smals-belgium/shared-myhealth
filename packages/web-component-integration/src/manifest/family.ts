@@ -24,7 +24,7 @@
  *
  * @example
  * ```ts
- * import { family } from '@smals-belgium/myhealth-wc-integration';
+ * import { family } from '@smals-belgium-shared/web-component-integration';
  *
  * const myFamily = family('my-family');
  * ```

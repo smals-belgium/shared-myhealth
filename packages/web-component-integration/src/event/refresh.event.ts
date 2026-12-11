@@ -25,7 +25,7 @@ export const refreshEvent = (detail: RefreshEventDetail) =>
  *
  * @example
  * ```ts
- * import { WebComponentElement } from '@smals-belgium/myhealth-wc-integration';
+ * import { WebComponentElement } from '@smals-belgium-shared/web-component-integration';
  *
  * export class MyWebComponent extends WebComponentElement {
  *
@@ -40,7 +40,7 @@ export const refreshEvent = (detail: RefreshEventDetail) =>
  *
  * @example
  * ```ts
- * import { type RefreshEvent, refreshEvent } from '@smals-belgium/myhealth-wc-integration';
+ * import { type RefreshEvent, refreshEvent } from '@smals-belgium-shared/web-component-integration';
  *
  * export class MyWebComponent {
  *

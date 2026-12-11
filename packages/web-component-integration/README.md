@@ -30,7 +30,7 @@ It uses the [pre-fetch](./guidelines/06-data_pre-fetching_vs_refreshing.md) to l
 is displayed, and stores the data in the "cache service" provided by the host application.
 
 ```ts
-import { MyHealthModuleBootstrap, family, MyHealthModuleManifest, openEventType } from '@smals-belgium/myhealth-wc-integration';
+import { MyHealthModuleBootstrap, family, MyHealthModuleManifest, openEventType } from '@smals-belgium-shared/web-component-integration';
 
 import { hostServices } from './host';
 import { getEmployees } from './employee.api';

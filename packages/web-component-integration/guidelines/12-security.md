@@ -36,7 +36,7 @@ For security and consistency, direct access to the device's local storage is **n
 - **Do not access device storage directly:** Direct interaction with mobile storage is prohibited for security and
   consistency reasons.
 - **Use only:** the provided get, set, and remove methods exposed via the
-  [MyHealth - Web Component Integration](https://www.npmjs.com/package/@smals-belgium/myhealth-wc-integration).
+  [MyHealth - Web Component Integration](https://www.npmjs.com/package/@smals-belgium-shared/web-component-integration).
   These operations are exposed through the `services` provided in the [bootstrap](./05-modules.md#bootstrapping)
   function and are the **only approved way** to interact with storage.
 

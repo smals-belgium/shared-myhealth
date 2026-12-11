@@ -28,7 +28,7 @@ This allows the host to construct the appropriate navigation path or state.
 
 Vanilla web component:
 
-```js
+```js title="Vanilla web component"
 export class MedicationOverviewComponent {
   onButtonClick(id: string): void {
     this.dispatchEvent(new CustomEvent('selectMedication', { id }));
@@ -38,7 +38,7 @@ export class MedicationOverviewComponent {
 
 equivalent in Angular:
 
-```ts
+```ts title="Angular"
 export class MedicationOverviewComponent {
   readonly selectMedication = output<string>();
 

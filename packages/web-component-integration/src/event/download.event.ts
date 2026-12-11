@@ -12,7 +12,7 @@ export const downloadEvent = (detail: DocumentEventDetail) =>
  *
  * @example
  * ```ts
- * import { downloadEvent } from '@smals-belgium/myhealth-wc-integration';
+ * import { downloadEvent } from '@smals-belgium-shared/web-component-integration';
  *
  * export class MyWebComponent {
  *   onButtonClick() {

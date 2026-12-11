@@ -11,7 +11,7 @@ provided in the integration library that will give you a default implementation 
 - Provides an easy-to use interface for the refresh mechanism.
 
 ```ts
-import { WebComponentAttribute, WebComponentElement } from '@smals-belgium/myhealth-wc-integration';
+import { WebComponentAttribute, WebComponentElement } from '@smals-belgium-shared/web-component-integration';
 
 export class MyWebComponent extends WebComponentElement {
   constructor() {
@@ -25,7 +25,9 @@ export class MyWebComponent extends WebComponentElement {
       .then(user => (this.shadowRoot?.querySelector('.user-name').textContent = user.name));
 
   attributeChangedCallback(name: WebComponentAttribute, previous: string, current: string) {
-    if (name === 'user-language') console.log(`User language changed from ${previous} to ${current}`);
+    if (name === 'user-language') {
+      console.log(`User language changed from ${previous} to ${current}`);
+    }
   }
 }
 ```
@@ -37,7 +39,7 @@ https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_ele
 Don't forget that HTML `attribute` values are always strings, even if you pass other primitives into them.  
 So to avoid surprises, better read the value from the property getters.
 
-```ts
+```ts title="Read the property getter"
   attributeChangedCallback(name: WebComponentAttribute) {
     if (name === 'crash-reporting-enabled') {
       if (this.crashReportingEnabled) console.log('Crash reporting was enabled');
@@ -47,7 +49,7 @@ So to avoid surprises, better read the value from the property getters.
 
 Don't do
 
-```ts
+```ts title="Don't read the raw attribute value"
   attributeChangedCallback(name, _, current) {
     if (name === 'crash-reporting-enabled') {
       if (current) console.log('Crash reporting was enabled');

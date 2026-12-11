@@ -46,7 +46,7 @@ export const settingsChangeEvent = (detail: SettingsChangeEventDetail) =>
  *
  * @example
  * ```ts
- * import type { MyHealthModuleBootstrap } from '@smals-belgium/myhealth-wc-integration';
+ * import type { MyHealthModuleBootstrap } from '@smals-belgium-shared/web-component-integration';
  *
  * export const bootstrap: MyHealthModuleBootstrap =
  *   ({ events }) => events.addEventListener('settings-change', event => {
