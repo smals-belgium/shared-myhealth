@@ -21,7 +21,7 @@ export const openEvent = <P extends Props = Props>(
  *
  * @example
  * ```ts
- * import { openEvent } from '@smals-belgium/myhealth-wc-integration';
+ * import { openEvent } from '@smals-belgium-shared/web-component-integration';
  *
  * export class MyWebComponent {
  *   onButtonClick() {
@@ -32,7 +32,7 @@ export const openEvent = <P extends Props = Props>(
  *
  * It has an optional property `props` that allows you to pass additional information into the web component's properties.
  * ```ts
- * import { openEvent } from '@smals-belgium/myhealth-wc-integration';
+ * import { openEvent } from '@smals-belgium-shared/web-component-integration';
  *
  * export class MyWebComponent {
  *   onButtonClick() {

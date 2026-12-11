@@ -21,7 +21,7 @@ export const selectEvent = <T extends string>(detail: SelectEventDetail<T>) =>
  *
  * @example
  * ```ts
- * import { selectEvent } from '@smals-belgium/myhealth-wc-integration';
+ * import { selectEvent } from '@smals-belgium-shared/web-component-integration';
  *
  * export class MyWebComponent {
  *   onButtonClick() {

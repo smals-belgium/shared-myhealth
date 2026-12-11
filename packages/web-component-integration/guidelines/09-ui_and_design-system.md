@@ -26,7 +26,7 @@ component's appearance and prevents external JavaScript from directly accessing 
 
 ### How to Use It in an Angular component
 
-```ts
+```ts title="custom-web-component.ts"
 import { Component, ViewEncapsulation } from '@angular/core';
 
 @Component({
@@ -87,7 +87,7 @@ CSS variables are defined inside a `:root` selector or can be scoped within any 
 
 To use a CSS variable, you use the `var()` function.
 
-```css
+```css title="Using a variable with a fallback"
 action-row {
   gap: var(--mh-sys-gap, 1rem);
   button {
@@ -100,7 +100,7 @@ action-row {
 
 To use a CSS variable, you use the `var()` function.
 
-```css
+```css title="Overriding a variable as integrator"
 html {
   --mh-sys-gap: 15px;
   --mh-sys-padding-xs: 18px;
@@ -190,7 +190,7 @@ If you're using Material Symbols outlined, the `slot` is not required.
 
 ### How to implement It:
 
-```html
+```html title="Component implementation"
 <button
   mat-icon-button
   disabled
@@ -207,7 +207,7 @@ If you're using Material Symbols outlined, the `slot` is not required.
 
 ### How to use it as an integrator:
 
-```html
+```html title="Integrator usage"
 <poc-web-component pink>
   <mat-icon slot="open_in_new">open_in_new</mat-icon>
 </poc-web-component>
@@ -240,7 +240,7 @@ When implementing parts, follow these guidelines:
 
 ### How to implement It:
 
-```html
+```html title="Component implementation"
 <button
   mat-icon-button
   part="submit-button"
@@ -251,7 +251,7 @@ When implementing parts, follow these guidelines:
 
 How to use it as an integrator:
 
-```css
+```css title="Integrator styling"
 custom-component::part(submit-button) {
   background-color: blue;
   border-radius: 8px;

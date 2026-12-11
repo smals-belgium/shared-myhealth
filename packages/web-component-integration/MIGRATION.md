@@ -7,7 +7,7 @@
 The 'scope' of the package name has changed from `@smals-belgium` to `@smals-belgium-shared`,
 so make sure to replace the package entirely. You will not be able to upgrade the existing one.
 
-```shell
+```shell title="Terminal"
 $ npm uninstall @smals-belgium/myhealth-wc-integration
 $ npm install @smals-belgium-shared/web-component-integration
 ```

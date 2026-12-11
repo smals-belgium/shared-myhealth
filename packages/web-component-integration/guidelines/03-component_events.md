@@ -99,7 +99,7 @@ user to expose sensitive data to others.
 Request the host application to download a document.
 
 ```ts
-import { downloadEvent } from '@smals-belgium/myhealth-wc-integration';
+import { downloadEvent } from '@smals-belgium-shared/web-component-integration';
 
 export class MyWebComponent {
   onButtonClick() {
@@ -119,7 +119,7 @@ export class MyWebComponent {
 Request the host application to display the component provided in the event detail.
 
 ```ts
-import { openEvent } from '@smals-belgium/myhealth-wc-integration';
+import { openEvent } from '@smals-belgium-shared/web-component-integration';
 
 export class MyWebComponent {
   onButtonClick() {
@@ -131,7 +131,7 @@ export class MyWebComponent {
 It has an optional property `props` that allows you to pass additional information into the web component's properties.
 
 ```ts
-import { openEvent } from '@smals-belgium/myhealth-wc-integration';
+import { openEvent } from '@smals-belgium-shared/web-component-integration';
 
 export class MyWebComponent {
   onButtonClick() {
@@ -157,7 +157,7 @@ to pass information from one component to another.
 Request the host application to print a document.
 
 ```ts
-import { printEvent } from '@smals-belgium/myhealth-wc-integration';
+import { printEvent } from '@smals-belgium-shared/web-component-integration';
 
 export class MyWebComponent {
   onButtonClick() {
@@ -189,7 +189,7 @@ in the [component manifest](./07-manifest.md).
 Extending from the base `WebComponentElement` class will automatically take care of this.
 
 ```ts
-import { WebComponentElement } from '@smals-belgium/myhealth-wc-integration';
+import { WebComponentElement } from '@smals-belgium-shared/web-component-integration';
 
 export class MyWebComponent extends WebComponentElement {
   protected override readonly refreshData = () =>
@@ -202,7 +202,7 @@ export class MyWebComponent extends WebComponentElement {
 For manual implementation, use the factory function to create the event.
 
 ```ts
-import { type RefreshEvent, refreshEvent } from '@smals-belgium/myhealth-wc-integration';
+import { type RefreshEvent, refreshEvent } from '@smals-belgium-shared/web-component-integration';
 
 export class MyWebComponent {
   connectedCallback() {
@@ -233,7 +233,7 @@ If the only purpose of the event is to display a component for the item with the
 that expected behaviour thoroughly.
 
 ```ts
-import { selectEvent } from '@smals-belgium/myhealth-wc-integration';
+import { selectEvent } from '@smals-belgium-shared/web-component-integration';
 
 export class MyWebComponent {
   onButtonClick() {
@@ -255,7 +255,7 @@ Request the host application to share a document.
 a host application may still decide to ignore this event for security reasons.
 
 ```ts
-import { shareEvent } from '@smals-belgium/myhealth-wc-integration';
+import { shareEvent } from '@smals-belgium-shared/web-component-integration';
 
 export class MyWebComponent {
   onButtonClick() {
@@ -284,7 +284,7 @@ a host application may still decide to ignore requested actions for security rea
 For example: the MAGS mobile app will never display a "share" button, but other host apps may have less strict rules.
 
 ```ts
-import { viewEvent } from '@smals-belgium/myhealth-wc-integration';
+import { viewEvent } from '@smals-belgium-shared/web-component-integration';
 
 export class MyWebComponent {
   onButtonClick() {
@@ -312,7 +312,7 @@ So the following points need to be considered when creating custom events:
 - avoid `type` name clashes with built-in events
 - document what is expected of the host application
 
-```js
+```js title="Custom event (not recommended)"
 export class MedicationOverviewComponent {
   onButtonClick(id: string): void {
     this.dispatchEvent(new CustomEvent('selectMedication', { id }));
@@ -322,8 +322,8 @@ export class MedicationOverviewComponent {
 
 Note that the above example is a bad one, because it can perfectly be handled through the built-in `OpenEvent`.
 
-```ts
-import { openEvent } from '@smals-belgium/myhealth-wc-integration';
+```ts title="Built-in open event (preferred)"
+import { openEvent } from '@smals-belgium-shared/web-component-integration';
 
 export class MyWebComponent {
   onButtonClick(id: string) {

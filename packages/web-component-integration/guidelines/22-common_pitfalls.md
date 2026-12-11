@@ -49,7 +49,7 @@ _properties_. But this means that some type coercion may be in order.
 
 A potential approach for vanilla HTML/JS that mirrors an _attribute_ to a _property_ and coerces the type of the value:
 
-```js
+```js title="Vanilla JS: attribute to property"
 class MyComp extends HTMLElement {
   get myBoolean() {
     return this.getAttribute('my-boolean') !== 'false';
@@ -66,7 +66,7 @@ In Angular elements, _attributes_ are automatically mapped to input _properties_
 more modern `input` signals both work. **But the type coercion is still your responsibility!**  
 You can use coercion functions available in `@angular/core`.
 
-```ts
+```ts title="Angular: booleanAttribute"
 import { booleanAttribute, Component, input } from '@angular/core'
 
 @Component({ ... })
@@ -98,7 +98,7 @@ instead of the above native hooks.
 Observed attributes must be registered by setting the `static observedAttributes` member.  
 Any value change to an attribute in this list will then trigger the `attributeChangedCallback` hook.
 
-```js
+```js title="Vanilla JS: observedAttributes"
 class MyComp extends HTMLElement {
   static observedAttributes = ['my-boolean'];
 
@@ -114,7 +114,7 @@ corresponding input.
 
 Bearing in mind that Angular groups simultaneous changes, the equivalent to the above vanilla JS code would be
 
-```ts
+```ts title="Angular: ngOnChanges"
 class MyComp implements OnChanges {
   readonly myBoolean = input(false, { transform: booleanAttribute });
 
@@ -147,7 +147,7 @@ This usually consists of
 
 #### Vanilla HTML/JS
 
-```js
+```js title="Vanilla JS"
 theButton.setAttribute('tabindex', '0');
 theButton.addEventListener('click', navigateOnHost);
 theButton.addEventListener('keydown', event => {
@@ -157,7 +157,7 @@ theButton.addEventListener('keydown', event => {
 
 #### Angular
 
-```html
+```html title="Angular"
 <button
   type="button"
   tabindex="0"
@@ -187,7 +187,7 @@ the root web component and
 - prevents the default behaviour on click and replaces it with dispatching a custom event on the web component
   For example you may have a list of users with links to details as `<a data-component="userDetail">{{ user.name }}</a>`.
 
-```js
+```js title="Vanilla JS: delegated links"
 rootComponent
   .querySelectorAll('a[data-component]')
   .forEach(a => {
@@ -206,7 +206,7 @@ Below is a very simple implementation of a directive that allows the usage of an
 other web component. For example you may have a list of users with links to details as
 `<a component="userDetail">{{ user.name }}</a>`.
 
-```ts
+```ts title="Angular: directive"
 @Directive({
   selector: 'a[component]',
   host: {

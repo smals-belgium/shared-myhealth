@@ -6,14 +6,14 @@
  * @description
  * Host applications are expected to validate the version value provided in the web component module manifest.
  *
- * The "version" defined in the "@smals-belgium/myhealth-wc-integration" library provides
+ * The "version" defined in the "@smals-belgium-shared/web-component-integration" library provides
  * the current spec version and should be used by both the host app and integrated web components.
  *
  * The value needs only to be checked at host startup. It will never change at runtime.
  *
  * @example
  * ```ts
- * import type { SpecVersion } from '@smals-belgium/myhealth-wc-integration';
+ * import type { SpecVersion } from '@smals-belgium-shared/web-component-integration';
  *
  * const version: SpecVersion = {
  *   major: 5,

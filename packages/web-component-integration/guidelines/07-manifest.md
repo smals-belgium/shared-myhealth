@@ -13,8 +13,8 @@ A module must also declare which version of the spec it is using.
 
 So, a minimal module manifest looks like this
 
-```ts
-import { type MyHealthModuleManifest, family } from '@smals-belgium/myhealth-wc-integration';
+```ts title="module.manifest.ts"
+import { type MyHealthModuleManifest, family } from '@smals-belgium-shared/web-component-integration';
 import { entryComponentManifest } from './entry-component.ts';
 
 export const manifest: MyHealthModuleManifest = {
@@ -30,8 +30,8 @@ In other words: it is the component that will be shown to the user when they fir
 
 For example:
 
-```ts
-import { type MyHealthModuleManifest, family } from '@smals-belgium/myhealth-wc-integration';
+```ts title="module.manifest.ts"
+import { type MyHealthModuleManifest, family } from '@smals-belgium-shared/web-component-integration';
 import { listComponentManifest } from './list-component.ts';
 import { detailComponentManifest } from './detail-component.ts';
 
@@ -58,13 +58,13 @@ Have a look at the [source code](../src//manifest/module-manifest.ts)
 
 Host applications are expected to validate the version value provided in the web component module manifest.
 
-The "version" defined in the "@smals-belgium/myhealth-wc-integration" library provides
+The "version" defined in the "@smals-belgium-shared/web-component-integration" library provides
 the current spec version and should be used by both the host app and integrated web components.
 
 The value needs only to be checked at host startup. It will never change at runtime.
 
 ```ts
-import type { SpecVersion } from '@smals-belgium/myhealth-wc-integration';
+import type { SpecVersion } from '@smals-belgium-shared/web-component-integration';
 
 export const version: SpecVersion = {
   major: 5,
@@ -86,7 +86,7 @@ to a `Family`.
 Cast or use the factory function to create the type.
 
 ```ts
-import { family } from '@smals-belgium/myhealth-wc-integration';
+import { family } from '@smals-belgium-shared/web-component-integration';
 
 const myFamily = family('my-family');
 ```
@@ -122,7 +122,7 @@ Common service names include:
 
 Example usage:
 
-```ts
+```ts title="module.manifest.ts"
 export const manifest: MyHealthModuleManifest = {
   specVersion: { major: 5, minor: 0, patch: 0 },
   family: family('medical-records'),
@@ -141,8 +141,8 @@ This manifest is machine-readable documentation of the components that are avail
 - it reduces the need for manual/human-readable documentation
 - it allows for the host app to know less about the component's internals
 
-```ts
-import type { MyHealthComponentManifest } from '@smals-belgium/myhealth-wc-integration';
+```ts title="component.manifest.ts"
+import type { MyHealthComponentManifest } from '@smals-belgium-shared/web-component-integration';
 
 export const manifest: MyHealthComponentManifest = {
   tagName: 'my-component',

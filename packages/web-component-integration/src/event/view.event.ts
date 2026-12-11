@@ -35,7 +35,7 @@ export const viewEvent = (detail: ViewEventDetail) =>
  *
  * @example
  * ```ts
- * import { viewEvent } from '@smals-belgium/myhealth-wc-integration';
+ * import { viewEvent } from '@smals-belgium-shared/web-component-integration';
  *
  * export class MyWebComponent {
  *   onButtonClick() {

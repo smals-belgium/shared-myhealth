@@ -1,7 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { fromHighlighter } from '@shikijs/markdown-it';
 import MarkdownIt from 'markdown-it';
+import { createHighlighter } from 'shiki';
+
+import { myhealthTheme } from './shiki-theme.mjs';
 
 const REPO_BLOB_URL =
   'https://github.com/smals-belgium/shared-myhealth/blob/main';
@@ -34,7 +38,11 @@ function stripOrderPrefix(name) {
  *   file name and `title` to the first heading; the section groups pages in the navigation.
  * @returns {Array<{title: string, section: string, permalink: string, output: string, url: string, html: string, source: string, sourceUrl: string}>}
  */
-export function loadMarkdownPages({ packageDir, files, downloads = [] }) {
+export async function loadMarkdownPages({ packageDir, files, downloads = [] }) {
+  const highlighter = await createHighlighter({
+    themes: [myhealthTheme],
+    langs: ['ts', 'js', 'html', 'css', 'json', 'shell'],
+  });
   const downloadable = new Set(downloads.map(f => path.join(packageDir, f)));
   const entries = files.map(entry => {
     const absolute = path.join(packageDir, entry.file);
@@ -48,6 +56,27 @@ export function loadMarkdownPages({ packageDir, files, downloads = [] }) {
 
   return entries.map(entry => {
     const md = new MarkdownIt({ html: true, linkify: true });
+    md.use(
+      fromHighlighter(highlighter, {
+        theme: 'myhealth-light',
+        fallbackLanguage: 'text',
+      }),
+    );
+
+    // ```ts title="index.ts" renders the title as a card header.
+    const renderFence = md.renderer.rules.fence;
+    md.renderer.rules.fence = (tokens, idx, options, env, self) => {
+      const html = renderFence(tokens, idx, options, env, self);
+      const title = /\btitle=(?:"([^"]*)"|'([^']*)')/.exec(tokens[idx].info);
+      const text = title?.[1] ?? title?.[2];
+      return text
+        ? `<figure class="code-block">\n<figcaption>${md.utils.escapeHtml(text)}</figcaption>\n${html}</figure>\n`
+        : html;
+    };
+
+    // Scrollable wrapper so wide tables don't overflow the content column.
+    md.renderer.rules.table_open = () => '<div class="table-wrap">\n<table>\n';
+    md.renderer.rules.table_close = () => '</table>\n</div>\n';
 
     md.core.ruler.push('heading-ids', state => {
       const used = new Set();
@@ -58,6 +87,11 @@ export function loadMarkdownPages({ packageDir, files, downloads = [] }) {
           id = `${slugify(state.tokens[i + 1].content)}-${n}`;
         used.add(id);
         token.attrSet('id', id);
+
+        const inline = state.tokens[i + 1];
+        const anchor = new state.Token('html_inline', '', 0);
+        anchor.content = `<a class="heading-anchor" href="#${id}" aria-label="Link to section: ${md.utils.escapeHtml(inline.content)}"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5a3 3 0 0 0 4.2 0l2-2a3 3 0 0 0-4.2-4.2l-.7.7"/><path d="M9.5 6.5a3 3 0 0 0-4.2 0l-2 2a3 3 0 0 0 4.2 4.2l.7-.7"/></svg></a>`;
+        inline.children.push(anchor);
       });
     });
 

@@ -26,7 +26,7 @@ export const printEvent = (detail: PrintEventDetail) =>
  *
  * @example
  * ```ts
- * import { printEvent } from '@smals-belgium/myhealth-wc-integration';
+ * import { printEvent } from '@smals-belgium-shared/web-component-integration';
  *
  * export class MyWebComponent {
  *   onButtonClick() {

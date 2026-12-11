@@ -13,8 +13,15 @@
 
 html,
 body {
-  height: 100%;
   margin: 0;
+}
+
+html {
+  scroll-padding-top: calc(var(--docs-header-height) + 1rem);
+}
+
+body {
+  min-height: 100dvh;
 }
 
 body {
@@ -48,6 +55,128 @@ code {
   border-radius: 3px;
   padding: 0.1rem 0.35rem;
   font-size: 0.85em;
+}
+
+/* ── Markdown content ─────────────────────────────────────────────── */
+
+.markdown-body h2 {
+  margin: 3rem 0 1.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--mh-color-brand-fill-quiet);
+  font-size: 1.5rem;
+  color: var(--mh-color-brand-fill-loud, var(--mh-color-brand-fill));
+}
+
+.heading-anchor {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-left: 0.5rem;
+  padding: 0.125rem;
+  border-radius: 4px;
+  color: var(--mh-color-brand-fill);
+  opacity: 0;
+  transition: opacity var(--mh-transition-fast) var(--mh-transition-easing);
+}
+
+:is(h1, h2, h3, h4, h5, h6):hover > .heading-anchor,
+.heading-anchor:focus-visible {
+  opacity: 1;
+}
+
+.heading-anchor:focus-visible {
+  outline: 2px solid var(--mh-color-brand-fill);
+}
+
+@media (hover: none) {
+  .heading-anchor {
+    opacity: 1;
+  }
+}
+
+.markdown-body h3 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.125rem;
+}
+
+.markdown-body h4 {
+  margin: 1.5rem 0 0.5rem;
+}
+
+.markdown-body .code-block {
+  margin: 0 0 1.5rem;
+}
+
+.markdown-body .code-block figcaption {
+  padding: 0.5rem 1.25rem;
+  background: var(--mh-color-brand-fill-quieter);
+  border: 1px solid var(--mh-color-brand-fill-quiet);
+  border-left: 4px solid var(--mh-color-brand-fill);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--mh-color-neutral-type-loud);
+}
+
+.markdown-body .code-block pre.shiki {
+  margin: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.markdown-body pre.shiki {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  border: 1px solid var(--mh-color-brand-fill-quiet);
+  border-left: 4px solid var(--mh-color-brand-fill);
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.markdown-body pre.shiki code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+}
+
+.markdown-body .table-wrap {
+  max-width: 100%;
+  margin: 0 0 1.5rem;
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid var(--mh-color-neutral-border-quieter);
+  border-radius: 8px;
+}
+
+.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.markdown-body th {
+  padding: 0.75rem 1rem;
+  background: var(--mh-color-brand-fill-quieter);
+  font-weight: 600;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.markdown-body td {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--mh-color-neutral-border-quieter);
+  vertical-align: top;
+}
+
+.markdown-body tbody tr:hover td {
+  background: var(--mh-color-brand-fill-quieter);
+}
+
+.markdown-body > .page-header + h2 {
+  margin-top: 2rem;
 }
 
 /* ── Skip link ────────────────────────────────────────────────────── */

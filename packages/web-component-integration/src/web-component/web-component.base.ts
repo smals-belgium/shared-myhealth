@@ -40,7 +40,7 @@ const noopRefreshData = (): Promise<unknown> => Promise.resolve();
  *
  * @example
  * ```ts
- * import { WebComponentElement } from '@smals-belgium/myhealth-wc-integration';
+ * import { WebComponentElement } from '@smals-belgium-shared/web-component-integration';
  *
  * export class MyWebComponent extends WebComponentElement {
  *

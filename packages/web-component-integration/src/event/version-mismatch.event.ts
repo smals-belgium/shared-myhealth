@@ -27,7 +27,7 @@ export const versionMismatchEvent = (detail: VersionMismatchEventDetail) =>
  *
  * @example
  * ```ts
- * import type { MyHealthModuleBootstrap } from '@smals-belgium/myhealth-wc-integration';
+ * import type { MyHealthModuleBootstrap } from '@smals-belgium-shared/web-component-integration';
  * import { logger } from './logger.js';
  *
  * export const bootstrap: MyHealthModuleBootstrap =

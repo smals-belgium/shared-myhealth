@@ -14,7 +14,7 @@ import type { SpecVersion } from './spec-version.js';
  *
  * @example
  * ```ts
- * import { type MyHealthModuleManifest, family } from '@smals-belgium/myhealth-wc-integration';
+ * import { type MyHealthModuleManifest, family } from '@smals-belgium-shared/web-component-integration';
  * import { entryComponentManifest } from './entry-component.ts.js';
  *
  * export const manifest: MyHealthModuleManifest = {

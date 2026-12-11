@@ -26,7 +26,7 @@ type HostEventMap = {
  *
  * @example
  * ```ts
- * import type { MyHealthModuleBootstrap, SettingsChangeEvent } from '@smals-belgium/myhealth-wc-integration';
+ * import type { MyHealthModuleBootstrap, SettingsChangeEvent } from '@smals-belgium-shared/web-component-integration';
  *
  * export const bootstrap: MyHealthModuleBootstrap = ({ events }) => {
  *   const handleSettingsChange = (event: SettingsChangeEvent) => {

@@ -13,7 +13,7 @@ const packageDir = path.join(
   'web-component-integration',
 );
 
-export default function () {
+export default async function () {
   const guidelines = fs
     .readdirSync(path.join(packageDir, 'guidelines'))
     .filter(name => name.endsWith('.md'))
@@ -24,25 +24,29 @@ export default function () {
     return short.charAt(0).toUpperCase() + short.slice(1);
   };
 
-  const pages = loadMarkdownPages({
-    packageDir,
-    downloads: ['README-component.template.md'],
-    files: [
-      {
-        file: 'README.md',
-        section: 'General',
-        permalink: '',
-        title: 'Introduction',
-      },
-      { file: 'MIGRATION.md', section: 'General' },
-      { file: 'CHANGELOG.md', section: 'General' },
-      ...guidelines.map(name => ({
-        file: `guidelines/${name}`,
-        section: 'Guidelines',
-        ...(name.startsWith('00-') ? { permalink: '', title: 'Overview' } : {}),
-      })),
-    ],
-  }).map(p => {
+  const pages = (
+    await loadMarkdownPages({
+      packageDir,
+      downloads: ['README-component.template.md'],
+      files: [
+        {
+          file: 'README.md',
+          section: 'General',
+          permalink: '',
+          title: 'Introduction',
+        },
+        { file: 'MIGRATION.md', section: 'General' },
+        { file: 'CHANGELOG.md', section: 'General' },
+        ...guidelines.map(name => ({
+          file: `guidelines/${name}`,
+          section: 'Guidelines',
+          ...(name.startsWith('00-')
+            ? { permalink: '', title: 'Overview' }
+            : {}),
+        })),
+      ],
+    })
+  ).map(p => {
     const number = /\/guidelines\/0*(\d+)-/.exec(p.source)?.[1];
     const label = navTitle(p.title);
     const h2 = p.html.indexOf('<h2');
