@@ -1,6 +1,6 @@
 import path from 'node:path';
 
-import { configureDocs } from '../../tools/docs-shared/index.mjs';
+import { configureDocs } from '../docs-shared/index.mjs';
 
 export default function (config) {
   const workspaceRoot = path.join(import.meta.dirname, '..', '..');
@@ -33,5 +33,5 @@ export default function (config) {
   // vitals edits.
   config.addWatchTarget(componentsDist);
 
-  return configureDocs(config, { slug: 'vitals' });
+  return configureDocs(config, { slug: 'vitals', theme: false });
 }

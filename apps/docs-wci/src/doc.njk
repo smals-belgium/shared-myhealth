@@ -1,0 +1,15 @@
+---
+layout: layout.njk
+pagination:
+  data: docs.pages
+  size: 1
+  alias: doc
+permalink: "{{ doc.output }}"
+eleventyComputed:
+  title: "{{ doc.title }}"
+---
+
+<article class="markdown-body">
+  {{ doc.html | safe }}
+  <p class="page-subtitle">Source: <a href="{{ doc.sourceUrl }}"><code>{{ doc.source }}</code></a></p>
+</article>

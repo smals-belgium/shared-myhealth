@@ -25,7 +25,7 @@
 
 {% block brand %}
           <a href="{{ '/' | url }}" aria-label="Vitals docs home">
-            <span class="sidebar-brand-name">Design Kit</span>
+            <span class="sidebar-brand-name">Vitals</span>
             <span class="sidebar-brand-version">{{ designKit.version }}</span>
           </a>
 {% endblock %}
@@ -34,18 +34,18 @@
           <div class="nav-group">
             <a href="{{ '/' | url }}" class="nav-item{% if page.url === '/' %} is-active{% endif %}">Introduction</a>
           </div>
-          <div class="nav-group">
-            <span class="nav-group-label">Components</span>
+          <details class="nav-group"{% if page.url === '/' or page.url.startsWith('/components/') %} open{% endif %}>
+            <summary class="nav-group-label">Components</summary>
             {% for component in components.components %}
               <a href="{{ ('/components/' + component.slug + '/') | url }}" class="nav-item{% if page.url === '/components/' + component.slug + '/' %} is-active{% endif %}">
                 {{ component.name }}
               </a>
             {% endfor %}
-          </div>
-          <div class="nav-group">
-            <span class="nav-group-label">Tokens</span>
+          </details>
+          <details class="nav-group"{% if page.url.startsWith('/tokens/') %} open{% endif %}>
+            <summary class="nav-group-label">Tokens</summary>
             <a href="{{ '/tokens/color/' | url }}" class="nav-item{% if page.url === '/tokens/color/' %} is-active{% endif %}">
               Color
             </a>
-          </div>
+          </details>
 {% endblock %}

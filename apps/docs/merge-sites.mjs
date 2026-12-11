@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { sites } from '../../tools/docs-shared/sites.mjs';
+import { sites } from '../docs-shared/sites.mjs';
 
 const target = path.join(import.meta.dirname, 'dist');
 

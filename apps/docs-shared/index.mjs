@@ -24,9 +24,11 @@ function normalizePrefix(prefix) {
  * @param {object} config Eleventy config
  * @param {object} options
  * @param {string} [options.slug] Sub-site slug. Omit for the root (landing) site.
+ * @param {boolean} [options.theme] Copy the vitals theme (tokens + fonts) to
+ *   `assets/vitals/`. Disable for apps that vendor the whole vitals bundle.
  * @returns Eleventy return value (dirs, pathPrefix, template engines)
  */
-export function configureDocs(config, { slug } = {}) {
+export function configureDocs(config, { slug, theme = true } = {}) {
   // GitHub Pages serves project sites from `/<repo-name>/`, set via the deploy
   // workflow. Sub-sites live in a subfolder of that root.
   const rootPrefix = normalizePrefix(process.env.DOCS_PATH_PREFIX || '/');
@@ -34,6 +36,10 @@ export function configureDocs(config, { slug } = {}) {
 
   config.addFilter('formatDate', isoString =>
     dateFormatter.format(new Date(isoString)),
+  );
+
+  config.addFilter('hasUrl', (pages, url) =>
+    pages.some(page => page.url === url),
   );
 
   config.addGlobalData(
@@ -49,7 +55,23 @@ export function configureDocs(config, { slug } = {}) {
     environment.loaders[0].searchPaths.push(path.join(sharedDir, '_includes'));
   });
 
+  if (theme) {
+    const vitalsDist = path.join(
+      sharedDir,
+      '..',
+      '..',
+      'packages',
+      'vitals',
+      'dist',
+    );
+    config.addPassthroughCopy({
+      [path.join(vitalsDist, 'theme.css')]: 'assets/vitals/theme.css',
+      [path.join(vitalsDist, 'assets', 'fonts')]: 'assets/vitals/assets/fonts',
+    });
+  }
+
   config.addPassthroughCopy({
+    [path.join(sharedDir, 'assets', 'img')]: 'assets/img',
     [path.join(sharedDir, 'styles')]: 'styles',
   });
 

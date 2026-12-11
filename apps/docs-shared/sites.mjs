@@ -11,4 +11,11 @@ export const sites = [
     description:
       'Lit web components implementing the MyHealth design system: component reference, live demos and design tokens.',
   },
+  {
+    slug: 'web-component-integration',
+    app: 'docs-wci',
+    title: 'Web Component Integration',
+    description:
+      'Types and guidelines for building web components that integrate with the MyHealth host application.',
+  },
 ];

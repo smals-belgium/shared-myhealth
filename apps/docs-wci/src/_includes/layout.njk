@@ -1,0 +1,25 @@
+{% extends "base.njk" %}
+{% set siteTitle = "Web Component Integration" %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ '/assets/vitals/theme.css' | url }}"/>
+    <style>:root { --docs-sidebar-width: 360px; }</style>
+{% endblock %}
+
+{% block brand %}
+          <a href="{{ '/' | url }}" aria-label="Web Component Integration docs home">
+            <span class="sidebar-brand-name">Web Component Integration</span>
+            <span class="sidebar-brand-version">{{ docs.version }}</span>
+          </a>
+{% endblock %}
+
+{% block nav %}
+          {% for section in docs.sections %}
+            <details class="nav-group"{% if section.pages | hasUrl(page.url) %} open{% endif %}>
+              <summary class="nav-group-label">{{ section.name }}</summary>
+              {% for p in section.pages %}
+                <a href="{{ p.url | url }}" class="nav-item{% if page.url === p.url %} is-active{% endif %}">{{ p.navTitle }}</a>
+              {% endfor %}
+            </details>
+          {% endfor %}
+{% endblock %}
