@@ -29,5 +29,5 @@ eleventyComputed:
   {% else %}
     {{ doc.html | safe }}
   {% endif %}
-  <p class="page-subtitle">Source: <a href="{{ doc.sourceUrl }}"><code>{{ doc.source }}</code></a></p>
+  {% if doc.source %}<p class="page-subtitle">Source: <a href="{{ doc.sourceUrl }}"><code>{{ doc.source }}</code></a></p>{% endif %}
 </article>

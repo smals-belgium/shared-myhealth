@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { loadMarkdownPages } from '../../../docs-shared/markdown.mjs';
+import { loadApiPages } from '../../../docs-shared/typedoc.mjs';
 
 const packageDir = path.join(
   import.meta.dirname,
@@ -24,7 +25,7 @@ export default async function () {
     return short.charAt(0).toUpperCase() + short.slice(1);
   };
 
-  const pages = (
+  const markdownPages = (
     await loadMarkdownPages({
       packageDir,
       downloads: ['README-component.template.md'],
@@ -60,10 +61,32 @@ export default async function () {
           : label,
     };
   });
+  const pages = [
+    ...markdownPages,
+    ...(
+      await loadApiPages({
+        slug: 'web-component-integration',
+        packageDir,
+      })
+    ).map(p => ({
+      ...p,
+      section: 'API Reference',
+      group: p.section === 'General' ? null : p.section,
+    })),
+  ];
 
   const sections = [...new Set(pages.map(p => p.section))].map(name => ({
     name,
     pages: pages.filter(p => p.section === name),
+    ungrouped: pages.filter(p => p.section === name && !p.group),
+    groups: [
+      ...new Set(
+        pages.filter(p => p.section === name && p.group).map(p => p.group),
+      ),
+    ].map(group => ({
+      name: group,
+      pages: pages.filter(p => p.section === name && p.group === group),
+    })),
   }));
 
   const { version } = JSON.parse(

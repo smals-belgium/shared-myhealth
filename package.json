@@ -66,6 +66,8 @@
     "stylelint-config-standard": "^40.0.0",
     "swc-loader": "0.1.15",
     "tslib": "^2.3.0",
+    "typedoc": "^0.28.20",
+    "typedoc-plugin-markdown": "^4.14.1",
     "typescript": "6.0.3",
     "typescript-eslint": "^8.40.0",
     "verdaccio": "^6.3.2",

@@ -367,6 +367,14 @@ details.nav-group:last-of-type {
   padding: 0.5rem 1rem 0.25rem;
 }
 
+.nav-subgroup-label {
+  padding: 0.875rem 1rem 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  color: var(--mh-color-neutral-type-louder);
+}
+
 summary.nav-group-label {
   display: flex;
   align-items: center;
@@ -422,6 +430,10 @@ summary.nav-group-label:focus-visible {
   transition:
     background var(--mh-transition-fast) var(--mh-transition-easing),
     color var(--mh-transition-fast) var(--mh-transition-easing);
+}
+
+.nav-item--symbol {
+  text-transform: none;
 }
 
 .nav-item:hover {
@@ -842,4 +854,14 @@ summary.nav-group-label:focus-visible {
       border-color var(--mh-transition-fast) var(--mh-transition-easing),
       box-shadow var(--mh-transition-fast) var(--mh-transition-easing);
   }
+}
+
+.markdown-body pre.shiki a.type-link {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+
+.markdown-body pre.shiki a.type-link:hover {
+  text-decoration-style: solid;
 }

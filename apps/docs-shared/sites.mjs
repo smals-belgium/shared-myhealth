@@ -20,4 +20,12 @@ export const sites = [
     description:
       'Types and guidelines for building web components that integrate with the MyHealth host application.',
   },
+  {
+    slug: 'ehealth-iam',
+    app: 'docs-ehealth-iam',
+    title: 'eHealth IAM',
+    image: 'ehealth-iam.svg',
+    description:
+      "Type support for eHealth's OIDC implementation: tokens, claims and profile models.",
+  },
 ];
