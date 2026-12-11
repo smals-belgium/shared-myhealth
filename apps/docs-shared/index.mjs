@@ -17,6 +17,8 @@ function normalizePrefix(prefix) {
   return `/${prefix.split('/').filter(Boolean).join('/')}/`.replace('//', '/');
 }
 
+const REPO_URL = 'https://github.com/smals-belgium/shared-myhealth';
+
 /**
  * Applies the configuration shared by every docs app: path prefix, shared
  * layouts/styles, filters and the site registry.
@@ -48,6 +50,10 @@ export function configureDocs(config, { slug, theme = true } = {}) {
   );
   config.addGlobalData('docsRootUrl', rootPrefix);
   config.addGlobalData('docsSlug', slug ?? null);
+  config.addGlobalData(
+    'docsRepoUrl',
+    slug ? `${REPO_URL}/tree/main/packages/${slug}` : REPO_URL,
+  );
 
   // Nunjucks only searches the app's own includes dir; add the shared one so
   // apps can `{% extends "base.njk" %}`.
