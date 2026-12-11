@@ -36,6 +36,7 @@ function stripOrderPrefix(name) {
  * @param {Array<{file: string, section: string, permalink?: string, title?: string}>} options.files
  *   `file` is relative to `packageDir`. `permalink` defaults to a slug of the
  *   file name and `title` to the first heading; the section groups pages in the navigation.
+ *   `generated` pages (e.g. TypeDoc output) have no source link.
  * @returns {Array<{title: string, section: string, permalink: string, output: string, url: string, html: string, source: string, sourceUrl: string}>}
  */
 export async function loadMarkdownPages({ packageDir, files, downloads = [] }) {
@@ -49,7 +50,8 @@ export async function loadMarkdownPages({ packageDir, files, downloads = [] }) {
     const base = path.basename(entry.file, '.md');
     const slug = entry.permalink ?? stripOrderPrefix(base).toLowerCase();
     const dir = path.dirname(entry.file);
-    const permalink = dir === '.' ? slug : `${path.basename(dir)}/${slug}`;
+    const permalink =
+      dir === '.' ? slug : `${dir.split(path.sep).join('/')}/${slug}`;
     return { ...entry, absolute, permalink: permalink.replace(/\/+$/, '') };
   });
   const byPath = new Map(entries.map(e => [e.absolute, e]));
@@ -88,6 +90,7 @@ export async function loadMarkdownPages({ packageDir, files, downloads = [] }) {
         used.add(id);
         token.attrSet('id', id);
 
+        if (entry.generated) return;
         const inline = state.tokens[i + 1];
         const anchor = new state.Token('html_inline', '', 0);
         anchor.content = `<a class="heading-anchor" href="#${id}" aria-label="Link to section: ${md.utils.escapeHtml(inline.content)}"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5a3 3 0 0 0 4.2 0l2-2a3 3 0 0 0-4.2-4.2l-.7.7"/><path d="M9.5 6.5a3 3 0 0 0-4.2 0l-2 2a3 3 0 0 0 4.2 4.2l.7-.7"/></svg></a>`;
@@ -163,11 +166,15 @@ export async function loadMarkdownPages({ packageDir, files, downloads = [] }) {
       output: entry.permalink ? `${entry.permalink}/index.html` : 'index.html',
       url: entry.permalink ? `/${entry.permalink}/` : '/',
       html: md.render(source),
-      sourceUrl: `${REPO_BLOB_URL}/${path.relative(workspaceRoot, entry.absolute).split(path.sep).join('/')}`,
-      source: path
-        .relative(workspaceRoot, entry.absolute)
-        .split(path.sep)
-        .join('/'),
+      sourceUrl: entry.generated
+        ? null
+        : `${REPO_BLOB_URL}/${path.relative(workspaceRoot, entry.absolute).split(path.sep).join('/')}`,
+      source: entry.generated
+        ? null
+        : path
+            .relative(workspaceRoot, entry.absolute)
+            .split(path.sep)
+            .join('/'),
     };
   });
 }

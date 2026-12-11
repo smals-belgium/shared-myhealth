@@ -119,7 +119,9 @@ class MyComp implements OnChanges {
   readonly myBoolean = input(false, { transform: booleanAttribute });
 
   ngOnChanges(changes) {
-    Object.entries(changes).forEach(([name, change]) => console.log(`Input ${name} has changed from ${change.previousValue} to ${change.currentValue}.`));
+    Object.entries(changes).forEach(([name, change]) =>
+      console.log(`Input ${name} has changed from ${change.previousValue} to ${change.currentValue}.`),
+    );
   }
 }
 ```

@@ -9,12 +9,12 @@ export type MyHealthModuleConfig = Readonly<{
    * Initial values for all settings provided by the host application.
    * To monitor changes on these settings, listen for `settings-change` events on `HostServices#events`.
    *
-   * @see HostSettings
-   * @see HostEventTarget
-   * @see SettingsChangeEvent
+   * @see {@link HostSettings}
+   * @see {@link HostEventTarget}
+   * @see {@link SettingsChangeEvent}
    */
   settings: HostSettings;
 
-  /** @see HostServices */
+  /** @see {@link HostServices} */
   services: HostServices;
 }>;

@@ -41,7 +41,7 @@ export type AccessClaims = Required<
     /**
      * For the main user, this contains basic information.
      * It changes after profile switching though.
-     * @see ExchangeResponse
+     * @see {@link models/exchange-token-response!ExchangeTokenResponse}
      */
     userProfile: UserProfileClaim;
 
