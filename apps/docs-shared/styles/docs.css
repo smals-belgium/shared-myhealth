@@ -238,6 +238,23 @@ code {
   color: var(--mh-color-neutral-type-loud);
 }
 
+.site-header-github {
+  display: inline-flex;
+  margin-left: auto;
+  padding: 0.25rem;
+  border-radius: 50%;
+  color: var(--mh-color-neutral-type-loud);
+}
+
+.site-header-github:hover {
+  color: var(--mh-color-brand-fill);
+}
+
+.site-header-github:focus-visible {
+  outline: 2px solid var(--mh-color-brand-fill);
+  outline-offset: 2px;
+}
+
 .site-header-logo:focus-visible {
   outline: 2px solid var(--mh-color-brand-fill);
   outline-offset: 4px;
