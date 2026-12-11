@@ -18,6 +18,7 @@ import listStyles from './nav-list.css?inline';
  * describing the group.
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/nav-group
  * @status stable
+ * @childof mh-nav-list, mh-nav-menu
  * @since 1.0
  *
  * @slot - Contains a list of navigation elements (links or buttons).

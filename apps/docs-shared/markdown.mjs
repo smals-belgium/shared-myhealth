@@ -34,7 +34,8 @@ function stripOrderPrefix(name) {
  *   file name and `title` to the first heading; the section groups pages in the navigation.
  * @returns {Array<{title: string, section: string, permalink: string, output: string, url: string, html: string, source: string, sourceUrl: string}>}
  */
-export function loadMarkdownPages({ packageDir, files }) {
+export function loadMarkdownPages({ packageDir, files, downloads = [] }) {
+  const downloadable = new Set(downloads.map(f => path.join(packageDir, f)));
   const entries = files.map(entry => {
     const absolute = path.join(packageDir, entry.file);
     const base = path.basename(entry.file, '.md');
@@ -87,6 +88,17 @@ export function loadMarkdownPages({ packageDir, files }) {
           const [target, hash] = href.split('#');
           const resolved = path.resolve(path.dirname(entry.absolute), target);
           const linked = byPath.get(resolved);
+          if (downloadable.has(resolved)) {
+            token.attrSet(
+              'href',
+              path.posix.relative(
+                entry.permalink,
+                `downloads/${path.basename(resolved)}`,
+              ),
+            );
+            token.attrSet('download', '');
+            continue;
+          }
           if (linked) {
             const rel = path.posix.relative(entry.permalink, linked.permalink);
             token.attrSet(

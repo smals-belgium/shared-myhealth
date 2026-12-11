@@ -69,6 +69,7 @@ function buildElement(decl) {
 
   return {
     tag: decl.tagName,
+    childOf: decl.childOf,
     className: decl.name,
     description: decl.description ?? '',
     properties,
@@ -116,6 +117,26 @@ export default function () {
     }
   }
 
+  // Child elements are documented on each parent's page
+  const dirOfTag = new Map();
+  for (const [dir, elements] of dirMap) {
+    for (const el of elements) dirOfTag.set(el.tag, dir);
+  }
+  for (const [dir, elements] of [...dirMap]) {
+    for (const el of elements.filter(e => e.childOf?.length)) {
+      const parentDirs = new Set(
+        el.childOf.map(tag => dirOfTag.get(tag)).filter(Boolean),
+      );
+      for (const parentDir of parentDirs) {
+        if (parentDir !== dir) dirMap.get(parentDir).push(el);
+      }
+      if (parentDirs.size && !parentDirs.has(dir)) {
+        elements.splice(elements.indexOf(el), 1);
+      }
+    }
+    if (!elements.length) dirMap.delete(dir);
+  }
+
   const components = [];
 
   for (const [dir, elements] of dirMap) {
@@ -126,6 +147,10 @@ export default function () {
       slug: dir,
       summary,
       elements,
+      tags: elements.filter(e => !e.childOf?.length).map(e => e.tag),
+      primary:
+        elements.find(e => e.tag === `mh-${dir}`) ??
+        elements.find(e => !e.childOf),
       sourceDir: `packages/vitals/src/${dir}`,
     });
   }

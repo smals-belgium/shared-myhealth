@@ -7,6 +7,7 @@ import styles from './table-header-cell.css?inline';
  * @summary A column header cell in an `mh-table`. Slot it into the `header` slot of `mh-table`.
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/table
  * @status stable
+ * @childof mh-table
  * @since 1.0
  *
  * @slot - The header cell content.

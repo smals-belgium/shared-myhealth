@@ -543,6 +543,65 @@ summary.nav-group-label:focus-visible {
   color: var(--mh-color-neutral-type);
 }
 
+/* ── Component card grid (vitals intro) ───────────────────────────── */
+
+.component-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 1rem;
+}
+
+.component-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--mh-color-neutral-border-quieter);
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  transition:
+    border-color var(--mh-transition-fast) var(--mh-transition-easing),
+    box-shadow var(--mh-transition-fast) var(--mh-transition-easing);
+}
+
+.component-card:hover,
+.component-card:focus-visible {
+  border-color: var(--mh-color-brand-fill);
+  box-shadow: 0 0 0 1px var(--mh-color-brand-fill);
+}
+
+.component-card-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 7.5rem;
+  padding: 1rem;
+  overflow: hidden;
+  background: #fff;
+  border-bottom: 1px solid var(--mh-color-brand-fill-quiet);
+  pointer-events: none;
+}
+
+.component-card-preview > * {
+  max-width: 100%;
+}
+
+.component-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0.75rem 1rem;
+  background: var(--mh-color-brand-fill-quieter);
+}
+
+.package-card-image {
+  height: 100%;
+  max-height: 6rem;
+}
+
 /* ── Utility: sample row ──────────────────────────────────────────── */
 
 .sample {
