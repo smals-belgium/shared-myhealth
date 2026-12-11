@@ -1,5 +1,28 @@
 import { getTsProgram, typeParserPlugin } from '@wc-toolkit/type-parser';
 
+// Exposes `@childof <tag>[, <tag>…]` as a `childOf` array on the declaration so docs can nest
+// building-block elements under the component they belong to.
+function childOfPlugin() {
+  return {
+    name: 'child-of',
+    analyzePhase({ ts, node, moduleDoc }) {
+      if (!ts.isClassDeclaration(node)) return;
+      const parents = ts
+        .getJSDocTags(node)
+        .filter(t => t.tagName.text === 'childof')
+        .flatMap(t =>
+          (typeof t.comment === 'string' ? t.comment : '').split(/[\s,]+/),
+        )
+        .filter(Boolean);
+      if (!parents.length) return;
+      const decl = moduleDoc.declarations?.find(
+        d => d.name === node.name?.text,
+      );
+      if (decl) decl.childOf = parents;
+    },
+  };
+}
+
 export default {
   globs: ['src/**/*.ts'],
   exclude: ['src/**/*.spec.ts', 'src/**/*.test.ts'],
@@ -13,5 +36,5 @@ export default {
       .filter(sf => globs.find(glob => sf.fileName.includes(glob)));
   },
 
-  plugins: [typeParserPlugin()],
+  plugins: [typeParserPlugin(), childOfPlugin()],
 };

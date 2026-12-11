@@ -10,6 +10,7 @@ import styles from './tab-link.css?inline';
  *  properties to render the real `<a>` in its own header.
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/tabs
  * @status stable
+ * @childof mh-tab-group
  * @since 1.0
  *
  * @event mh-tab-link-navigate - Emitted (on the parent `mh-tab-group`) before a plain activation navigates.

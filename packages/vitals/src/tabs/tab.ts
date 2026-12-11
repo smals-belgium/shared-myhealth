@@ -13,6 +13,7 @@ import styles from './tab.css?inline';
  *  shadow-DOM-encapsulated panel cannot reference an id owned by a sibling custom element's shadow root.
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/tabs
  * @status stable
+ * @childof mh-tab-group
  * @since 1.0
  *
  * @slot - The tab panel's content.

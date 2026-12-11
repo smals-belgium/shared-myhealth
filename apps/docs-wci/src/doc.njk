@@ -10,6 +10,24 @@ eleventyComputed:
 ---
 
 <article class="markdown-body">
-  {{ doc.html | safe }}
+  {% if doc.url === '/' %}
+    {{ doc.htmlHead | safe }}
+    <div class="component-grid intro-cards">
+      {% for card in docs.introCards %}
+        <a href="{{ card.url | url }}" class="component-card">
+          <div class="component-card-preview">
+            <img src="{{ ('/assets/img/packages/' + card.image) | url }}" alt="" class="package-card-image">
+          </div>
+          <div class="component-card-body">
+            <span class="component-entry-name">{{ card.title }}</span>
+            <span class="component-entry-tags">{{ card.description }}</span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+    {{ doc.htmlTail | safe }}
+  {% else %}
+    {{ doc.html | safe }}
+  {% endif %}
   <p class="page-subtitle">Source: <a href="{{ doc.sourceUrl }}"><code>{{ doc.source }}</code></a></p>
 </article>

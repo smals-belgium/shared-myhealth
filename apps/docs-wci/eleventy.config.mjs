@@ -16,5 +16,16 @@ export default function (config) {
     ),
   );
 
+  config.addPassthroughCopy({
+    [path.join(
+      import.meta.dirname,
+      '..',
+      '..',
+      'packages',
+      'web-component-integration',
+      'README-component.template.md',
+    )]: 'downloads/README-component.template.md',
+  });
+
   return configureDocs(config, { slug: 'web-component-integration' });
 }

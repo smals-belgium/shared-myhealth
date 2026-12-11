@@ -3,6 +3,8 @@ layout: layout.njk
 title: Introduction
 ---
 
+{% import "preview.njk" as preview %}
+
 <div class="page-header">
   <h1>Vitals Documentation</h1>
   <p class="page-subtitle">
@@ -13,13 +15,18 @@ title: Introduction
 </div>
 <section aria-labelledby="components-heading">
   <h2 id="components-heading">Components</h2>
-  <div class="component-list">
+  <div class="component-grid">
     {% for component in components.components %}
-      <a href="{{ ('/components/' + component.slug + '/') | url }}" class="component-entry">
-        <span class="component-entry-name">{{ component.name }}</span>
-        {% if component.tags.length %}
-          <span class="component-entry-tags">{{ component.tags | join(', ') }}</span>
-        {% endif %}
+      <a href="{{ ('/components/' + component.slug + '/') | url }}" class="component-card">
+        <div class="component-card-preview" inert aria-hidden="true">
+{% if component.primary %}{{ preview.render(component.primary, 'card-' + component.slug) }}{% endif %}
+        </div>
+        <div class="component-card-body">
+          <span class="component-entry-name">{{ component.name }}</span>
+          {% if component.tags.length %}
+            <span class="component-entry-tags">{{ component.tags | join(', ') }}</span>
+          {% endif %}
+        </div>
       </a>
     {% endfor %}
   </div>

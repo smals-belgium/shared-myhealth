@@ -20,6 +20,7 @@ const nextExpansionId = (): string => {
  * @summary A row in an `mh-table`. Supports optional row selection and inline expansion.
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/table
  * @status stable
+ * @childof mh-table
  * @since 1.0
  *
  * @slot - Regular cell content (`mh-table-cell` elements).

@@ -9,6 +9,7 @@ import styles from './option.css?inline';
 /**
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/option
  * @status stable
+ * @childof mh-select, mh-iterator
  * @since 1.0
  *
  * @cssproperty [--mh-option__size-border-radius=var(--mh-border-radius)] - The border radius of the option item.

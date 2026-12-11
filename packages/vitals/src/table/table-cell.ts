@@ -7,6 +7,7 @@ import styles from './table-cell.css?inline';
  * @summary A single body cell in an `mh-table`. Use `mh-table-header-cell` for column header cells.
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/table
  * @status stable
+ * @childof mh-table
  * @since 1.0
  *
  * @slot - The cell content.

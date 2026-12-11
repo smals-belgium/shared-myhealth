@@ -26,6 +26,7 @@ export default function () {
 
   const pages = loadMarkdownPages({
     packageDir,
+    downloads: ['README-component.template.md'],
     files: [
       {
         file: 'README.md',
@@ -35,12 +36,6 @@ export default function () {
       },
       { file: 'MIGRATION.md', section: 'General' },
       { file: 'CHANGELOG.md', section: 'General' },
-      {
-        file: 'README-component.template.md',
-        section: 'General',
-        permalink: 'component-readme-template',
-        title: 'Component README template',
-      },
       ...guidelines.map(name => ({
         file: `guidelines/${name}`,
         section: 'Guidelines',
@@ -50,8 +45,11 @@ export default function () {
   }).map(p => {
     const number = /\/guidelines\/0*(\d+)-/.exec(p.source)?.[1];
     const label = navTitle(p.title);
+    const h2 = p.html.indexOf('<h2');
     return {
       ...p,
+      htmlHead: h2 === -1 ? p.html : p.html.slice(0, h2),
+      htmlTail: h2 === -1 ? '' : p.html.slice(h2),
       navTitle:
         number && number !== '' && p.title !== 'Overview'
           ? `${number}. ${label}`
@@ -68,5 +66,31 @@ export default function () {
     fs.readFileSync(path.join(packageDir, 'package.json'), 'utf8'),
   );
 
-  return { pages, sections, version };
+  const cardDefs = [
+    {
+      source: 'guidelines/00-guidelines.md',
+      image: 'wci-guidelines.svg',
+      title: 'Guidelines',
+      description:
+        'Rules and conventions for building web components that integrate with the host application.',
+    },
+    {
+      source: 'CHANGELOG.md',
+      image: 'wci-changelog.svg',
+      title: 'Changelog',
+      description: 'What changed in each release of the package.',
+    },
+    {
+      source: 'MIGRATION.md',
+      image: 'wci-migration.svg',
+      title: 'Migration guide',
+      description: 'How to upgrade between major versions.',
+    },
+  ];
+  const introCards = cardDefs.map(card => ({
+    ...card,
+    url: pages.find(p => p.source.endsWith(card.source))?.url,
+  }));
+
+  return { pages, sections, version, introCards };
 }
