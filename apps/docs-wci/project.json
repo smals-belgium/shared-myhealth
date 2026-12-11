@@ -4,7 +4,11 @@
   "sourceRoot": "apps/docs-wci/src",
   "projectType": "application",
   "tags": ["type:app", "scope:docs"],
-  "implicitDependencies": ["web-component-integration", "docs-shared"],
+  "implicitDependencies": [
+    "web-component-integration",
+    "vitals",
+    "docs-shared"
+  ],
   "targets": {
     "clean": {
       "executor": "nx:run-commands",
@@ -15,6 +19,7 @@
     },
     "build": {
       "executor": "nx:run-commands",
+      "dependsOn": ["^bundle"],
       "inputs": [
         "default",
         "^default",
