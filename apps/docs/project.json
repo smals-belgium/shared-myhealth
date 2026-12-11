@@ -4,7 +4,7 @@
   "sourceRoot": "apps/docs/src",
   "projectType": "application",
   "tags": ["type:app", "scope:docs"],
-  "implicitDependencies": ["docs-shared", "docs-vitals"],
+  "implicitDependencies": ["docs-shared", "docs-vitals", "docs-wci"],
   "targets": {
     "clean": {
       "executor": "nx:run-commands",

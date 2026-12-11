@@ -10,26 +10,34 @@
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <div class="app-shell">
+    <header class="site-header">
+      <a href="{{ docsRootUrl }}" class="site-header-logo">
+        <img src="{{ '/assets/img/logo-en.svg' | url }}" alt="MyHealth" width="106" height="37"/>
+        <span class="site-header-title">Documentation</span>
+      </a>
+    </header>
+    <div class="app-shell{% if not docsSlug %} app-shell--no-sidebar{% endif %}">
+      {% if docsSlug %}
       <aside class="sidebar">
         <div class="sidebar-brand">
+          {% if docsSlug %}
+            <a href="{{ docsRootUrl }}" class="sidebar-back" aria-label="Back to all documentation">
+              <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>
+            </a>
+          {% endif %}
+          <div class="sidebar-brand-text">
           {% block brand %}
             <a href="{{ '/' | url }}" aria-label="{{ siteTitle }} home">
               <span class="sidebar-brand-name">{{ siteTitle }}</span>
             </a>
           {% endblock %}
+          </div>
         </div>
         <nav aria-label="Documentation">
           {% block nav %}{% endblock %}
-          <div class="nav-group">
-            <span class="nav-group-label">All documentation</span>
-            <a href="{{ docsRootUrl }}" class="nav-item{% if not docsSlug %} is-active{% endif %}">Overview</a>
-            {% for site in docsSites %}
-              <a href="{{ site.url }}" class="nav-item{% if site.slug === docsSlug %} is-current-site{% endif %}">{{ site.title }}</a>
-            {% endfor %}
-          </div>
         </nav>
       </aside>
+      {% endif %}
       <div class="main-panel">
         <main id="main-content" tabindex="-1" class="content">
           {% block content %}{{ content | safe }}{% endblock %}

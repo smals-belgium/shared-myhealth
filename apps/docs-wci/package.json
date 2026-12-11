@@ -1,0 +1,17 @@
+{
+  "name": "@smals-belgium-shared/docs-wci",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "build": "npm run clean && eleventy --config=eleventy.config.mjs",
+    "serve": "eleventy --serve --watch --config=eleventy.config.mjs",
+    "clean": "rm -rf dist"
+  },
+  "nx": {
+    "name": "docs-wci",
+    "tags": [
+      "apps",
+      "docs"
+    ]
+  }
+}

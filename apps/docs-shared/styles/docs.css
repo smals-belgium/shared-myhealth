@@ -1,5 +1,5 @@
 /* =====================================================================
-   Design Kit Docs — Storybook-style layout
+   Docs — Storybook-style layout
    Uses CSS custom properties from packages/vitals/src/theme.css
    ===================================================================== */
 
@@ -69,12 +69,61 @@ code {
   top: 0;
 }
 
+/* ── Site header ──────────────────────────────────────────────────── */
+
+:root {
+  --docs-header-height: 3.5rem;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  height: var(--docs-header-height);
+  padding: 0 1.5rem;
+  background: #fff;
+  border-bottom: 1px solid var(--mh-color-neutral-border-quieter);
+}
+
+.site-header-logo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-header-logo img {
+  display: block;
+  height: 2rem;
+  width: auto;
+}
+
+.site-header-title {
+  padding-left: 1rem;
+  border-left: 1px solid var(--mh-color-neutral-border);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--mh-color-neutral-type-loud);
+}
+
+.site-header-logo:focus-visible {
+  outline: 2px solid var(--mh-color-brand-fill);
+  outline-offset: 4px;
+}
+
 /* ── App shell ────────────────────────────────────────────────────── */
 
 .app-shell {
   display: grid;
-  grid-template-columns: 220px 1fr;
-  min-height: 100dvh;
+  grid-template-columns: var(--docs-sidebar-width, 220px) 1fr;
+  min-height: calc(100dvh - var(--docs-header-height));
+}
+
+.app-shell.app-shell--no-sidebar {
+  grid-template-columns: 1fr;
 }
 
 /* ── Sidebar ──────────────────────────────────────────────────────── */
@@ -83,8 +132,8 @@ code {
   background: var(--mh-color-neutral-type-quieter);
   border-right: 1px solid var(--mh-color-neutral-border-quieter);
   position: sticky;
-  top: 0;
-  height: 100dvh;
+  top: var(--docs-header-height);
+  height: calc(100dvh - var(--docs-header-height));
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -94,9 +143,38 @@ code {
   padding: 1rem 1rem 0.875rem;
   border-bottom: 1px solid var(--mh-color-neutral-border-quieter);
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
-.sidebar-brand a {
+.sidebar-brand-text {
+  min-width: 0;
+}
+
+.sidebar-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  color: var(--mh-color-neutral-type-louder);
+  text-decoration: none;
+}
+
+.sidebar-back:hover {
+  background: var(--mh-color-brand-fill-quieter);
+  color: var(--mh-color-brand-fill);
+}
+
+.sidebar-back:focus-visible {
+  outline: 2px solid var(--mh-color-brand-fill);
+  outline-offset: 2px;
+}
+
+.sidebar-brand-text a {
   text-decoration: none;
   color: inherit;
   display: flex;
@@ -121,17 +199,70 @@ code {
 }
 
 .nav-group {
-  margin-bottom: 0.125rem;
+  margin-bottom: 0.5rem;
+}
+
+details.nav-group {
+  margin: 0;
+  border-top: 1px solid var(--mh-color-neutral-border-quieter);
+}
+
+details.nav-group:last-of-type {
+  border-bottom: 1px solid var(--mh-color-neutral-border-quieter);
 }
 
 .nav-group-label {
   display: block;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--mh-color-neutral-type);
-  padding: 0.75rem 1rem 0.25rem;
+  color: var(--mh-color-brand-fill);
+  padding: 0.5rem 1rem 0.25rem;
+}
+
+summary.nav-group-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+summary.nav-group-label::-webkit-details-marker {
+  display: none;
+}
+
+summary.nav-group-label::before {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+  flex-shrink: 0;
+}
+
+details[open] > summary.nav-group-label::before {
+  transform: rotate(45deg);
+}
+
+summary.nav-group-label:hover {
+  background: var(--mh-color-brand-fill-quieter);
+}
+
+summary.nav-group-label:focus-visible {
+  outline: 2px solid var(--mh-color-brand-fill);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  summary.nav-group-label::before {
+    transition: none;
+  }
 }
 
 .nav-item {
@@ -175,10 +306,24 @@ code {
 
 /* ── Page header ──────────────────────────────────────────────────── */
 
+.mh-banner,
 .page-header {
   margin-bottom: 2rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid var(--mh-color-neutral-border-quieter);
+  padding: 1.75rem 2rem;
+  border-radius: 12px;
+  background-color: #fff;
+  background-image:
+    url('../assets/img/banner/union.svg'),
+    url('../assets/img/banner/union-intersect-left.svg'),
+    url('../assets/img/banner/union-intersect-right.svg'),
+    linear-gradient(315deg, #0085e540, #40e4ad40);
+  background-repeat: no-repeat;
+  background-position:
+    right 35% top 1rem,
+    left bottom,
+    right bottom,
+    center;
+  background-size: auto, auto, auto, cover;
 }
 
 .page-header h1 {
