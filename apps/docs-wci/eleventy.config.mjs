@@ -27,5 +27,10 @@ export default function (config) {
     )]: 'downloads/README-component.template.md',
   });
 
+  config.addPassthroughCopy({
+    [path.join(import.meta.dirname, 'assets', 'img', 'packages')]:
+      'assets/img/packages',
+  });
+
   return configureDocs(config, { slug: 'web-component-integration' });
 }

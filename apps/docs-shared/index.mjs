@@ -1,9 +1,5 @@
 import path from 'node:path';
 
-import { sites } from './sites.mjs';
-
-export { sites };
-
 const dateFormatter = new Intl.DateTimeFormat('en-GB', {
   dateStyle: 'long',
   timeStyle: 'short',
@@ -21,16 +17,18 @@ const REPO_URL = 'https://github.com/smals-belgium/shared-myhealth';
 
 /**
  * Applies the configuration shared by every docs app: path prefix, shared
- * layouts/styles, filters and the site registry.
+ * layouts/styles, filters and (for the root site) the site registry.
  *
  * @param {object} config Eleventy config
  * @param {object} options
+ * @param {Array<{slug: string}>} [options.sites] Sub-site registry exposed as
+ *   `docsSites`. Only needed by the root (landing) site.
  * @param {string} [options.slug] Sub-site slug. Omit for the root (landing) site.
  * @param {boolean} [options.theme] Copy the vitals theme (tokens + fonts) to
  *   `assets/vitals/`. Disable for apps that vendor the whole vitals bundle.
  * @returns Eleventy return value (dirs, pathPrefix, template engines)
  */
-export function configureDocs(config, { slug, theme = true } = {}) {
+export function configureDocs(config, { slug, theme = true, sites = [] } = {}) {
   // GitHub Pages serves project sites from `/<repo-name>/`, set via the deploy
   // workflow. Sub-sites live in a subfolder of that root.
   const rootPrefix = normalizePrefix(process.env.DOCS_PATH_PREFIX || '/');
