@@ -23,6 +23,10 @@ export const importPluginConfig = [
       '**/*.cjs',
       '**/*.mjs',
     ],
+    settings: {
+      // parsing huge third-party bundles (typescript, prettier) just to check their exports is very slow
+      'import/ignore': ['node_modules'],
+    },
     rules: {
       // turn off interfering base eslint rules
       'no-duplicate-imports': 'off',
@@ -40,7 +44,7 @@ export const importPluginConfig = [
       'import/no-absolute-path': 'error',
       'import/no-amd': 'error',
       'import/no-commonjs': 'error',
-      'import/no-cycle': 'error',
+      'import/no-cycle': ['error', { ignoreExternal: true, disableScc: true }],
       'import/no-default-export': 'error',
       'import/no-deprecated': 'error',
       'import/no-empty-named-blocks': 'error',
