@@ -3,8 +3,6 @@ import path from 'node:path';
 
 /** @typedef {'boolean' | 'number' | 'select' | 'text'} ControlKind */
 
-const INTERNAL_MEMBERS = new Set(['click', 'focus', 'blur', 'el']);
-
 /** Parse string literal options from a parsedType string like "'a' | 'b'" */
 function parseOptions(parsedTypeText) {
   const regex = /'([^']+)'/g;
@@ -45,8 +43,13 @@ function inferControlKind(member) {
 
 function toProperty(member) {
   if (member.kind !== 'field') return null;
-  if (INTERNAL_MEMBERS.has(member.name)) return null;
   if (member.readonly) return null;
+  // Only public, instance, decorated (`@property`) members are component
+  // properties; the analyzer gives those an `attribute` entry.
+  if (member.privacy === 'private' || member.privacy === 'protected')
+    return null;
+  if (member.static || member.name.startsWith('#')) return null;
+  if (member.attribute === undefined) return null;
 
   const parsedText = member.parsedType?.text ?? '';
   const options = parseOptions(parsedText);
@@ -61,11 +64,16 @@ function toProperty(member) {
     description: member.description ?? '',
     options,
     reflects: member.reflects ?? false,
+    group: member.group ?? '',
   };
 }
 
 function buildElement(decl) {
-  const properties = (decl.members ?? []).map(toProperty).filter(Boolean);
+  const allProperties = (decl.members ?? []).map(toProperty).filter(Boolean);
+  // Properties tagged with `@group` have no visual impact; they are kept
+  // separately and not shown as controls for now.
+  const properties = allProperties.filter(p => !p.group);
+  const groupedProperties = allProperties.filter(p => p.group);
 
   return {
     tag: decl.tagName,
@@ -74,6 +82,7 @@ function buildElement(decl) {
     className: decl.name,
     description: decl.description ?? '',
     properties,
+    groupedProperties,
     slots: (decl.slots ?? []).filter(s => s.name !== undefined),
     events: (decl.events ?? []).filter(e => e.description),
     cssParts: decl.cssParts ?? [],
@@ -124,7 +133,10 @@ export default function () {
     for (const el of elements) dirOfTag.set(el.tag, dir);
   }
   for (const [dir, elements] of [...dirMap]) {
-    for (const el of elements.filter(e => e.childOf?.length)) {
+    // Only handle a child from its home folder, so it isn't copied again from a parent it was already added to
+    for (const el of elements.filter(
+      e => e.childOf?.length && dirOfTag.get(e.tag) === dir,
+    )) {
       const parentDirs = new Set(
         el.childOf.map(tag => dirOfTag.get(tag)).filter(Boolean),
       );

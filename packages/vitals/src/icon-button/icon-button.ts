@@ -55,8 +55,14 @@ export class IconButton extends LitElement {
 
   @query('[part="button"]') el!: HTMLButtonElement;
 
+  /**
+   * @group a11y
+   */
   @property() override title = '';
 
+  /**
+   * @group a11y
+   */
   @property() label?: string;
 
   /** The name of the icon to display. */
@@ -70,7 +76,13 @@ export class IconButton extends LitElement {
   /** Disables the button. */
   @property({ type: Boolean, reflect: true }) disabled = false;
 
+  /**
+   * @group form
+   */
   @property({ attribute: 'popovertarget' }) popoverTarget?: string;
+  /**
+   * @group form
+   */
   @property({ attribute: 'popovertargetaction' })
   popoverTargetAction: PopoverTargetAction = 'toggle';
 

@@ -189,11 +189,6 @@
   background: var(--mh-color-brand-fill-quieter);
 }
 
-.type-label {
-  color: var(--mh-color-brand-fill);
-  font-size: 0.8125rem;
-}
-
 .default-label {
   color: var(--mh-color-neutral-type);
   font-size: 0.8125rem;

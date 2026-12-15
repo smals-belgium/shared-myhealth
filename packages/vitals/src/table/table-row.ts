@@ -64,7 +64,10 @@ export class TableRow extends LitElement {
     return this.hasExpansion;
   }
 
-  /** Identifier used in `SelectionChangeEvent` emitted by the parent `mh-table`. */
+  /**
+   * Identifier used in `SelectionChangeEvent` emitted by the parent `mh-table`.
+   * @group form
+   */
   @property({ reflect: true }) value = '';
 
   /** Whether the row expansion region is visible. */

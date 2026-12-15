@@ -43,10 +43,16 @@ export class RemovableChip extends InteractiveChipBase {
 
   @query('[part="remove"]') removeButton!: HTMLElement;
 
-  /** A value associated with the chip, surfaced on the `mh-chip-remove` event. */
+  /**
+   * A value associated with the chip, surfaced on the `mh-chip-remove` event.
+   * @group form
+   */
   @property() value?: string;
 
-  /** A custom accessible label for the chip. Defaults to a localized "remove <label>". */
+  /**
+   * A custom accessible label for the chip. Defaults to a localized "remove <label>".
+   * @group a11y
+   */
   @property({ attribute: 'remove-label' }) removeLabel?: string;
 
   override readonly focus = () => this.removeButton.focus();

@@ -90,42 +90,82 @@ export class TextInput extends LitElement {
   @query('[part="input"]') el?: HTMLInputElement;
   @queryAll('slot') slots?: NodeListOf<HTMLSlotElement>;
 
+  /**
+   * @group a11y
+   */
   @property() override title = '';
+  /**
+   * @group form
+   */
   @property() type: TextInputType = 'text';
 
   @property({ reflect: true }) size: TextInputSize = 'm';
 
+  /**
+   * @group form
+   */
   @property({ reflect: true }) name?: string;
+  /**
+   * @group form
+   */
   @property({ reflect: true }) value?: string | null;
 
   @property({ reflect: true }) placeholder?: string;
   @property({ type: Boolean, reflect: true }) disabled = false;
+  /**
+   * @group form
+   */
   @property({ type: Boolean, reflect: true }) required = false;
 
-  /** A regular expression pattern to validate input against. */
+  /**
+   * A regular expression pattern to validate input against.
+   * @group form
+   */
   @property() pattern?: string;
 
-  /** The minimum length of input that will be considered valid. */
+  /**
+   * The minimum length of input that will be considered valid.
+   * @group form
+   */
   @property({ type: Number }) minlength?: number;
 
-  /** The maximum length of input that will be considered valid. */
+  /**
+   * The maximum length of input that will be considered valid.
+   * @group form
+   */
   @property({ type: Number }) maxlength?: number;
 
+  /**
+   * @group form
+   */
   @property() override autocapitalize: AutoCapitalize = 'off';
 
   /**
    * Specifies what permission the browser has to provide assistance in filling out form field values. Refer to
    * [this page on MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) for available values.
+   * @group form
    */
   @property() autocomplete?: string;
 
-  /** Indicates that the input should receive focus on page load. */
+  /**
+   * Indicates that the input should receive focus on page load.
+   * @group form
+   */
   @property({ type: Boolean }) override autofocus = false;
 
-  /** Enables spell checking on the input. */
+  /**
+   * Enables spell checking on the input.
+   * @group form
+   */
   @property({ type: Boolean }) override spellcheck = true;
 
+  /**
+   * @group form
+   */
   @property() enterkeyhint?: EnterKeyHint;
+  /**
+   * @group form
+   */
   @property() inputmode?: InputMode;
 
   @property({ reflect: true }) help?: string;

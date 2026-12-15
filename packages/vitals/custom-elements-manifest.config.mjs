@@ -47,6 +47,30 @@ function aliasPlugin() {
   };
 }
 
+// Exposes `@group <name>` on a class member as a `group` string on the manifest member. Docs use it
+// to separate properties without a visual impact (e.g. `a11y`, `form`) from the main controls.
+function groupPlugin() {
+  return {
+    name: 'group',
+    analyzePhase({ ts, node, moduleDoc }) {
+      if (!ts.isClassDeclaration(node)) return;
+      const decl = moduleDoc.declarations?.find(
+        d => d.name === node.name?.text,
+      );
+      if (!decl) return;
+      for (const member of node.members) {
+        const group = ts
+          .getJSDocTags(member)
+          .find(t => t.tagName.text === 'group');
+        const name = member.name?.getText();
+        if (!group || !name || typeof group.comment !== 'string') continue;
+        const entry = decl.members?.find(m => m.name === name && !m.static);
+        if (entry) entry.group = group.comment.trim();
+      }
+    },
+  };
+}
+
 export default {
   globs: ['src/**/*.ts'],
   exclude: ['src/**/*.spec.ts', 'src/**/*.test.ts'],
@@ -60,5 +84,5 @@ export default {
       .filter(sf => globs.find(glob => sf.fileName.includes(glob)));
   },
 
-  plugins: [typeParserPlugin(), childOfPlugin(), aliasPlugin()],
+  plugins: [typeParserPlugin(), childOfPlugin(), aliasPlugin(), groupPlugin()],
 };

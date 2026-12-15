@@ -50,6 +50,7 @@ export class Button extends ButtonBase {
   /**
    * The type of button. Note that the default value is `button` instead of `submit`, which is opposite of how native
    * `<button>` elements behave. When the type is `submit`, the button will submit the surrounding form.
+   * @group form
    */
   @property() type: HTMLButtonElement['type'] = 'button';
 
@@ -59,7 +60,13 @@ export class Button extends ButtonBase {
   /** Disables the button. */
   @property({ type: Boolean }) disabled = false;
 
+  /**
+   * @group form
+   */
   @property({ attribute: 'popovertarget' }) popoverTarget?: string;
+  /**
+   * @group form
+   */
   @property({ attribute: 'popovertargetaction' })
   popoverTargetAction: PopoverTargetAction = 'toggle';
 

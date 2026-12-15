@@ -47,7 +47,10 @@ export class Snackbar extends LitElement {
 
   private readonly localize = new LocalizeController(this);
 
-  /** The `aria-live` politeness used to announce the message. */
+  /**
+   * The `aria-live` politeness used to announce the message.
+   * @group a11y
+   */
   @property({ reflect: true }) politeness: 'polite' | 'assertive' = 'polite';
 
   /** Auto-dismiss the snackbar after this many milliseconds. Set to `0` to keep it open until dismissed. */

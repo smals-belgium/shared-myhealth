@@ -25,6 +25,7 @@ export class Option extends LitElement {
    * The option's value. When selected, the containing form control will receive this value. The value must be unique
    * from other options in the same group. Values may not contain spaces, as spaces are used as delimiters when listing
    * multiple values.
+   * @group form
    */
   @property({ reflect: true }) value = '';
 
@@ -33,7 +34,10 @@ export class Option extends LitElement {
 
   @property({ type: Boolean }) selected = false;
 
-  /** Override to track changes. */
+  /**
+   * Override to track changes.
+   * @group a11y
+   */
   @property({ reflect: true }) override role = 'option';
 
   override connectedCallback() {

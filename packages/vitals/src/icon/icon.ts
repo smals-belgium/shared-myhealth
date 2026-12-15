@@ -61,6 +61,7 @@ export class Icon extends LitElement {
   /**
    * An alternate description to use for assistive devices. If omitted, the icon will be considered presentational and
    * ignored by assistive devices.
+   * @group a11y
    */
   @property() label = '';
 

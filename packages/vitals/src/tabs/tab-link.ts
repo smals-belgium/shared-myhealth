@@ -20,16 +20,28 @@ import styles from './tab-link.css?inline';
 export class TabLink extends TabBase {
   static override readonly styles = unsafeCSS(styles);
 
-  /** The link's destination URL. */
+  /**
+   * The link's destination URL.
+   * @group link
+   */
   @property() href!: string;
 
-  /** Tells the browser where to open the link. */
+  /**
+   * Tells the browser where to open the link.
+   * @group link
+   */
   @property() target: HTMLAnchorElement['target'] = '_self';
 
-  /** Maps to the underlying link's `rel` attribute. */
+  /**
+   * Maps to the underlying link's `rel` attribute.
+   * @group link
+   */
   @property() rel?: string;
 
-  /** Tells the browser to download the linked file as this filename. */
+  /**
+   * Tells the browser to download the linked file as this filename.
+   * @group link
+   */
   @property() download?: string;
 
   override updated(changed: PropertyValues<this>) {

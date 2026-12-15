@@ -34,7 +34,10 @@ export class NavList extends LitElement {
 
   @property({ reflect: true }) appearance: NavListAppearance = 'outlined';
 
-  /** Accessible name of the navigation landmark, e.g. to tell several navigations on the same page apart. */
+  /**
+   * Accessible name of the navigation landmark, e.g. to tell several navigations on the same page apart.
+   * @group a11y
+   */
   @property() label?: string;
 
   @provide({ context: navGroupRendererContext })

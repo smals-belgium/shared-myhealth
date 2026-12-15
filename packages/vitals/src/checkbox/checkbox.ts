@@ -30,9 +30,15 @@ import styles from './checkbox.css?inline';
 export class Checkbox extends CheckboxBase {
   static override readonly styles = unsafeCSS(styles);
 
+  /**
+   * @group a11y
+   */
   @property() override title = '';
 
   @property({ type: Boolean, reflect: true }) checked = false;
+  /**
+   * @group form
+   */
   @property({ type: Boolean, reflect: true }) required = false;
 
   /**

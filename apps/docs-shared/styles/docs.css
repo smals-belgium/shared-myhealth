@@ -595,6 +595,22 @@ summary.nav-group-label:focus-visible {
   color: var(--mh-color-neutral-type);
 }
 
+/* Fixed single-line box so announcing a change never shifts the layout. */
+.controls-status {
+  box-sizing: border-box;
+  height: 2.25rem;
+  margin: 0;
+  padding: 0 1rem;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  line-height: 2.25rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--mh-color-neutral-type);
+  background: #fff;
+  border-bottom: 1px solid var(--mh-color-neutral-border-quieter);
+}
+
 .controls-empty {
   padding: 0.875rem 1rem;
   font-size: 0.875rem;
@@ -632,11 +648,6 @@ summary.nav-group-label:focus-visible {
 
 .controls-table tbody tr:hover td {
   background: var(--mh-color-brand-fill-quieter);
-}
-
-.type-label {
-  color: var(--mh-color-brand-fill);
-  font-size: 0.8125rem;
 }
 
 .default-label {
