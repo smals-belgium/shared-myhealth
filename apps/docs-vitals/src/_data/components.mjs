@@ -79,6 +79,7 @@ function buildElement(decl) {
     tag: decl.tagName,
     childOf: decl.childOf,
     aliases: decl.aliases ?? [],
+    status: decl.status ?? '',
     className: decl.name,
     description: decl.description ?? '',
     properties,
@@ -168,6 +169,9 @@ export default function () {
         elements.find(e => e.tag === `mh-${dir}`) ??
         elements.find(e => !e.childOf),
       aliases,
+      experimental: elements.some(
+        e => !e.childOf?.length && e.status === 'experimental',
+      ),
       searchText: [dir, ...tags, ...aliases].join(' ').toLowerCase(),
       sourceDir: `packages/vitals/src/${dir}`,
     });

@@ -496,6 +496,33 @@ summary.nav-group-label:focus-visible {
   margin: 0 0 0.75rem;
 }
 
+.page-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.experimental-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: none;
+  color: var(--mh-color-warning-type);
+  background: var(--mh-color-warning-fill-quieter);
+  border: 1px solid var(--mh-color-warning-border);
+  border-radius: 999px;
+}
+
+.nav-experimental {
+  color: var(--mh-color-warning-fill);
+  margin-left: 0.375rem;
+  vertical-align: -2px;
+}
+
 /* ── Element sections (component page) ───────────────────────────── */
 
 .element-section {
