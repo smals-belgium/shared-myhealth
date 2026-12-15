@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 
 import { configureDocs } from '../docs-shared/index.mjs';
@@ -8,6 +9,23 @@ export default function (config) {
   const componentsDist = path.join(workspaceRoot, 'packages', 'vitals', 'dist');
 
   config.addPassthroughCopy({ [componentsDist]: 'assets/vitals' });
+  const imagesDir = path.join(
+    import.meta.dirname,
+    'assets',
+    'img',
+    'components',
+  );
+  config.addPassthroughCopy({ [imagesDir]: 'assets/img/components' });
+  // Slugs that have a card image; components without one render an empty card.
+  config.addGlobalData(
+    'componentImages',
+    fs.existsSync(imagesDir)
+      ? fs
+          .readdirSync(imagesDir)
+          .filter(file => file.endsWith('.png'))
+          .map(file => path.basename(file, '.png'))
+      : [],
+  );
   config.addPassthroughCopy('src/styles');
   config.addPassthroughCopy('src/scripts');
 

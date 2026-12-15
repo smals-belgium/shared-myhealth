@@ -746,6 +746,31 @@ summary.nav-group-label:focus-visible {
   max-width: 100%;
 }
 
+/* Natural-size image: centered when it fits, never scaled up, scaled down to
+   the inner width, and clipped at the preview edge when too tall. */
+.component-card-preview--image {
+  align-items: flex-start;
+}
+
+.component-card-preview--image > img {
+  flex: none;
+  margin: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Full-bleed image (e.g. dialog, whose overlay background is part of the art). */
+.component-card-preview--fill {
+  padding: 0;
+}
+
+.component-card-preview--fill > img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: fill;
+}
+
 .component-card-body {
   flex: 1;
   display: flex;

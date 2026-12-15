@@ -3,8 +3,6 @@ layout: layout.njk
 title: Introduction
 ---
 
-{% import "preview.njk" as preview %}
-
 <div class="page-header">
   <h1>Vitals Documentation</h1>
   <p class="page-subtitle">
@@ -18,8 +16,10 @@ title: Introduction
   <div class="component-grid">
     {% for component in components.components %}
       <a href="{{ ('/components/' + component.slug + '/') | url }}" class="component-card">
-        <div class="component-card-preview" inert aria-hidden="true">
-{% if component.primary %}{{ preview.render(component.primary, 'card-' + component.slug) }}{% endif %}
+        <div class="component-card-preview component-card-preview--image{% if component.slug == 'dialog' %} component-card-preview--fill{% endif %}">
+          {% if component.slug in componentImages %}
+            <img src="{{ ('/assets/img/components/' + component.slug + '.png') | url }}" alt="">
+          {% endif %}
         </div>
         <div class="component-card-body">
           <span class="component-entry-name">{{ component.name }}</span>
