@@ -36,7 +36,7 @@ const isPlainActivation = (event: MouseEvent, tab: TabLink): boolean =>
  * @summary Tab groups organize content into separate views where only one view is visible at a time. Implements the
  *  WAI-ARIA APG tabs pattern (manual activation) with roving tabindex keyboard navigation.
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/tabs
- * @status stable
+ * @status experimental
  * @since 1.0
  * @alias tab bar, tab panel, tabbed view, tab strip
  *

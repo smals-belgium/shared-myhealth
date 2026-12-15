@@ -47,6 +47,23 @@ function aliasPlugin() {
   };
 }
 
+// Exposes `@status <stable|experimental|…>` as a `status` string on the declaration so docs can
+// flag components that are not stable yet.
+function statusPlugin() {
+  return {
+    name: 'status',
+    analyzePhase({ ts, node, moduleDoc }) {
+      if (!ts.isClassDeclaration(node)) return;
+      const tag = ts.getJSDocTags(node).find(t => t.tagName.text === 'status');
+      if (!tag || typeof tag.comment !== 'string') return;
+      const decl = moduleDoc.declarations?.find(
+        d => d.name === node.name?.text,
+      );
+      if (decl) decl.status = tag.comment.trim();
+    },
+  };
+}
+
 // Exposes `@group <name>` on a class member as a `group` string on the manifest member. Docs use it
 // to separate properties without a visual impact (e.g. `a11y`, `form`) from the main controls.
 function groupPlugin() {
@@ -84,5 +101,11 @@ export default {
       .filter(sf => globs.find(glob => sf.fileName.includes(glob)));
   },
 
-  plugins: [typeParserPlugin(), childOfPlugin(), aliasPlugin(), groupPlugin()],
+  plugins: [
+    typeParserPlugin(),
+    childOfPlugin(),
+    aliasPlugin(),
+    groupPlugin(),
+    statusPlugin(),
+  ],
 };
