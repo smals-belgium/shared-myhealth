@@ -5,11 +5,11 @@ import {
 } from '@angular/forms';
 
 @Directive({
-  selector: 'mh-slide-toggle',
+  selector: 'mh-switch',
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => SlideToggle),
+      useExisting: forwardRef(() => Switch),
       multi: true,
     },
   ],
@@ -19,6 +19,6 @@ import {
     '(blur)': 'onTouched()',
   },
 })
-export class SlideToggle extends CheckboxControlValueAccessor {
+export class Switch extends CheckboxControlValueAccessor {
   readonly title = input('');
 }

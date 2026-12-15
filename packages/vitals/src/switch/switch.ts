@@ -2,16 +2,16 @@ import { LitElement, PropertyValueMap, html, unsafeCSS } from 'lit';
 import { customElement, property, query } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
-import styles from './slide-toggle.css?inline';
+import styles from './switch.css?inline';
 
 /**
- * @summary A slide toggle is a switch that allows users to toggle an option on or off.
- * @documentation https://smals-belgium.github.io/shared-myhealth/components/slide-toggle
+ * @summary A switch allows users to toggle an option on or off.
+ * @documentation https://smals-belgium.github.io/shared-myhealth/components/switch
  * @status stable
  * @since 1.0
- * @alias switch, toggle, toggle switch, on/off
+ * @alias slide toggle, toggle, toggle switch, on/off
  *
- * @slot - The slide toggle's label. Rendered on the end side by default.
+ * @slot - The switch's label. Rendered on the end side by default.
  * @slot start - Content rendered on the start side of the toggle.
  * @slot end - Content rendered on the end side of the toggle.
  *
@@ -30,8 +30,8 @@ import styles from './slide-toggle.css?inline';
  * @cssstate invalid - Applied when the control is invalid.
  *
  */
-@customElement('mh-slide-toggle')
-export class SlideToggle extends LitElement {
+@customElement('mh-switch')
+export class Switch extends LitElement {
   static override readonly styles = unsafeCSS(styles);
   static formAssociated = true;
   readonly internals = this.attachInternals();

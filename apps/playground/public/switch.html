@@ -2,7 +2,7 @@
 <html lang="nl">
   <head>
     <meta charset="utf-8" />
-    <title>Vitals Playground - slide-toggle</title>
+    <title>Vitals Playground - switch</title>
     <base href="/" />
 
     <meta
@@ -31,47 +31,47 @@
 
   <body>
     <form id="form">
-      <h2>Slide Toggle</h2>
+      <h2>Switch</h2>
       settings:
       <br />
-      <mh-slide-toggle
+      <mh-switch
         name="settings"
         value="notifications"
-        >Enable notifications</mh-slide-toggle
+        >Enable notifications</mh-switch
       >
       <br />
-      <mh-slide-toggle
+      <mh-switch
         name="settings"
         value="darkmode"
         checked
-        >Dark mode</mh-slide-toggle
+        >Dark mode</mh-switch
       >
       <br />
-      <mh-slide-toggle
+      <mh-switch
         style="width: 100%"
         name="settings"
         value="analytics"
       >
         <span slot="start">Analytics</span>
-      </mh-slide-toggle>
+      </mh-switch>
       <br />
-      <mh-slide-toggle
+      <mh-switch
         name="settings"
         value="newsletter"
         checked
         disabled
-        >Newsletter subscription</mh-slide-toggle
+        >Newsletter subscription</mh-switch
       >
       <br />
 
-      <mh-slide-toggle
+      <mh-switch
         style="width: 100%"
         name="settings"
         value="newsletter"
         disabled
       >
         <span slot="start">Newsletter subscription</span>
-      </mh-slide-toggle>
+      </mh-switch>
       <br />
 
       <footer>
