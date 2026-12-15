@@ -38,6 +38,7 @@ export type InputMode =
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/text-input
  * @status stable
  * @since 1.0
+ * @alias text field, textbox, text box
  *
  * @slot - The input label
  * @slot start - An element, such as `<mh-icon>`, placed before the text input.

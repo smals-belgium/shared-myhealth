@@ -19,6 +19,7 @@ export type NavListAppearance = 'outlined' | 'transparent';
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/nav-list
  * @status stable
  * @since 1.0
+ * @alias navigation, nav, link list, list of links
  *
  * @dependency mh-icon
  * @dependency mh-nav-group

@@ -19,6 +19,7 @@ import appearance from './nav-menu.css?inline';
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/nav-menu
  * @status stable
  * @since 1.0
+ * @alias menu, sidebar, side menu, drawer, hamburger menu, accordion menu, collapsible menu
  *
  * @dependency mh-icon
  * @dependency mh-nav-group

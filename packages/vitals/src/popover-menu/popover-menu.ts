@@ -25,6 +25,7 @@ export type PopoverAlignment = 'start' | 'center' | 'end';
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/popover-menu
  * @status stable
  * @since 1.0
+ * @alias dropdown menu, context menu, action menu, popup menu
  *
  * @slot - Default slot contains a list of button and/or link elements.
  *

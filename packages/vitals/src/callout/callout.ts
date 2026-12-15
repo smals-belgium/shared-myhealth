@@ -14,6 +14,7 @@ import { CalloutBase } from './base';
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/callout
  * @status stable
  * @since 1.0
+ * @alias alert, banner, notice, message, info box
  *
  * @dependency mh-icon
  * @dependency mh-icon-button

@@ -21,6 +21,7 @@ export type IconButtonLoudness = Extract<Loudness, 'normal' | 'loud'>;
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/icon-button
  * @status stable
  * @since 1.0
+ * @alias btn icon, icon btn, toolbar button, fab, action button
  *
  * @dependency mh-icon
  *

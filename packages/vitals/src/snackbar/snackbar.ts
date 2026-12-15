@@ -18,6 +18,7 @@ export const DEFAULT_SNACKBAR_DURATION = 3000;
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/snackbar
  * @status stable
  * @since 1.0
+ * @alias toast, notification, toast notification
  *
  * @dependency mh-button
  * @dependency mh-icon-button

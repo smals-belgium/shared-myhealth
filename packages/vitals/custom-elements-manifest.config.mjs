@@ -23,6 +23,30 @@ function childOfPlugin() {
   };
 }
 
+// Exposes `@alias <name>[, <name>…]` as an `aliases` array on the declaration. These are
+// alternative names for the component (e.g. "switch" for the slide toggle) used by docs search.
+function aliasPlugin() {
+  return {
+    name: 'alias',
+    analyzePhase({ ts, node, moduleDoc }) {
+      if (!ts.isClassDeclaration(node)) return;
+      const aliases = ts
+        .getJSDocTags(node)
+        .filter(t => t.tagName.text === 'alias')
+        .flatMap(t =>
+          (typeof t.comment === 'string' ? t.comment : '').split(/\s*,\s*/),
+        )
+        .map(a => a.trim())
+        .filter(Boolean);
+      if (!aliases.length) return;
+      const decl = moduleDoc.declarations?.find(
+        d => d.name === node.name?.text,
+      );
+      if (decl) decl.aliases = aliases;
+    },
+  };
+}
+
 export default {
   globs: ['src/**/*.ts'],
   exclude: ['src/**/*.spec.ts', 'src/**/*.test.ts'],
@@ -36,5 +60,5 @@ export default {
       .filter(sf => globs.find(glob => sf.fileName.includes(glob)));
   },
 
-  plugins: [typeParserPlugin(), childOfPlugin()],
+  plugins: [typeParserPlugin(), childOfPlugin(), aliasPlugin()],
 };

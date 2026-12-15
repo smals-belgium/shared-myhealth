@@ -709,6 +709,42 @@ summary.nav-group-label:focus-visible {
   gap: 1rem;
 }
 
+.component-search {
+  display: grid;
+  gap: 0.375rem;
+  max-width: 28rem;
+  margin-bottom: 1rem;
+}
+
+.component-search-label {
+  font-weight: 600;
+}
+
+.component-search-input {
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  border: 1px solid var(--mh-color-neutral-border);
+  border-radius: 8px;
+}
+
+.component-search-status {
+  min-height: 1.25rem;
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--mh-color-neutral-type);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(*) {
+    animation-duration: 250ms;
+    animation-timing-function: ease;
+  }
+}
+
+.component-card[hidden] {
+  display: none;
+}
+
 .component-card {
   display: flex;
   flex-direction: column;

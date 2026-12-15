@@ -13,6 +13,7 @@ import selectableStyles from './selectable-chip.css?inline';
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/chip
  * @status stable
  * @since 1.0
+ * @alias filter chip, toggle chip, choice chip, selectable tag
  *
  * @event change - Emitted when the chip is selected or deselected.
  *

@@ -11,6 +11,7 @@ import styles from './spinner.css?inline';
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/spinner
  * @status stable
  * @since 1.0
+ * @alias loader, loading, loading indicator, progress, activity indicator, busy indicator
  *
  * @csspart base - The component's base wrapper.
  *

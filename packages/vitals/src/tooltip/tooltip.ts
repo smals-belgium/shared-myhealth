@@ -29,6 +29,7 @@ let tooltipCounter = 0;
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/tooltip
  * @status experimental
  * @since 1.0
+ * @alias hint, hover text, title, info bubble, helper text
  *
  * @slot - The trigger element (preferably a focusable element such as a button or link).
  * @slot content - Optional tooltip content. Takes precedence over the `content` property.

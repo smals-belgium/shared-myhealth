@@ -12,6 +12,7 @@ export type CardAppearance = 'raised' | 'outlined';
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/card
  * @status stable
  * @since 1.0
+ * @alias panel, tile, box, container, surface
  *
  * @slot - The card's main content.
  * @slot header-start - An optional element to display before the title in the header of the card.

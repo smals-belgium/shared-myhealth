@@ -70,6 +70,7 @@ function buildElement(decl) {
   return {
     tag: decl.tagName,
     childOf: decl.childOf,
+    aliases: decl.aliases ?? [],
     className: decl.name,
     description: decl.description ?? '',
     properties,
@@ -142,15 +143,20 @@ export default function () {
   for (const [dir, elements] of dirMap) {
     const summary = elements[0]?.description || `Documentation for ${dir}.`;
 
+    const tags = elements.filter(e => !e.childOf?.length).map(e => e.tag);
+    const aliases = [...new Set(elements.flatMap(e => e.aliases))];
+
     components.push({
       name: dir,
       slug: dir,
       summary,
       elements,
-      tags: elements.filter(e => !e.childOf?.length).map(e => e.tag),
+      tags,
       primary:
         elements.find(e => e.tag === `mh-${dir}`) ??
         elements.find(e => !e.childOf),
+      aliases,
+      searchText: [dir, ...tags, ...aliases].join(' ').toLowerCase(),
       sourceDir: `packages/vitals/src/${dir}`,
     });
   }

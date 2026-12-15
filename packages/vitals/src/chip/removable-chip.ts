@@ -14,6 +14,7 @@ import removableStyles from './removable-chip.css?inline';
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/chip
  * @status stable
  * @since 1.0
+ * @alias dismissible chip, closable chip, removable tag
  *
  * @dependency mh-icon
  *

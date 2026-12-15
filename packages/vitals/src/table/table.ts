@@ -22,6 +22,7 @@ const nextSelectionGroupName = (): string => {
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/table
  * @status experimental
  * @since 1.0
+ * @alias data table, grid, data grid, datagrid
  *
  * @slot header - Column header cells (`mh-table-header-cell` elements).
  * @slot - Body rows (`mh-table-row` elements).
