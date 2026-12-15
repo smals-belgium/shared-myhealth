@@ -15,10 +15,16 @@ export abstract class CheckboxBase extends LitElement {
 
   @query('[part="input"]') el?: HTMLInputElement;
 
-  /** The name used when the control participates in a form submission. */
+  /**
+   * The name used when the control participates in a form submission.
+   * @group form
+   */
   @property({ reflect: true }) name?: string;
 
-  /** The value submitted with the form when the control is checked. */
+  /**
+   * The value submitted with the form when the control is checked.
+   * @group form
+   */
   @property({ reflect: true }) value?: string;
 
   /** Whether the control is disabled. */

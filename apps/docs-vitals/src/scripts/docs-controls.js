@@ -6,8 +6,6 @@
  * Also keeps a live code snippet in sync.
  */
 
-const STATUS_TIMEOUT = 1500;
-
 /** @param {HTMLElement} target */
 function buildSnippet(target) {
   const tag = target.tagName.toLowerCase(),
@@ -62,17 +60,15 @@ function applyProperty(input) {
   }
 
   buildSnippet(target);
-  announceChange(prop, kind === 'boolean' ? input.checked : input.value);
+  announceChange(input, prop, kind === 'boolean' ? input.checked : input.value);
 }
 
-function announceChange(prop, value) {
-  const region = document.getElementById('a11y-status');
-  if (!region) return;
-  region.textContent = `${prop} changed to ${value}`;
-  clearTimeout(region._timer);
-  region._timer = setTimeout(() => {
-    region.textContent = '';
-  }, STATUS_TIMEOUT);
+function announceChange(input, prop, value) {
+  const status = input
+    .closest('.controls-panel')
+    ?.querySelector('.controls-status');
+  if (!status) return;
+  status.textContent = `Last change: ${prop} = ${value === '' ? '(empty)' : value}`;
 }
 
 // Bind all controls

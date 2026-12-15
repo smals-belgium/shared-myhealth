@@ -83,15 +83,27 @@ export class Select extends LitElement {
   @query('[part="label"]') label?: HTMLElement;
   @query('[part="listbox"]') listbox?: HTMLElement;
 
+  /**
+   * @group a11y
+   */
   @property() override title = '';
 
   @property({ reflect: true }) size: SelectSize = 'm';
 
+  /**
+   * @group form
+   */
   @property({ reflect: true }) name?: string;
+  /**
+   * @group form
+   */
   @property({ reflect: true }) value?: string | null;
 
   @property({ reflect: true }) placeholder?: string;
   @property({ type: Boolean, reflect: true }) disabled = false;
+  /**
+   * @group form
+   */
   @property({ type: Boolean, reflect: true }) required = false;
 
   @property({ reflect: true }) help?: string;

@@ -34,13 +34,25 @@ export class Radio extends LitElement {
 
   @query('[part="input"]') el?: HTMLInputElement;
 
+  /**
+   * @group a11y
+   */
   @property() override title = '';
 
+  /**
+   * @group form
+   */
   @property({ reflect: true }) name!: string;
+  /**
+   * @group form
+   */
   @property({ reflect: true }) value!: string;
 
   @property({ type: Boolean, reflect: true }) checked = false;
   @property({ type: Boolean, reflect: true }) disabled = false;
+  /**
+   * @group form
+   */
   @property({ type: Boolean, reflect: true }) required = false;
 
   // Captures the HTML-declared default once; used to restore state on form reset.

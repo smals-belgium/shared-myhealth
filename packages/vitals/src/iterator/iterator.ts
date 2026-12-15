@@ -56,11 +56,20 @@ export class Iterator extends LitElement {
 
   @queryAll('mh-icon-button') navButtons?: NodeListOf<IconButton>;
 
+  /**
+   * @group a11y
+   */
   @property() override title = '';
 
   @property({ reflect: true }) size: IteratorSize = 'm';
 
+  /**
+   * @group form
+   */
   @property({ reflect: true }) name?: string;
+  /**
+   * @group form
+   */
   @property({ reflect: true }) value?: string | null;
 
   @property({ type: Boolean, reflect: true }) disabled = false;

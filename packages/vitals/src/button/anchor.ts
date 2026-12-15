@@ -31,15 +31,27 @@ import { ButtonBase } from './base';
  */
 @customElement('mh-a')
 export class Anchor extends ButtonBase {
+  /**
+   * @group link
+   */
   @property() href!: string;
 
-  /** Tells the browser where to open the link. Only used when `href` is present. */
+  /**
+   * Tells the browser where to open the link. Only used when `href` is present.
+   * @group link
+   */
   @property() target: HTMLAnchorElement['target'] = '_self';
 
-  /** This attribute will map to the underlying link's `rel` attribute. */
+  /**
+   * This attribute will map to the underlying link's `rel` attribute.
+   * @group link
+   */
   @property() rel?: string;
 
-  /** Tells the browser to download the linked file as this filename. */
+  /**
+   * Tells the browser to download the linked file as this filename.
+   * @group link
+   */
   @property() download?: string;
 
   /** Disables the hyperlink even though not natively supported. */

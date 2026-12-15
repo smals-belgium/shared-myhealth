@@ -19,6 +19,9 @@ export abstract class ButtonBase extends LitElement {
 
   @query('[part="base"]') el!: HTMLElement;
 
+  /**
+   * @group a11y
+   */
   @property() override title = '';
 
   /** The button's theme variant. Defaults to `brand` if not within another element with a variant. */

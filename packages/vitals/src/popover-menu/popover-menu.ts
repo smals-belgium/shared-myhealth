@@ -46,7 +46,10 @@ export type PopoverAlignment = 'start' | 'center' | 'end';
 export class PopoverMenu extends LitElement {
   static override readonly styles = [styles, placement].map(unsafeCSS);
 
-  /** The accessible name of the menu, for example "Actions for John Smith". Required. */
+  /**
+   * The accessible name of the menu, for example "Actions for John Smith". Required.
+   * @group a11y
+   */
   @property() label = '';
 
   /** The vertical position of the popover with regards to its trigger: above or below. */
