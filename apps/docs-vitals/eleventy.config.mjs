@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { build } from 'esbuild';
+
 import { configureDocs } from '../docs-shared/index.mjs';
 
 export default function (config) {
@@ -26,6 +28,22 @@ export default function (config) {
           .map(file => path.basename(file, '.png'))
       : [],
   );
+  // The live code snippets are highlighted in the browser with shiki, so bundle it for the static site.
+  const generatedDir = path.join(import.meta.dirname, '.generated');
+  config.on('eleventy.before', () =>
+    build({
+      entryPoints: [path.join(import.meta.dirname, 'shiki-snippet.entry.mjs')],
+      outfile: path.join(generatedDir, 'shiki-snippet.js'),
+      bundle: true,
+      format: 'esm',
+      minify: true,
+      logLevel: 'warning',
+    }),
+  );
+  config.addPassthroughCopy({
+    [path.join(generatedDir, 'shiki-snippet.js')]:
+      'assets/vendor/shiki-snippet.js',
+  });
   config.addPassthroughCopy('src/styles');
   config.addPassthroughCopy('src/scripts');
 

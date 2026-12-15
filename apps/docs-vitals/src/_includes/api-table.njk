@@ -1,0 +1,19 @@
+{% macro render(title, items, type) %}
+  {% if items.length %}
+    <div class="api-section">
+      <h2>{{ title }}</h2>
+      <mh-table class="api-table">
+        <mh-table-header-cell slot="header">Name</mh-table-header-cell>
+        <mh-table-header-cell slot="header">Description</mh-table-header-cell>
+        {% for item in items %}
+          <mh-table-row>
+            <mh-table-cell>
+              <code>{{ item.name or '(default)' }}</code>
+            </mh-table-cell>
+            <mh-table-cell>{{ item.description or '—' }}</mh-table-cell>
+          </mh-table-row>
+        {% endfor %}
+      </mh-table>
+    </div>
+  {% endif %}
+{% endmacro %}

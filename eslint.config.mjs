@@ -10,6 +10,7 @@ export default [
     ignores: [
       '**/*.config.mjs',
       '**/dist',
+      '**/.generated',
       '**/out-tsc',
       '**/vite.config.*.timestamp*',
       '**/vitest.config.*.timestamp*',

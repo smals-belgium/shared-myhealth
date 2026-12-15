@@ -8,6 +8,7 @@ permalink: "components/{{ component.slug }}/index.html"
 ---
 
 {% import "preview.njk" as preview %}
+{% import "api-table.njk" as apiTable %}
 
 <div class="page-header">
   <h1 class="page-title">
@@ -27,17 +28,25 @@ permalink: "components/{{ component.slug }}/index.html"
   </p>
 </div>
 {% if component.elements.length %}
-  {% for element in component.elements %}
+  {% set hasVariants = component.elements.length > 1 %}
+  {% if hasVariants %}
+    <mh-tab-group selected-index="0">
+    {% endif %}
+    {% for element in component.elements %}
+      {% if hasVariants %}
+        <mh-tab label="{{ element.tag }}">
+        {% endif %}
     {% set previewId = 'preview-' + component.slug + '-' + loop.index %}
-    <section class="element-section" aria-labelledby="{{ previewId }}-title">
-      <h2 id="{{ previewId }}-title">
-        <code>&lt;{{ element.tag }}&gt;</code>
-      </h2>
+    <section class="element-section" aria-label="{{ element.tag }}">
       {% if element.description %}
         <p class="element-description">{{ element.description }}</p>
       {% endif %}
       {# ── Canvas ── #}
       <div class="canvas" aria-label="{{ element.tag }} live preview">
+        <button type="button" class="canvas-background-toggle" aria-pressed="false" title="Toggle colored background">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg>
+          <span class="visually-hidden">Colored background</span>
+        </button>
         <div class="canvas-inner">
           {{ preview.render(element, previewId) }}
         </div>
@@ -47,165 +56,121 @@ permalink: "components/{{ component.slug }}/index.html"
         <div class="snippet-header">
           <span>Code</span>
         </div>
-        <pre class="snippet-pre"><code class="snippet-code"></code></pre>
+        <div class="snippet-body"></div>
       </div>
       {# ── Controls panel ── #}
       <div class="controls-panel">
         <div class="controls-header">
           <span>Controls</span>
         </div>
-        {% if element.properties.length %}
+        {% if element.properties.length or element.cssProperties.length %}
           <p class="controls-status" role="status">No changes yet: use the controls to make modifications.</p>
           <form aria-label="{{ element.tag }} property controls">
-            <table class="controls-table">
-              <thead>
-                <tr>
-                  <th scope="col">Property</th>
-                  <th scope="col">Default</th>
-                  <th scope="col">Control</th>
-                </tr>
-              </thead>
-              <tbody>
-                {% for prop in element.properties %}
-                  <tr>
-                    <td>
+            {% if element.properties.length %}
+            <mh-table class="controls-table">
+              <mh-table-header-cell slot="header">Property</mh-table-header-cell>
+              <mh-table-header-cell slot="header">Default</mh-table-header-cell>
+              <mh-table-header-cell slot="header">Control</mh-table-header-cell>
+              {% for prop in element.properties %}
+                <mh-table-row>
+                  <mh-table-cell>
+                    <div>
                       <code>{{ prop.name }}</code>
                       {% if prop.description %}
                         <p class="prop-description">{{ prop.description }}</p>
                       {% endif %}
-                    </td>
-                    <td>
-                      <code class="default-label">{{ prop.defaultValue or '—' }}</code>
-                    </td>
-                    <td>
-                      {% if prop.kind === 'boolean' %}
-                        <input type="checkbox" class="property-input" aria-label="Toggle {{ prop.name }}" data-target="{{ previewId }}" data-property="{{ prop.name }}" data-kind="boolean" data-default-value="{{ prop.defaultValue }}" {% if prop.defaultValue === 'true' %} checked {% endif %}/>
-                      {% elseif prop.kind === 'select' and prop.options.length %}
-                        <select class="property-input" aria-label="Set {{ prop.name }}" data-target="{{ previewId }}" data-property="{{ prop.name }}" data-kind="select" data-default-value="{{ prop.defaultValue }}">
-                          <option value="">(unset)</option>
-                          {% for option in prop.options %}
-                            <option value="{{ option }}" {% if prop.defaultValue === option %} selected {% endif %}>
-                              {{ option }}
-                            </option>
+                    </div>
+                  </mh-table-cell>
+                  <mh-table-cell>
+                    <code class="default-label">{{ prop.defaultValue or '—' }}</code>
+                  </mh-table-cell>
+                  <mh-table-cell>
+                    {% if prop.kind === 'boolean' %}
+                      <mh-checkbox class="property-input" data-target="{{ previewId }}" data-property="{{ prop.name }}" data-kind="boolean" data-default-value="{{ prop.defaultValue }}" {% if prop.defaultValue === 'true' %} checked {% endif %}>
+                        <span class="visually-hidden">Toggle {{ prop.name }}</span>
+                      </mh-checkbox>
+                    {% elseif prop.kind === 'select' and prop.options.length %}
+                      <mh-select size="s" class="property-input" value="{{ prop.defaultValue }}" data-target="{{ previewId }}" data-property="{{ prop.name }}" data-kind="select" data-default-value="{{ prop.defaultValue }}">
+                        <span class="visually-hidden" slot="label">Set {{ prop.name }}</span>
+                        {% if not prop.defaultValue %}
+                          <mh-option value="">(unset)</mh-option>
+                        {% endif %}
+                        {% for option in prop.options %}
+                          <mh-option value="{{ option }}">{{ option }}</mh-option>
+                        {% endfor %}
+                      </mh-select>
+                    {% else %}
+                      {% set kind = 'number' if prop.kind === 'number' else 'text' %}
+                      <mh-text-input size="s" class="property-input" value="{{ prop.defaultValue }}" data-target="{{ previewId }}" data-property="{{ prop.name }}" data-kind="{{ kind }}" data-default-value="{{ prop.defaultValue }}">
+                        <span class="visually-hidden">Set {{ prop.name }}</span>
+                      </mh-text-input>
+                    {% endif %}
+                  </mh-table-cell>
+                </mh-table-row>
+              {% endfor %}
+            </mh-table>
+            {% endif %}
+            {% if element.cssProperties.length %}
+              <div class="controls-header controls-header--section">
+                <span>CSS custom properties</span>
+              </div>
+              <mh-table class="controls-table css-controls-table">
+                <mh-table-header-cell slot="header">Name</mh-table-header-cell>
+                <mh-table-header-cell slot="header">Control</mh-table-header-cell>
+                {% for cssProp in element.cssProperties %}
+                  <mh-table-row>
+                    <mh-table-cell>
+                      <div>
+                        <code>{{ cssProp.name }}</code>
+                        {% if cssProp.description %}
+                          <p class="prop-description">{{ cssProp.description }}</p>
+                        {% endif %}
+                      </div>
+                    </mh-table-cell>
+                    <mh-table-cell>
+                      {% if cssProp.kind === 'select' %}
+                        <mh-select size="s" class="property-input" value="{{ cssProp.defaultOption }}" data-target="{{ previewId }}" data-property="{{ cssProp.name }}" data-kind="css-var" data-default-value="{{ cssProp.defaultOption }}" data-resolve-default="{{ '' if cssProp.defaultOption else 'true' }}">
+                          <span class="visually-hidden" slot="label">Set {{ cssProp.name }}</span>
+                          {% if cssProp.isColor %}
+                            <span slot="start" class="swatch swatch--selected" aria-hidden="true"></span>
+                          {% endif %}
+                          {% for option in cssProp.options %}
+                            {% if cssProp.isColor %}
+                              <mh-option value="{{ option }}" label="{{ option }}">
+                                <span class="swatch" style="background: var({{ option }})" title="{{ option }}"></span>
+                              </mh-option>
+                            {% else %}
+                              <mh-option value="{{ option }}">{{ option }}</mh-option>
+                            {% endif %}
                           {% endfor %}
-                        </select>
-                      {% elseif prop.kind === 'number' %}
-                        <input type="number" class="property-input" aria-label="Set {{ prop.name }}" data-target="{{ previewId }}" data-property="{{ prop.name }}" data-kind="number" data-default-value="{{ prop.defaultValue }}" value="{{ prop.defaultValue }}"/>
+                        </mh-select>
                       {% else %}
-                        <input type="text" class="property-input" aria-label="Set {{ prop.name }}" data-target="{{ previewId }}" data-property="{{ prop.name }}" data-kind="text" data-default-value="{{ prop.defaultValue }}" value="{{ prop.defaultValue }}"/>
+                        <mh-text-input size="s" class="property-input" value="{{ cssProp.rawDefault }}" data-target="{{ previewId }}" data-property="{{ cssProp.name }}" data-kind="css-text" data-default-value="{{ cssProp.rawDefault }}" data-resolve-default="{{ '' if cssProp.rawDefault else 'true' }}">
+                          <span class="visually-hidden">Set {{ cssProp.name }}</span>
+                        </mh-text-input>
                       {% endif %}
-                    </td>
-                  </tr>
+                    </mh-table-cell>
+                  </mh-table-row>
                 {% endfor %}
-              </tbody>
-            </table>
+              </mh-table>
+            {% endif %}
           </form>
         {% else %}
           <p class="controls-empty">This element has no configurable properties.</p>
         {% endif %}
       </div>
-      {# ── API Reference: Slots ── #}
-      {% if element.slots.length %}
-        <div class="api-section">
-          <h3>Slots</h3>
-          <table class="api-table">
-            <thead>
-              <tr>
-                <th scope="col">Name</th>
-                <th scope="col">Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              {% for slot in element.slots %}
-                <tr>
-                  <td>
-                    <code>{{ slot.name or '(default)' }}</code>
-                  </td>
-                  <td>{{ slot.description or '—' }}</td>
-                </tr>
-              {% endfor %}
-            </tbody>
-          </table>
-        </div>
-      {% endif %}
-      {# ── API Reference: Events ── #}
-      {% if element.events.length %}
-        <div class="api-section">
-          <h3>Events</h3>
-          <table class="api-table">
-            <thead>
-              <tr>
-                <th scope="col">Name</th>
-                <th scope="col">Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              {% for event in element.events %}
-                <tr>
-                  <td>
-                    <code>{{ event.name }}</code>
-                  </td>
-                  <td>{{ event.description or '—' }}</td>
-                </tr>
-              {% endfor %}
-            </tbody>
-          </table>
-        </div>
-      {% endif %}
-      {# ── API Reference: CSS Parts ── #}
-      {% if element.cssParts.length %}
-        <div class="api-section">
-          <h3>CSS Parts</h3>
-          <table class="api-table">
-            <thead>
-              <tr>
-                <th scope="col">Name</th>
-                <th scope="col">Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              {% for part in element.cssParts %}
-                <tr>
-                  <td>
-                    <code>{{ part.name }}</code>
-                  </td>
-                  <td>{{ part.description or '—' }}</td>
-                </tr>
-              {% endfor %}
-            </tbody>
-          </table>
-        </div>
-      {% endif %}
-      {# ── API Reference: CSS Custom Properties ── #}
-      {% if element.cssProperties.length %}
-        <div class="api-section">
-          <h3>CSS Custom Properties</h3>
-          <table class="api-table">
-            <thead>
-              <tr>
-                <th scope="col">Name</th>
-                <th scope="col">Default</th>
-                <th scope="col">Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              {% for prop in element.cssProperties %}
-                <tr>
-                  <td>
-                    <code>{{ prop.name }}</code>
-                  </td>
-                  <td>
-                    <code class="default-label">{{ prop.default or '—' }}</code>
-                  </td>
-                  <td>{{ prop.description or '—' }}</td>
-                </tr>
-              {% endfor %}
-            </tbody>
-          </table>
-        </div>
-      {% endif %}
-    </section>
-  {% endfor %}
+      {# ── API Reference ── #}
+      {{ apiTable.render('Slots', element.slots, 'slot') }}
+      {{ apiTable.render('Events', element.events, 'event') }}
+      {{ apiTable.render('CSS Parts', element.cssParts, 'part') }}
+          </section>
+    {% if hasVariants %}
+    </mh-tab>
+  {% endif %}
+{% endfor %}
+{% if hasVariants %}
+</mh-tab-group>
+{% endif %}
 {% else %}
   <p>No custom elements found in
     <code>{{ component.sourceDir }}</code>.</p>
