@@ -25,6 +25,7 @@ export type SelectSize = Extract<Size, 's' | 'm'>;
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/select
  * @status stable
  * @since 1.0
+ * @alias dropdown, drop-down, dropdown list, combobox, listbox, multiselect, option list
  *
  * @dependency mh-icon
  * @dependency mh-option

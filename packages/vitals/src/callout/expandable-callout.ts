@@ -18,6 +18,7 @@ export const calloutCloseDirective = 'mh-callout-close';
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/expandable-callout
  * @status stable
  * @since 1.0
+ * @alias collapsible callout
  *
  * @dependency mh-icon
  *

@@ -11,6 +11,7 @@ import styles from './checkbox.css?inline';
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/checkbox
  * @status stable
  * @since 1.0
+ * @alias check, tick box, tickbox, check box
  *
  * @slot - The checkbox' label.
  *

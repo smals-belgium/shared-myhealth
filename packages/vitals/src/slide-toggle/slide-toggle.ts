@@ -9,6 +9,7 @@ import styles from './slide-toggle.css?inline';
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/slide-toggle
  * @status stable
  * @since 1.0
+ * @alias switch, toggle, toggle switch, on/off
  *
  * @slot - The slide toggle's label. Rendered on the end side by default.
  * @slot start - Content rendered on the start side of the toggle.

@@ -24,6 +24,7 @@ declare global {
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/dialog
  * @status stable
  * @since 1.0
+ * @alias modal, popup, pop-up
  *
  * @event mh-after-opened - Emitted after the dialog has opened.
  * @event mh-after-closed - Emitted after the dialog has closed. The `result` property carries the optional close value.

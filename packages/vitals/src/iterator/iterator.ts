@@ -33,6 +33,7 @@ const getValueAtOffset = (host: HTMLElement, offset: number) =>
  * iterator can open a month grid select by clicking the selected month.
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/iterator
  * @status experimental
+ * @alias stepper, spinner input, carousel, pager, previous next, cycler, option picker
  *
  * @dependency mh-icon-button
  * @dependency mh-option

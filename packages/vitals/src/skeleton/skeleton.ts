@@ -26,6 +26,7 @@ export const DEFAULT_SKELETON_COUNT = 7;
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/skeleton
  * @status stable
  * @since 1.0
+ * @alias placeholder, loading placeholder, shimmer, skeleton loader, content loader
  *
  * @csspart indicator - A skeleton row, responsible for its color and animation. One is rendered per `count`.
  *

@@ -14,6 +14,7 @@ export type ChipVariant = Variant | 'tertiary';
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/chip
  * @status stable
  * @since 1.0
+ * @alias tag, badge, pill, label
  *
  * @slot - The chip's label.
  * @slot start - An element, such as `<mh-icon>`, placed before the label.

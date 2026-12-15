@@ -11,6 +11,7 @@ import styles from './radio.css?inline';
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/radio
  * @status stable
  * @since 1.0
+ * @alias radio button, radio group, single choice, choice
  *
  * @slot - The radio's label.
  *

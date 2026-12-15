@@ -13,9 +13,14 @@ title: Introduction
 </div>
 <section aria-labelledby="components-heading">
   <h2 id="components-heading">Components</h2>
+  <div class="component-search">
+    <label for="component-search" class="component-search-label">Search components</label>
+    <input id="component-search" type="search" class="component-search-input" placeholder="Name, tag or alternative name, e.g. switch" autocomplete="off">
+    <p id="component-search-status" class="component-search-status" role="status"></p>
+  </div>
   <div class="component-grid">
     {% for component in components.components %}
-      <a href="{{ ('/components/' + component.slug + '/') | url }}" class="component-card">
+      <a href="{{ ('/components/' + component.slug + '/') | url }}" class="component-card" data-search="{{ component.searchText }}">
         <div class="component-card-preview component-card-preview--image{% if component.slug == 'dialog' %} component-card-preview--fill{% endif %}">
           {% if component.slug in componentImages %}
             <img src="{{ ('/assets/img/components/' + component.slug + '.png') | url }}" alt="">
@@ -31,3 +36,4 @@ title: Introduction
     {% endfor %}
   </div>
 </section>
+<script defer src="{{ '/scripts/component-search.js' | url }}"></script>

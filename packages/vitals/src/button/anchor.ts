@@ -10,6 +10,7 @@ import { ButtonBase } from './base';
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/button
  * @status stable
  * @since 1.0
+ * @alias link, anchor, hyperlink
  *
  * @dependency mh-icon
  *

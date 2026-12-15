@@ -14,6 +14,7 @@ import { ButtonBase } from './base';
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/button
  * @status stable
  * @since 1.0
+ * @alias btn, action, submit
  *
  * @dependency mh-spinner
  *

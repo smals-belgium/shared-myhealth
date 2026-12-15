@@ -38,6 +38,7 @@ const isPlainActivation = (event: MouseEvent, tab: TabLink): boolean =>
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/tabs
  * @status stable
  * @since 1.0
+ * @alias tab bar, tab panel, tabbed view, tab strip
  *
  * @event mh-tab-group-selected-change - Emitted when the selected tab changes. The `index` property carries the
  *  newly selected tab's index.

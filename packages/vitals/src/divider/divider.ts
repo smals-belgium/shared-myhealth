@@ -11,6 +11,7 @@ import styles from './divider.css?inline';
  * @documentation https://smals-belgium.github.io/shared-myhealth/components/divider
  * @status stable
  * @since 1.0
+ * @alias separator, hr, horizontal rule, rule, line, spacer
  *
  * @cssproperty [--mh-divider__color=var(--mh-color-neutral-border)] - The color of the divider line.
  * @cssproperty [--mh-divider__size-width=var(--mh-border-width-s)] - The thickness of the divider line.
