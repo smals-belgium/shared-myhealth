@@ -34,13 +34,13 @@ export type PopoverAlignment = 'start' | 'center' | 'end';
  *
  * @cssstate open - Applied when the menu is displayed
  *
- * @csspropery --mh-popover-menu__size-border-radius - The corner radius of the panel and of each projected menu item.
- * @csspropery --mh-popover-menu__box-shadow - The shadow of the floating panel.
+ * @cssproperty --mh-popover-menu__size-border-radius - The corner radius of the panel and of each projected menu item.
+ * @cssproperty --mh-popover-menu__box-shadow - The shadow of the floating panel.
  *
- * @csspropery --mh-popover-menu-item__color-fill - The background colour of each projected menu item.
- * @csspropery --mh-popover-menu-item__color-fill__hover - The hover colour of each projected menu item.
- * @csspropery --mh-popover-menu-item__color-fill__selected - The selection colour of each projected menu item.
- * @csspropery --mh-popover-menu-item__color-type - The text colour of each projected menu item.
+ * @cssproperty --mh-popover-menu-item__color-fill - The background colour of each projected menu item.
+ * @cssproperty --mh-popover-menu-item__color-fill__hover - The hover colour of each projected menu item.
+ * @cssproperty --mh-popover-menu-item__color-fill__selected - The selection colour of each projected menu item.
+ * @cssproperty --mh-popover-menu-item__color-type - The text colour of each projected menu item.
  */
 @customElement('mh-popover-menu')
 export class PopoverMenu extends LitElement {

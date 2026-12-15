@@ -529,10 +529,52 @@ summary.nav-group-label:focus-visible {
   margin-bottom: 3rem;
 }
 
-.element-section > h2 {
-  font-size: 1rem;
-  margin: 0 0 0.625rem;
-  color: var(--mh-color-neutral-type-loud);
+mh-tab > .element-section {
+  padding-top: 1.25rem;
+}
+
+.element-description {
+  margin: 0 0 0.75rem;
+}
+
+/* ── Code snippet panel ───────────────────────────────────────────── */
+
+.snippet-panel {
+  background: #fff;
+  border-left: 1px solid var(--mh-color-neutral-border-quieter);
+  border-right: 1px solid var(--mh-color-neutral-border-quieter);
+}
+
+.snippet-header {
+  display: flex;
+  align-items: center;
+  padding: 0.4rem 1rem;
+  background: var(--mh-color-neutral-fill-quieter);
+  border-top: 1px solid var(--mh-color-neutral-border-quieter);
+  border-bottom: 1px solid var(--mh-color-neutral-border-quieter);
+}
+
+.snippet-header span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mh-color-neutral-type);
+}
+
+.snippet-body pre {
+  margin: 0;
+  padding: 0.875rem 1rem;
+  overflow-x: auto;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.snippet-body code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
 }
 
 /* ── Canvas (live preview) ────────────────────────────────────────── */
@@ -550,40 +592,41 @@ summary.nav-group-label:focus-visible {
   overflow: hidden;
 }
 
-/* Subtle checkerboard to indicate transparent canvas */
-.canvas::before {
-  content: '';
+.canvas--colored {
+  background-color: #fff;
+  background-image: linear-gradient(315deg, #0085e540, #40e4ad40);
+}
+
+.canvas-background-toggle {
   position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(
-      45deg,
-      var(--mh-color-neutral-fill-quieter) 25%,
-      transparent 25%
-    ),
-    linear-gradient(
-      -45deg,
-      var(--mh-color-neutral-fill-quieter) 25%,
-      transparent 25%
-    ),
-    linear-gradient(
-      45deg,
-      transparent 75%,
-      var(--mh-color-neutral-fill-quieter) 75%
-    ),
-    linear-gradient(
-      -45deg,
-      transparent 75%,
-      var(--mh-color-neutral-fill-quieter) 75%
-    );
-  background-size: 20px 20px;
-  background-position:
-    0 0,
-    0 10px,
-    10px -10px,
-    -10px 0;
-  opacity: 0.5;
-  pointer-events: none;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: var(--mh-color-neutral-type);
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color var(--mh-transition-fast) var(--mh-transition-easing);
+}
+
+.canvas-background-toggle:hover {
+  color: var(--mh-color-neutral-type-louder);
+  background: var(--mh-color-neutral-fill-quieter);
+}
+
+.canvas-background-toggle[aria-pressed='true'] {
+  color: var(--mh-color-brand-fill);
+}
+
+.canvas-background-toggle:focus-visible {
+  outline: 2px solid var(--mh-color-brand-fill);
+  outline-offset: 2px;
 }
 
 .canvas-inner {
@@ -645,36 +688,71 @@ summary.nav-group-label:focus-visible {
   margin: 0;
 }
 
-.controls-table {
-  width: 100%;
-  border-collapse: collapse;
+.controls-table,
+.api-table {
   font-size: 0.875rem;
 }
 
-.controls-table th {
-  text-align: left;
-  padding: 0.5rem 1rem;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+.controls-table mh-table-cell,
+.api-table mh-table-cell {
+  padding: var(--mh-space-xs) var(--mh-space-s);
+}
+
+.controls-table mh-table-header-cell,
+.api-table mh-table-header-cell {
+  padding: var(--mh-space-xs) var(--mh-space-s);
+  font-size: 0.75rem;
+}
+
+.api-table mh-table-row > mh-table-cell:first-of-type {
+  white-space: nowrap;
+}
+
+.api-table mh-table-row > mh-table-cell:last-of-type {
+  font-size: 0.8125rem;
+}
+
+.api-table {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--mh-color-neutral-border-quieter);
+  border-radius: 8px;
+}
+
+.swatch {
+  display: block;
+  width: 8rem;
+  height: 1rem;
+  border: 1px solid var(--mh-color-neutral-border);
+  border-radius: 4px;
+}
+
+.swatch--selected {
+  width: 6rem;
+}
+
+.controls-header--section {
+  border-top: 1px solid var(--mh-color-neutral-border-quieter);
+}
+
+.css-controls-table mh-table-row > mh-table-cell:first-of-type,
+.css-controls-table mh-table-header-cell:first-of-type {
+  width: 65%;
+}
+
+.api-section {
+  margin-top: 1.5rem;
+}
+
+.api-section h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+.prop-description {
+  margin: 0.25rem 0 0;
   color: var(--mh-color-neutral-type);
-  background: var(--mh-color-neutral-fill-quieter);
-  border-bottom: 1px solid var(--mh-color-neutral-border-quieter);
-}
-
-.controls-table td {
-  padding: 0.5rem 1rem;
-  border-bottom: 1px solid var(--mh-color-neutral-border-quieter);
-  vertical-align: middle;
-}
-
-.controls-table tr:last-child td {
-  border-bottom: none;
-}
-
-.controls-table tbody tr:hover td {
-  background: var(--mh-color-brand-fill-quieter);
+  font-size: 0.8125rem;
 }
 
 .default-label {
@@ -682,24 +760,13 @@ summary.nav-group-label:focus-visible {
   font-size: 0.8125rem;
 }
 
-.controls-table input[type='text'],
-.controls-table input[type='number'],
-.controls-table select {
-  width: 100%;
-  border: 1px solid var(--mh-color-neutral-border-quiet);
-  border-radius: 4px;
-  padding: 0.3rem 0.5rem;
-  font-size: 0.875rem;
-  background: var(--mh-color-neutral-type-quieter);
-  color: var(--mh-color-neutral-type-louder);
-  transition: border-color var(--mh-transition-fast) var(--mh-transition-easing);
-}
-
-.controls-table input:focus-visible,
-.controls-table select:focus-visible {
-  outline: 2px solid var(--mh-color-brand-fill);
-  outline-offset: 2px;
-  border-color: var(--mh-color-brand-fill);
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* ── Home page component listing ──────────────────────────────────── */

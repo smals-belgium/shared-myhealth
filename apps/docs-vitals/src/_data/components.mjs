@@ -68,7 +68,77 @@ function toProperty(member) {
   };
 }
 
-function buildElement(decl) {
+/** Theme variable families offered as options for a custom property control. */
+const THEME_GROUPS = {
+  'color-type': /^color-[a-z]+-type/u,
+  'color-fill': /^color-[a-z]+-fill/u,
+  'color-border': /^color-[a-z]+-border/u,
+  space: /^space-/u,
+  radius: /^border-radius/u,
+  'border-width': /^border-width-/u,
+  height: /^form-control-height-/u,
+};
+
+/** Reads the `--mh-*` variables the theme defines, grouped by family. */
+function loadThemeGroups(themeCssPath) {
+  if (!fs.existsSync(themeCssPath)) return {};
+  const css = fs.readFileSync(themeCssPath, 'utf8'),
+    names = [
+      ...new Set([...css.matchAll(/(--mh-[a-z0-9-]+)\s*:/gu)].map(m => m[1])),
+    ];
+  return Object.fromEntries(
+    Object.entries(THEME_GROUPS).map(([group, regex]) => [
+      group,
+      names.filter(name => regex.test(name.slice('--mh-'.length))),
+    ]),
+  );
+}
+
+function groupOfVariable(name) {
+  const bare = name.replace(/^--mh-/u, '');
+  return (
+    Object.entries(THEME_GROUPS).find(([, regex]) => regex.test(bare))?.[0] ??
+    null
+  );
+}
+
+/** Guesses the variable family from the property name, for properties without a `var(--mh-…)` default. */
+function groupFromName(name) {
+  const suffix = name.replace(/^--mh-[a-z-]+?__/u, '');
+  if (suffix.startsWith('color') || suffix.endsWith('color')) {
+    if (/border|focus/u.test(suffix)) return 'color-border';
+    if (/type|icon|close|chevron|indicator/u.test(suffix)) return 'color-type';
+    return 'color-fill';
+  }
+  if (suffix === 'size-space') return 'space';
+  if (suffix === 'size-border-radius') return 'radius';
+  if (suffix === 'size-height') return 'height';
+  return null;
+}
+
+/**
+ * Describes the control for a documented CSS custom property: a select of
+ * matching theme variables when the property fits a known family, otherwise a text input.
+ */
+function toCssProperty(prop, themeGroups) {
+  const rawDefault = prop.default?.trim() ?? '',
+    varDefault = /^var\((--mh-[a-z0-9-]+)\)$/u.exec(rawDefault)?.[1],
+    group =
+      (varDefault && groupOfVariable(varDefault)) || groupFromName(prop.name),
+    options = group ? (themeGroups[group] ?? []) : [];
+
+  return {
+    name: prop.name,
+    description: prop.description ?? '',
+    rawDefault,
+    kind: options.length ? 'select' : 'text',
+    isColor: Boolean(group?.startsWith('color-')),
+    options,
+    defaultOption: varDefault && options.includes(varDefault) ? varDefault : '',
+  };
+}
+
+function buildElement(decl, themeGroups) {
   const allProperties = (decl.members ?? []).map(toProperty).filter(Boolean);
   // Properties tagged with `@group` have no visual impact; they are kept
   // separately and not shown as controls for now.
@@ -87,7 +157,9 @@ function buildElement(decl) {
     slots: (decl.slots ?? []).filter(s => s.name !== undefined),
     events: (decl.events ?? []).filter(e => e.description),
     cssParts: decl.cssParts ?? [],
-    cssProperties: decl.cssProperties ?? [],
+    cssProperties: (decl.cssProperties ?? []).map(prop =>
+      toCssProperty(prop, themeGroups),
+    ),
   };
 }
 
@@ -108,6 +180,9 @@ export default function () {
     return { generatedAt: new Date().toISOString(), components: [] };
   }
 
+  const themeGroups = loadThemeGroups(
+    path.join(rootDir, 'packages', 'vitals', 'dist', 'theme.css'),
+  );
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 
   // Group declarations by component directory
@@ -124,7 +199,7 @@ export default function () {
       if (!dirMap.has(dir)) {
         dirMap.set(dir, []);
       }
-      dirMap.get(dir).push(buildElement(decl));
+      dirMap.get(dir).push(buildElement(decl, themeGroups));
     }
   }
 
@@ -153,7 +228,9 @@ export default function () {
 
   const components = [];
 
-  for (const [dir, elements] of dirMap) {
+  for (const [dir, allElements] of dirMap) {
+    // Child components are not shown for now; they are still attached above so they can be reinstated later
+    const elements = allElements.filter(e => !e.childOf?.length);
     const summary = elements[0]?.description || `Documentation for ${dir}.`;
 
     const tags = elements.filter(e => !e.childOf?.length).map(e => e.tag);

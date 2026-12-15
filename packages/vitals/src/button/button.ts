@@ -34,13 +34,13 @@ import { ButtonBase } from './base';
  *
  * @cssstate loading - Applied when the button is in the loading state.
  *
- * @csspropery --mh-button__layout-align - The alignment of the button contents with respect to the container.
- * @csspropery --mh-button__size-border-radius - Corner radius, fully rounded by default.
- * @csspropery --mh-button__size-border-width - Width of the border (for outlined appearance).
- * @csspropery --mh-button__size-gap - Gap between the start, main and end content.
- * @csspropery --mh-button__size-height - Height of the button.
- * @csspropery --mh-button__size-inset - Inline padding, as a `padding-inline` value (`start end` when two values).
- * @csspropery --mh-button__size-type-weight - Font weight of the text; slightly bolder than copy by default.
+ * @cssproperty --mh-button__layout-align - The alignment of the button contents with respect to the container.
+ * @cssproperty --mh-button__size-border-radius - Corner radius, fully rounded by default.
+ * @cssproperty --mh-button__size-border-width - Width of the border (for outlined appearance).
+ * @cssproperty --mh-button__size-gap - Gap between the start, main and end content.
+ * @cssproperty --mh-button__size-height - Height of the button.
+ * @cssproperty --mh-button__size-inset - Inline padding, as a `padding-inline` value (`start end` when two values).
+ * @cssproperty --mh-button__size-type-weight - Font weight of the text; slightly bolder than copy by default.
  */
 @customElement('mh-button')
 export class Button extends ButtonBase {
