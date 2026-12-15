@@ -17,9 +17,9 @@ import { PopoverMenuSandbox } from './popover-menu-ng.sandbox';
 import { RadioSandbox } from './radio-ng.sandbox';
 import { SelectSandbox } from './select-ng.sandbox';
 import { SkeletonSandbox } from './skeleton-ng.sandbox';
-import { SlideToggleSandbox } from './slide-toggle-ng.sandbox';
 import { SnackbarSandbox } from './snackbar-ng.sandbox';
 import { SpinnerSandbox } from './spinner-ng.sandbox';
+import { SwitchSandbox } from './switch-ng.sandbox';
 import { TableComponent } from './table-ng.sandbox';
 import { TabsSandbox } from './tabs-ng.sandbox';
 import { TextInputSandbox } from './text-input-ng.sandbox';
@@ -96,16 +96,16 @@ export const appRoutes: Route[] = [
     component: SkeletonSandbox,
   },
   {
-    path: 'slide-toggle',
-    component: SlideToggleSandbox,
-  },
-  {
     path: 'snackbar',
     component: SnackbarSandbox,
   },
   {
     path: 'spinner',
     component: SpinnerSandbox,
+  },
+  {
+    path: 'switch',
+    component: SwitchSandbox,
   },
   {
     path: 'table',

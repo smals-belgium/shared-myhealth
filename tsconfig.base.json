@@ -50,11 +50,11 @@
       "@smals-belgium-shared/vitals-ng/skeleton": [
         "./packages/vitals-ng/src/skeleton/index.ts"
       ],
-      "@smals-belgium-shared/vitals-ng/slide-toggle": [
-        "./packages/vitals-ng/src/slide-toggle/index.ts"
-      ],
       "@smals-belgium-shared/vitals-ng/spinner": [
         "./packages/vitals-ng/src/spinner/index.ts"
+      ],
+      "@smals-belgium-shared/vitals-ng/switch": [
+        "./packages/vitals-ng/src/switch/index.ts"
       ],
       "@smals-belgium-shared/vitals-ng/tabs": [
         "./packages/vitals-ng/src/tabs/index.ts"

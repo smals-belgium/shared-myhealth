@@ -7,22 +7,22 @@ import {
   polyfillElementInternals,
 } from '../core/testing';
 
-import './slide-toggle';
-import type { SlideToggle } from './slide-toggle';
+import './switch';
+import type { Switch } from './switch';
 
 beforeAll(polyfillElementInternals);
 
-describe('slide-toggle', () => {
-  const getInput = (el: SlideToggle) => part<HTMLInputElement>('input', el);
+describe('switch', () => {
+  const getInput = (el: Switch) => part<HTMLInputElement>('input', el);
 
   describe('accessibility', () => {
     it('passes accessibility tests', async () => {
       await assertAccessibility(
         await fixture(
-          html`<mh-slide-toggle
+          html`<mh-switch
             name="a"
             value="1"
-            >Enable</mh-slide-toggle
+            >Enable</mh-switch
           >`,
         ),
       );
@@ -31,11 +31,11 @@ describe('slide-toggle', () => {
     it('is accessible when checked', async () => {
       await assertAccessibility(
         await fixture(
-          html`<mh-slide-toggle
+          html`<mh-switch
             name="b"
             value="1"
             checked
-            >Enable</mh-slide-toggle
+            >Enable</mh-switch
           >`,
         ),
       );
@@ -44,11 +44,11 @@ describe('slide-toggle', () => {
     it('is accessible when disabled', async () => {
       await assertAccessibility(
         await fixture(
-          html`<mh-slide-toggle
+          html`<mh-switch
             name="c"
             value="1"
             disabled
-            >Enable</mh-slide-toggle
+            >Enable</mh-switch
           >`,
         ),
       );
@@ -57,11 +57,11 @@ describe('slide-toggle', () => {
 
   describe('title', () => {
     it('has default empty title', async () => {
-      const el = await fixture<SlideToggle>(
-        html`<mh-slide-toggle
+      const el = await fixture<Switch>(
+        html`<mh-switch
           name="d"
           value="1"
-          >Enable</mh-slide-toggle
+          >Enable</mh-switch
         >`,
       );
       expect(el.title).toBe('');
@@ -69,12 +69,12 @@ describe('slide-toggle', () => {
     });
 
     it('reflects title to the input element', async () => {
-      const el = await fixture<SlideToggle>(
-        html`<mh-slide-toggle
+      const el = await fixture<Switch>(
+        html`<mh-switch
           name="e"
           value="1"
           title="my title"
-          >Enable</mh-slide-toggle
+          >Enable</mh-switch
         >`,
       );
       expect(el.title).toBe('my title');
@@ -84,11 +84,11 @@ describe('slide-toggle', () => {
 
   describe('name', () => {
     it('reflects name to the host attribute', async () => {
-      const el = await fixture<SlideToggle>(
-        html`<mh-slide-toggle
+      const el = await fixture<Switch>(
+        html`<mh-switch
           name="myfield"
           value="1"
-          >Enable</mh-slide-toggle
+          >Enable</mh-switch
         >`,
       );
       expect(el.name).toBe('myfield');
@@ -98,11 +98,11 @@ describe('slide-toggle', () => {
 
   describe('value', () => {
     it('reflects value to the host attribute', async () => {
-      const el = await fixture<SlideToggle>(
-        html`<mh-slide-toggle
+      const el = await fixture<Switch>(
+        html`<mh-switch
           name="f"
           value="42"
-          >Enable</mh-slide-toggle
+          >Enable</mh-switch
         >`,
       );
       expect(el.value).toBe('42');
@@ -112,11 +112,11 @@ describe('slide-toggle', () => {
 
   describe('checked', () => {
     it('is not checked by default', async () => {
-      const el = await fixture<SlideToggle>(
-        html`<mh-slide-toggle
+      const el = await fixture<Switch>(
+        html`<mh-switch
           name="g"
           value="1"
-          >Enable</mh-slide-toggle
+          >Enable</mh-switch
         >`,
       );
       expect(el.checked).toBe(false);
@@ -125,12 +125,12 @@ describe('slide-toggle', () => {
     });
 
     it('reflects checked as a boolean attribute on the host', async () => {
-      const el = await fixture<SlideToggle>(
-        html`<mh-slide-toggle
+      const el = await fixture<Switch>(
+        html`<mh-switch
           name="h"
           value="1"
           checked
-          >Enable</mh-slide-toggle
+          >Enable</mh-switch
         >`,
       );
       expect(el.checked).toBe(true);
@@ -138,35 +138,35 @@ describe('slide-toggle', () => {
     });
 
     it('reflects checked to the input element', async () => {
-      const el = await fixture<SlideToggle>(
-        html`<mh-slide-toggle
+      const el = await fixture<Switch>(
+        html`<mh-switch
           name="i"
           value="1"
           checked
-          >Enable</mh-slide-toggle
+          >Enable</mh-switch
         >`,
       );
       expect(getInput(el)?.checked).toBe(true);
     });
 
     it('sets aria-checked to "true" when checked', async () => {
-      const el = await fixture<SlideToggle>(
-        html`<mh-slide-toggle
+      const el = await fixture<Switch>(
+        html`<mh-switch
           name="j"
           value="1"
           checked
-          >Enable</mh-slide-toggle
+          >Enable</mh-switch
         >`,
       );
       expect(getInput(el)?.getAttribute('aria-checked')).toBe('true');
     });
 
     it('sets aria-checked to "false" when not checked', async () => {
-      const el = await fixture<SlideToggle>(
-        html`<mh-slide-toggle
+      const el = await fixture<Switch>(
+        html`<mh-switch
           name="k"
           value="1"
-          >Enable</mh-slide-toggle
+          >Enable</mh-switch
         >`,
       );
       expect(getInput(el)?.getAttribute('aria-checked')).toBe('false');
@@ -175,11 +175,11 @@ describe('slide-toggle', () => {
 
   describe('disabled', () => {
     it('is not disabled by default', async () => {
-      const el = await fixture<SlideToggle>(
-        html`<mh-slide-toggle
+      const el = await fixture<Switch>(
+        html`<mh-switch
           name="n"
           value="1"
-          >Enable</mh-slide-toggle
+          >Enable</mh-switch
         >`,
       );
       expect(el.disabled).toBe(false);
@@ -187,12 +187,12 @@ describe('slide-toggle', () => {
     });
 
     it('reflects disabled to the input element', async () => {
-      const el = await fixture<SlideToggle>(
-        html`<mh-slide-toggle
+      const el = await fixture<Switch>(
+        html`<mh-switch
           name="o"
           value="1"
           disabled
-          >Enable</mh-slide-toggle
+          >Enable</mh-switch
         >`,
       );
       expect(getInput(el)?.disabled).toBe(true);
@@ -201,11 +201,11 @@ describe('slide-toggle', () => {
 
   describe('slots', () => {
     it('renders start and end named slots in the component', async () => {
-      const el = await fixture<SlideToggle>(
-        html`<mh-slide-toggle
+      const el = await fixture<Switch>(
+        html`<mh-switch
           name="lp1"
           value="1"
-          >Enable</mh-slide-toggle
+          >Enable</mh-switch
         >`,
       );
       expect(el.shadowRoot?.querySelector('slot[name="start"]')).not.toBeNull();
@@ -213,14 +213,14 @@ describe('slide-toggle', () => {
     });
 
     it('projects explicitly slotted start and end labels', async () => {
-      const el = await fixture<SlideToggle>(
-        html`<mh-slide-toggle
+      const el = await fixture<Switch>(
+        html`<mh-switch
           name="lp2"
           value="1"
         >
           <span slot="start">On</span>
           <span slot="end">Off</span>
-        </mh-slide-toggle>`,
+        </mh-switch>`,
       );
 
       const startSlot = el.shadowRoot?.querySelector(
@@ -235,11 +235,11 @@ describe('slide-toggle', () => {
     });
 
     it('treats default slot content as end label content', async () => {
-      const el = await fixture<SlideToggle>(
-        html`<mh-slide-toggle
+      const el = await fixture<Switch>(
+        html`<mh-switch
           name="lp3"
           value="1"
-          >Enable</mh-slide-toggle
+          >Enable</mh-switch
         >`,
       );
 
@@ -257,22 +257,22 @@ describe('slide-toggle', () => {
 
   describe('form association', () => {
     it('does not set a role via internals (native input carries the semantics)', async () => {
-      const el = await fixture<SlideToggle>(
-        html`<mh-slide-toggle
+      const el = await fixture<Switch>(
+        html`<mh-switch
           name="p"
           value="1"
-          >Enable</mh-slide-toggle
+          >Enable</mh-switch
         >`,
       );
       expect(el.internals.role).toBeNull();
     });
 
     it('sets form value when checked', async () => {
-      const el = await fixture<SlideToggle>(
-        html`<mh-slide-toggle
+      const el = await fixture<Switch>(
+        html`<mh-switch
           name="q"
           value="yes"
-          >Enable</mh-slide-toggle
+          >Enable</mh-switch
         >`,
       );
       const setFormValue = vi.spyOn(el.internals, 'setFormValue');
@@ -283,12 +283,12 @@ describe('slide-toggle', () => {
     });
 
     it('clears form value when unchecked', async () => {
-      const el = await fixture<SlideToggle>(
-        html`<mh-slide-toggle
+      const el = await fixture<Switch>(
+        html`<mh-switch
           name="r"
           value="yes"
           checked
-          >Enable</mh-slide-toggle
+          >Enable</mh-switch
         >`,
       );
       const setFormValue = vi.spyOn(el.internals, 'setFormValue');
@@ -300,11 +300,11 @@ describe('slide-toggle', () => {
 
     describe('form reset', () => {
       it('restores an unchecked toggle to unchecked after user checks it', async () => {
-        const el = await fixture<SlideToggle>(
-          html`<mh-slide-toggle
+        const el = await fixture<Switch>(
+          html`<mh-switch
             name="s"
             value="yes"
-            >Enable</mh-slide-toggle
+            >Enable</mh-switch
           >`,
         );
         getInput(el)?.click();
@@ -318,12 +318,12 @@ describe('slide-toggle', () => {
       });
 
       it('restores a checked toggle to checked after user unchecks it', async () => {
-        const el = await fixture<SlideToggle>(
-          html`<mh-slide-toggle
+        const el = await fixture<Switch>(
+          html`<mh-switch
             name="t"
             value="yes"
             checked
-            >Enable</mh-slide-toggle
+            >Enable</mh-switch
           >`,
         );
         getInput(el)?.click();
@@ -337,12 +337,12 @@ describe('slide-toggle', () => {
       });
 
       it('restores form value to checked value on reset', async () => {
-        const el = await fixture<SlideToggle>(
-          html`<mh-slide-toggle
+        const el = await fixture<Switch>(
+          html`<mh-switch
             name="v"
             value="yes"
             checked
-            >Enable</mh-slide-toggle
+            >Enable</mh-switch
           >`,
         );
         getInput(el)?.click();
@@ -355,11 +355,11 @@ describe('slide-toggle', () => {
       });
 
       it('clears form value on reset for unchecked default', async () => {
-        const el = await fixture<SlideToggle>(
-          html`<mh-slide-toggle
+        const el = await fixture<Switch>(
+          html`<mh-switch
             name="w"
             value="yes"
-            >Enable</mh-slide-toggle
+            >Enable</mh-switch
           >`,
         );
         getInput(el)?.click();

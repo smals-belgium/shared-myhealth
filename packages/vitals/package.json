@@ -111,11 +111,6 @@
       "import": "./dist/skeleton/index.js",
       "default": "./dist/skeleton/index.js"
     },
-    "./slide-toggle": {
-      "types": "./dist/slide-toggle/index.d.ts",
-      "import": "./dist/slide-toggle/index.js",
-      "default": "./dist/slide-toggle/index.js"
-    },
     "./snackbar": {
       "types": "./dist/snackbar/index.d.ts",
       "import": "./dist/snackbar/index.js",
@@ -125,6 +120,11 @@
       "types": "./dist/spinner/index.d.ts",
       "import": "./dist/spinner/index.js",
       "default": "./dist/spinner/index.js"
+    },
+    "./switch": {
+      "types": "./dist/switch/index.d.ts",
+      "import": "./dist/switch/index.js",
+      "default": "./dist/switch/index.js"
     },
     "./table": {
       "types": "./dist/table/index.d.ts",

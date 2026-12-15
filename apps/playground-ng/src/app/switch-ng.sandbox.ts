@@ -1,52 +1,52 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import { BUTTON } from '@smals-belgium-shared/vitals-ng/button';
-import { SLIDE_TOGGLE } from '@smals-belgium-shared/vitals-ng/slide-toggle';
+import { SWITCH } from '@smals-belgium-shared/vitals-ng/switch';
 
 @Component({
-  imports: [BUTTON, SLIDE_TOGGLE],
+  imports: [BUTTON, SWITCH],
   template: ` <form id="form">
-    <h2>Slide Toggle</h2>
+    <h2>Switch</h2>
     settings:
     <br />
-    <mh-slide-toggle
+    <mh-switch
       name="settings"
       value="notifications"
-      >Enable notifications</mh-slide-toggle
+      >Enable notifications</mh-switch
     >
     <br />
-    <mh-slide-toggle
+    <mh-switch
       name="settings"
       value="darkmode"
       checked
-      >Dark mode</mh-slide-toggle
+      >Dark mode</mh-switch
     >
     <br />
-    <mh-slide-toggle
+    <mh-switch
       style="width: 100%"
       name="settings"
       value="analytics"
     >
-      <span mh-slide-toggle-slot="start">Analytics</span>
-    </mh-slide-toggle>
+      <span mh-switch-slot="start">Analytics</span>
+    </mh-switch>
     <br />
-    <mh-slide-toggle
+    <mh-switch
       name="settings"
       value="newsletter"
       checked
       disabled
-      >Newsletter subscription</mh-slide-toggle
+      >Newsletter subscription</mh-switch
     >
     <br />
 
-    <mh-slide-toggle
+    <mh-switch
       style="width: 100%"
       name="settings"
       value="newsletter"
       disabled
     >
-      <span mh-slide-toggle-slot="start">Newsletter subscription</span>
-    </mh-slide-toggle>
+      <span mh-switch-slot="start">Newsletter subscription</span>
+    </mh-switch>
     <br />
 
     <footer>
@@ -60,4 +60,4 @@ import { SLIDE_TOGGLE } from '@smals-belgium-shared/vitals-ng/slide-toggle';
   </form>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SlideToggleSandbox {}
+export class SwitchSandbox {}

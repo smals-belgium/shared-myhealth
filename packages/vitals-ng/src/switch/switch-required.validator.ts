@@ -6,13 +6,13 @@ import {
 
 @Directive({
   selector:
-    'mh-slide-toggle[required][formControlName],mh-slide-toggle[required][formControl],mh-slide-toggle[required][ngModel]',
+    'mh-switch[required][formControlName],mh-switch[required][formControl],mh-switch[required][ngModel]',
   providers: [
     {
       provide: NG_VALIDATORS,
-      useExisting: forwardRef(() => SlideToggleRequiredValidator),
+      useExisting: forwardRef(() => SwitchRequiredValidator),
       multi: true,
     },
   ],
 })
-export class SlideToggleRequiredValidator extends NativeValidator {}
+export class SwitchRequiredValidator extends NativeValidator {}
