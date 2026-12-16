@@ -52,7 +52,7 @@ const isPlainActivation = (event: MouseEvent, tab: TabLink): boolean =>
  * @csspart tab - A single tab header: a `<button>` for `mh-tab`, an `<a>` for `mh-tab-link`.
  * @csspart panels - The container that wraps the `mh-tab` panels.
  *
- * @cssproperty [--mh-tab-group__indicator-color=var(--mh-color-brand-type)] - The active tab's border color.
+ * @cssproperty --mh-tab-group__color-indicator - The active tab's border color.
  */
 @customElement('mh-tab-group')
 export class TabGroup extends LitElement {

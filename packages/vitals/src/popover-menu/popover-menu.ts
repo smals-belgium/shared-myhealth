@@ -36,6 +36,7 @@ export type PopoverAlignment = 'start' | 'center' | 'end';
  *
  * @cssproperty --mh-popover-menu__size-border-radius - The corner radius of the panel and of each projected menu item.
  * @cssproperty --mh-popover-menu__box-shadow - The shadow of the floating panel.
+ * @cssproperty --mh-popover-menu__size-offset - The gap between the trigger and the panel.
  *
  * @cssproperty --mh-popover-menu-item__color-fill - The background colour of each projected menu item.
  * @cssproperty --mh-popover-menu-item__color-fill__hover - The hover colour of each projected menu item.

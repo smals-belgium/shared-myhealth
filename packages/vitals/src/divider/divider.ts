@@ -13,9 +13,9 @@ import styles from './divider.css?inline';
  * @since 1.0
  * @alias separator, hr, horizontal rule, rule, line, spacer
  *
- * @cssproperty [--mh-divider__color=var(--mh-color-neutral-border)] - The color of the divider line.
- * @cssproperty [--mh-divider__size-width=var(--mh-border-width-s)] - The thickness of the divider line.
- * @cssproperty [--mh-divider__size-space=var(--mh-space-m)] - The margin on either side of the divider.
+ * @cssproperty --mh-divider__color - The color of the divider line.
+ * @cssproperty --mh-divider__size-width - The thickness of the divider line.
+ * @cssproperty --mh-divider__size-space - The margin on either side of the divider.
  */
 @customElement('mh-divider')
 export class Divider extends LitElement {

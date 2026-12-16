@@ -1,6 +1,6 @@
 /* Display chips: non-actionable, always black text and icon, light tinted background. */
 [part='base'] {
-  color: var(--mh-color-neutral-type-louder);
+  color: var(--mh-chip__color-type);
 }
 
 :host([variant='brand']) [part='base'] {

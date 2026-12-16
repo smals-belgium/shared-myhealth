@@ -47,12 +47,10 @@ All CSS custom properties exposed by `packages/vitals` components follow this pa
 Every public CSS variable must have a `@cssproperty` annotation in the component TypeScript file:
 
 ```ts
-// With a single concrete default:
-@cssproperty [--mh-card__size-space=var(--mh-space-m)] - The spacing around and between sections of the card.
-
-// When default varies (e.g. per loudness):
-@cssproperty --mh-icon-button__color-fill - The background color. Defaults vary by loudness.
+@cssproperty --mh-card__size-space - The spacing around and between sections of the card.
 ```
+
+Do **not** document default values in the annotation (no `[--x=default]`). They drift from the CSS; the docs site derives defaults from the component CSS at build time.
 
 Internal calculation helpers (`--radius`, `--circumference`, etc.) are **not** public API — do not annotate them.
 

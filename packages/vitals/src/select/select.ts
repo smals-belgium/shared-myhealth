@@ -67,6 +67,7 @@ export type SelectSize = Extract<Size, 's' | 'm'>;
  * @cssproperty --mh-select__box-shadow-listbox - The shadow of the dropdown listbox.
  * @cssproperty --mh-select__size-height - The height of the select button.
  * @cssproperty --mh-select__size-border-radius - The border radius of the select button.
+ * @cssproperty --mh-select__size-offset - The gap between the select button and the listbox.
  *
  * @cssproperty --mh-form-field__color-type-label - The color of the field label.
  * @cssproperty --mh-form-field__color-type-help - The color of the help text.

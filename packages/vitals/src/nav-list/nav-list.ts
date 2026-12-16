@@ -27,6 +27,14 @@ export type NavListAppearance = 'outlined' | 'transparent';
  * @slot - Contains a list of navigation elements (links or buttons).
  * Technically there is no default slot, and behind the scenes the component creates a series of `nav-item-*` slots,
  * but you use it as if it were a regular default slot.
+ *
+ * @cssproperty --mh-nav-item__color-border - The border color of the items. Defaults vary by appearance.
+ * @cssproperty --mh-nav-item__color-border__hover - The border color of the items on hover.
+ * @cssproperty --mh-nav-item__color-border__focus - The border and outline color of the items when focused.
+ * @cssproperty --mh-nav-item__color-fill - The background color of the items. Defaults vary by appearance.
+ * @cssproperty --mh-nav-item__color-fill__hover - The background color of the items on hover.
+ * @cssproperty --mh-nav-item__color-fill__focus - The background color of the items when focused.
+ * @cssproperty --mh-nav-item__color-fill__active - The background color of the items when pressed.
  */
 @customElement('mh-nav-list')
 export class NavList extends LitElement {
