@@ -169,16 +169,133 @@ function applyProperty(input) {
   }
 
   buildSnippet(target);
-  announceChange(input, prop, kind === 'boolean' ? input.checked : input.value);
+  logEntry(
+    input.closest('.element-section'),
+    kind === 'css-var' || kind === 'css-text' ? 'css' : 'property',
+    prop,
+    [['value', kind === 'boolean' ? input.checked : input.value]],
+  );
 }
 
-function announceChange(input, prop, value) {
-  const status = input
-    .closest('.controls-panel')
-    ?.querySelector('.controls-status');
-  if (!status) return;
-  status.textContent = `Last change: ${prop} = ${value === '' ? '(empty)' : value}`;
+const MAX_LOG_ENTRIES = 50;
+const LAST_LABELS = {
+  property: 'Last property change',
+  css: 'Last CSS token change',
+  event: 'Last event',
+};
+const LOG_LABELS = {
+  property: 'Property',
+  css: 'Style',
+  event: 'Event',
+};
+
+const logSpan = (className, text) => {
+  const span = document.createElement('span');
+  span.className = className;
+  span.textContent = text;
+  return span;
+};
+
+/** Short, readable rendering of an event or property value. */
+function describeValue(value) {
+  if (value instanceof Element) return `<${value.localName}>`;
+  if (typeof value === 'string')
+    return JSON.stringify(value.length > 40 ? `${value.slice(0, 40)}…` : value);
+  if (value && typeof value === 'object') {
+    try {
+      const json = JSON.stringify(value);
+      return json.length > 60 ? `${json.slice(0, 60)}…` : json;
+    } catch {
+      return Object.prototype.toString.call(value);
+    }
+  }
+  return String(value === '' ? '""' : value);
 }
+
+/** Appends an entry (newest first) to the events log of an element section. */
+function logEntry(section, kind, name, details) {
+  const log = section?.querySelector('.events-log');
+  if (!log) return;
+  log.querySelector('.events-empty')?.remove();
+
+  const item = document.createElement('li'),
+    code = document.createElement('code');
+  item.className = `events-entry events-entry--${kind}`;
+  code.append(logSpan('log-name', name));
+  for (const [key, value] of details) {
+    code.append(
+      logSpan('log-punct', ' '),
+      logSpan('log-key', key),
+      logSpan('log-punct', '='),
+      logSpan('log-value', describeValue(value)),
+    );
+  }
+  item.append(logSpan('events-kind', LOG_LABELS[kind]), code);
+  log.prepend(item);
+  // The collapsed panel shows the latest entry next to its title.
+  section
+    .querySelector('.events-last')
+    ?.replaceChildren(
+      logSpan('events-last-label', LAST_LABELS[kind]),
+      code.cloneNode(true),
+    );
+  while (log.children.length > MAX_LOG_ENTRIES) log.lastElementChild.remove();
+}
+
+/** The distinguishing information of an event: its own fields, custom detail and, for change, the new state. */
+function eventDetails(event, root) {
+  const details = [];
+  if (event.target !== root && event.target instanceof Element)
+    details.push(['from', event.target]);
+  for (const key of Object.keys(event))
+    if (key !== 'isTrusted') details.push([key, event[key]]);
+  if (event instanceof CustomEvent && event.detail != null)
+    details.push(['detail', event.detail]);
+  if ('newState' in event) details.push(['newState', event.newState]);
+  if (event.type === 'change') {
+    for (const key of ['value', 'checked', 'selected']) {
+      if (event.target === root && root[key] !== undefined)
+        details.push([key, root[key]]);
+    }
+  }
+  return details;
+}
+
+/** Logs each documented event the previewed component emits. */
+function bindEventLogs() {
+  document.querySelectorAll('.events-panel').forEach(panel => {
+    const root = document.getElementById(panel.dataset.target),
+      section = panel.closest('.element-section');
+    if (!root) return;
+    for (const name of (panel.dataset.events ?? '').split(',')) {
+      if (!name) continue;
+      // Capture so non-bubbling events (focus, blur) from inside the preview are seen too.
+      root.addEventListener(
+        name,
+        event => {
+          logEntry(section, 'event', event.type, eventDetails(event, root));
+        },
+        true,
+      );
+    }
+  });
+}
+
+document.addEventListener('click', event => {
+  const clear = event.target.closest?.('.events-clear');
+  if (!clear) return;
+  const log = clear.closest('.events-panel')?.querySelector('.events-log');
+  if (!log) return;
+  const empty = document.createElement('li');
+  empty.className = 'events-empty';
+  empty.textContent =
+    'No events yet: use the controls or interact with the component.';
+  log.replaceChildren(empty);
+  clear
+    .closest('.events-panel')
+    ?.querySelector('.events-last')
+    ?.replaceChildren();
+});
 
 // Bind all controls
 document.addEventListener('change', e => {
@@ -243,6 +360,7 @@ function resolveCssDefaults() {
 }
 
 window.addEventListener('load', () => {
+  bindEventLogs();
   document
     .querySelectorAll('[data-kind="css-var"]')
     .forEach(input => syncSwatch(input));

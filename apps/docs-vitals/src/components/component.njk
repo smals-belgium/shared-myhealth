@@ -60,15 +60,25 @@ permalink: "components/{{ component.slug }}/index.html"
         </div>
         <div class="snippet-body"></div>
       </div>
-      {# ── Controls panel ── #}
+      {# ── Events, properties and CSS tokens ── #}
       <div class="controls-panel">
-        <div class="controls-header">
-          <span>Controls</span>
-        </div>
+        <details class="controls-accordion events-panel" name="events-{{ previewId }}" data-target="{{ previewId }}" data-events="{{ element.eventNames | join(',') }}">
+          <summary>
+            Events
+            <span class="events-last"></span>
+          </summary>
+          <div class="events-body">
+            <button type="button" class="events-clear">Clear</button>
+            <ol class="events-log" role="log" aria-label="{{ element.tag }} events">
+              <li class="events-empty">No events yet: use the controls or interact with the component.</li>
+            </ol>
+          </div>
+        </details>
         {% if element.properties.length or element.cssProperties.length %}
-          <p class="controls-status" role="status">No changes yet: use the controls to make modifications.</p>
           <form aria-label="{{ element.tag }} property controls">
             {% if element.properties.length %}
+            <details class="controls-accordion" name="controls-{{ previewId }}" open>
+            <summary>Properties</summary>
             <mh-table class="controls-table">
               <mh-table-header-cell slot="header">Property</mh-table-header-cell>
               <mh-table-header-cell slot="header">Default</mh-table-header-cell>
@@ -111,11 +121,11 @@ permalink: "components/{{ component.slug }}/index.html"
                 </mh-table-row>
               {% endfor %}
             </mh-table>
+            </details>
             {% endif %}
             {% if element.cssProperties.length %}
-              <div class="controls-header controls-header--section">
-                <span>CSS custom properties</span>
-              </div>
+              <details class="controls-accordion" name="controls-{{ previewId }}">
+              <summary>CSS tokens</summary>
               <mh-table class="controls-table css-controls-table">
                 <mh-table-header-cell slot="header">Name</mh-table-header-cell>
                 <mh-table-header-cell slot="header">Control</mh-table-header-cell>
@@ -155,6 +165,7 @@ permalink: "components/{{ component.slug }}/index.html"
                   </mh-table-row>
                 {% endfor %}
               </mh-table>
+              </details>
             {% endif %}
           </form>
         {% else %}
