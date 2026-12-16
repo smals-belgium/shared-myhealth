@@ -549,7 +549,7 @@ mh-tab > .element-section {
   display: flex;
   align-items: center;
   padding: 0.4rem 1rem;
-  background: var(--mh-color-neutral-fill-quieter);
+  background: var(--mh-color-neutral-fill-quiet);
   border-top: 1px solid var(--mh-color-neutral-border-quieter);
   border-bottom: 1px solid var(--mh-color-neutral-border-quieter);
 }
@@ -559,7 +559,88 @@ mh-tab > .element-section {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  color: var(--mh-color-neutral-type-loud);
+}
+
+.events-body {
+  position: relative;
+}
+
+.events-clear {
+  position: absolute;
+  top: 0.35rem;
+  right: 1rem;
+  z-index: 1;
+  padding: 0;
+  font: inherit;
+  font-size: 0.75rem;
+  color: var(--mh-color-neutral-type-loud);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.events-log {
+  box-sizing: border-box;
+  height: 9rem;
+  margin: 0;
+  padding: 0.25rem 0;
+  overflow-y: auto;
+  list-style: none;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: #3d5568;
+}
+
+.events-entry,
+.events-empty {
+  padding: 0 1rem;
+}
+
+.events-empty {
   color: var(--mh-color-neutral-type);
+}
+
+.events-entry {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.events-kind {
+  flex: none;
+  width: 4.5rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mh-color-neutral-type);
+}
+
+.events-entry code {
+  padding: 0;
+  background: none;
+  border: 0;
+  font-size: inherit;
+  overflow-wrap: anywhere;
+}
+
+/* Same palette as the shiki code blocks. */
+.log-name {
+  color: #3f3fd9;
+}
+
+.log-key {
+  color: #22bd86;
+}
+
+.log-value {
+  color: #00a878;
+}
+
+.log-punct {
+  color: #7a8fa0;
 }
 
 .snippet-body pre {
@@ -647,38 +728,7 @@ mh-tab > .element-section {
   background: var(--mh-color-neutral-type-quieter);
   border: 1px solid var(--mh-color-neutral-border-quieter);
   border-radius: 0 0 8px 8px;
-}
-
-.controls-header {
-  display: flex;
-  align-items: center;
-  padding: 0.4rem 1rem;
-  background: var(--mh-color-neutral-fill-quieter);
-  border-bottom: 1px solid var(--mh-color-neutral-border-quieter);
-}
-
-.controls-header span {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--mh-color-neutral-type);
-}
-
-/* Fixed single-line box so announcing a change never shifts the layout. */
-.controls-status {
-  box-sizing: border-box;
-  height: 2.25rem;
-  margin: 0;
-  padding: 0 1rem;
   overflow: hidden;
-  font-size: 0.8125rem;
-  line-height: 2.25rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--mh-color-neutral-type);
-  background: #fff;
-  border-bottom: 1px solid var(--mh-color-neutral-border-quieter);
 }
 
 .controls-empty {
@@ -696,12 +746,16 @@ mh-tab > .element-section {
 .controls-table mh-table-cell,
 .api-table mh-table-cell {
   padding: var(--mh-space-xs) var(--mh-space-s);
+  border-bottom-color: var(--mh-color-neutral-fill-quiet);
 }
 
 .controls-table mh-table-header-cell,
 .api-table mh-table-header-cell {
   padding: var(--mh-space-xs) var(--mh-space-s);
   font-size: 0.75rem;
+  background-color: var(--mh-color-neutral-fill-quieter);
+  border-bottom: 1px solid var(--mh-color-neutral-fill-quiet);
+  border-radius: 0;
 }
 
 .api-table mh-table-row > mh-table-cell:first-of-type {
@@ -731,8 +785,111 @@ mh-tab > .element-section {
   width: 6rem;
 }
 
-.controls-header--section {
+.controls-accordion {
   border-top: 1px solid var(--mh-color-neutral-border-quieter);
+}
+
+.controls-panel > .controls-accordion:first-child {
+  border-top: 0;
+}
+
+.events-last {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  min-width: 0;
+  margin-left: 0.5rem;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.events-last:empty,
+.controls-accordion[open] .events-last {
+  display: none;
+}
+
+.events-last code {
+  padding: 0;
+  overflow: hidden;
+  background: none;
+  border: 0;
+  font-size: inherit;
+  text-overflow: ellipsis;
+}
+
+.events-last-label {
+  flex: none;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mh-color-neutral-type);
+}
+
+.controls-accordion > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mh-color-neutral-type-loud);
+  background: var(--mh-color-neutral-fill-quiet);
+  cursor: pointer;
+  list-style: none;
+}
+
+.controls-accordion > summary::-webkit-details-marker {
+  display: none;
+}
+
+.controls-accordion > summary::before {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  border-right: 2px solid currentcolor;
+  border-bottom: 2px solid currentcolor;
+  transform: rotate(-45deg);
+  transition: transform 0.15s;
+}
+
+.controls-accordion[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.controls-accordion[open] > summary {
+  border-bottom: 1px solid var(--mh-color-neutral-border-quieter);
+}
+
+/* Progressive enhancement: browsers without ::details-content just toggle instantly. */
+@media (prefers-reduced-motion: no-preference) {
+  .controls-accordion {
+    interpolate-size: allow-keywords;
+  }
+
+  .controls-accordion::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 0.25s ease,
+      content-visibility 0.25s ease allow-discrete;
+  }
+
+  .controls-accordion[open]::details-content {
+    block-size: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .controls-accordion > summary::before {
+    transition: none;
+  }
 }
 
 .css-controls-table mh-table-row > mh-table-cell:first-of-type,

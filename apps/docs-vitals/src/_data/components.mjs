@@ -156,6 +156,10 @@ function buildElement(decl, themeGroups) {
     groupedProperties,
     slots: (decl.slots ?? []).filter(s => s.name !== undefined),
     events: (decl.events ?? []).filter(e => e.description),
+    eventNames: (decl.events ?? [])
+      .filter(e => e.description)
+      .map(e => e.name)
+      .filter(name => /^[a-z][a-z0-9-]*$/.test(name ?? '')),
     cssParts: decl.cssParts ?? [],
     cssProperties: (decl.cssProperties ?? []).map(prop =>
       toCssProperty(prop, themeGroups),
