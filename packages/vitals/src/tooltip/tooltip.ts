@@ -37,13 +37,13 @@ let tooltipCounter = 0;
  * @csspart trigger - Wrapper around the trigger slot.
  * @csspart tooltip - The visible tooltip surface.
  *
- * @cssproperty [--mh-tooltip__color-fill=var(--mh-color-neutral-fill-loud)] - Tooltip background color.
- * @cssproperty [--mh-tooltip__color-type=var(--mh-color-neutral-type-quieter)] - Tooltip text color.
- * @cssproperty [--mh-tooltip__size-border-radius=var(--mh-border-radius)] - Tooltip border radius.
- * @cssproperty [--mh-tooltip__size-padding-block=0.375rem] - Vertical padding.
- * @cssproperty [--mh-tooltip__size-padding-inline=0.5rem] - Horizontal padding.
- * @cssproperty [--mh-tooltip__size-offset=0.25rem] - Gap between the trigger and the tooltip surface.
- * @cssproperty [--mh-tooltip__layout-z-index=1000] - Stacking order.
+ * @cssproperty --mh-tooltip__color-fill - Tooltip background color.
+ * @cssproperty --mh-tooltip__color-type - Tooltip text color.
+ * @cssproperty --mh-tooltip__size-border-radius - Tooltip border radius.
+ * @cssproperty --mh-tooltip__size-padding-block - Vertical padding.
+ * @cssproperty --mh-tooltip__size-padding-inline - Horizontal padding.
+ * @cssproperty --mh-tooltip__size-offset - Gap between the trigger and the tooltip surface.
+ * @cssproperty --mh-tooltip__layout-z-index - Stacking order.
  */
 @customElement('mh-tooltip')
 export class Tooltip extends LitElement {

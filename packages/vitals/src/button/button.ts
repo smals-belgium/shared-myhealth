@@ -41,6 +41,23 @@ import { ButtonBase } from './base';
  * @cssproperty --mh-button__size-height - Height of the button.
  * @cssproperty --mh-button__size-inset - Inline padding, as a `padding-inline` value (`start end` when two values).
  * @cssproperty --mh-button__size-type-weight - Font weight of the text; slightly bolder than copy by default.
+ * @cssproperty --mh-button__size-outline-offset - Offset of the focus outline.
+ * @cssproperty --mh-button__size-outline-width - Width of the focus outline.
+ * @cssproperty --mh-button__style-outline - Line style of the focus outline.
+ * @cssproperty --mh-button__color-outline - Color of the focus outline.
+ * @cssproperty --mh-button__color-type - The text color. Defaults vary by appearance.
+ * @cssproperty --mh-button__color-type__hover - The text color on hover.
+ * @cssproperty --mh-button__color-type__active - The text color when pressed.
+ * @cssproperty --mh-button__color-type__disabled - The text color when disabled.
+ * @cssproperty --mh-button__color-fill - The background color. Defaults vary by appearance.
+ * @cssproperty --mh-button__color-fill__hover - The background color on hover.
+ * @cssproperty --mh-button__color-fill__focus - The background color when focused.
+ * @cssproperty --mh-button__color-fill__active - The background color when pressed.
+ * @cssproperty --mh-button__color-fill__disabled - The background color when disabled.
+ * @cssproperty --mh-button__color-border - The border color. Defaults vary by appearance.
+ * @cssproperty --mh-button__color-border__hover - The border color on hover.
+ * @cssproperty --mh-button__color-border__active - The border color when pressed.
+ * @cssproperty --mh-button__color-border__disabled - The border color when disabled.
  */
 @customElement('mh-button')
 export class Button extends ButtonBase {

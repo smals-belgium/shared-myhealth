@@ -8,6 +8,7 @@ import {
 import { ErrorEvent } from '../core/event/error.event';
 import type { Loudness } from '../core/loudness';
 import touchTarget from '../core/touch-target.css?inline';
+import type { IconName } from '../icon/icon-name';
 
 import appearance from './icon-button.appearance.css?inline';
 import styles from './icon-button.css?inline';
@@ -43,6 +44,7 @@ export type IconButtonLoudness = Extract<Loudness, 'normal' | 'loud'>;
  * @cssproperty --mh-icon-button__color-fill__hover - The background color on hover.
  * @cssproperty --mh-icon-button__color-fill__active - The background color when pressed.
  * @cssproperty --mh-icon-button__color-fill__disabled - The background color when disabled.
+ * @cssproperty --mh-icon-button__color-outline - The color of the focus outline.
  */
 @customElement('mh-icon-button')
 export class IconButton extends LitElement {
@@ -66,7 +68,7 @@ export class IconButton extends LitElement {
   @property() label?: string;
 
   /** The name of the icon to display. */
-  @property({ reflect: true }) name!: string;
+  @property({ reflect: true }) name!: IconName;
 
   @property({ reflect: true }) appearance: IconButtonAppearance = 'round';
 

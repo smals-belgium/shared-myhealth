@@ -5,7 +5,7 @@
 /* Removable chips are always brand. The base is a static container; only the trailing
    remove button is interactive. */
 [part='base'] {
-  color: var(--mh-color-neutral-type-louder);
+  color: var(--mh-chip__color-type);
   background-color: var(--mh-color-brand-fill-quiet);
   border-color: transparent;
   padding-right: var(--mh-space-xs);

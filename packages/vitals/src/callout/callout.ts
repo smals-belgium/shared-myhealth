@@ -33,14 +33,14 @@ import { CalloutBase } from './base';
  * @csspart description - The container for the `description` slot.
  * @csspart actions - The container that wraps the `actions` slot.
  *
- * @cssproperty [--mh-callout__size-space=var(--mh-space-m)] - The amount of space around and between sections of the callout.
- * @cssproperty [--mh-callout__box-shadow=var(--mh-shadow-s)] - The shadow cast by the callout.
- * @cssproperty [--mh-callout__color-fill=var(--mh-color-info-fill)] - The background color of the callout.
- * @cssproperty [--mh-callout__color-type=var(--mh-color-info-type)] - The text color of the callout.
- * @cssproperty [--mh-callout__color-icon=var(--mh-color-info-icon)] - The color of the variant icon.
- * @cssproperty [--mh-callout__color-close=var(--mh-color-info-icon)] - The color of the close button icon.
- * @cssproperty [--mh-callout__color-focus=var(--mh-color-info-border-loud)] - The focus ring color of the close button.
- * @cssproperty [--mh-callout__size-icon=var(--mh-icon-size-s)] - The size of the variant icon.
+ * @cssproperty --mh-callout__size-space - The amount of space around and between sections of the callout.
+ * @cssproperty --mh-callout__box-shadow - The shadow cast by the callout.
+ * @cssproperty --mh-callout__color-fill - The background color of the callout.
+ * @cssproperty --mh-callout__color-type - The text color of the callout.
+ * @cssproperty --mh-callout__color-icon - The color of the variant icon.
+ * @cssproperty --mh-callout__color-close - The color of the close button icon.
+ * @cssproperty --mh-callout__color-focus - The focus ring color of the close button.
+ * @cssproperty --mh-callout__size-icon - The size of the variant icon.
  */
 @customElement('mh-callout')
 export class Callout extends CalloutBase {

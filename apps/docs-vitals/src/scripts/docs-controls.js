@@ -82,15 +82,19 @@ function buildSnippet(target) {
     section = target.closest('.element-section');
   if (!section) return;
 
-  const inputs = section.querySelectorAll('.property-input'),
+  const inputs = [...section.querySelectorAll('.property-input')],
     attrs = [],
-    styles = [];
+    styles = [],
+    controlled = new Set();
 
   for (const input of inputs) {
     const prop = input.dataset.property,
       { kind } = input.dataset,
       defaultValue = input.dataset.defaultValue ?? '';
 
+    // The control state replaces the authored attribute, once the control is upgraded and in sync with it
+    if (!kind.startsWith('css') && ('checked' in input || 'value' in input))
+      controlled.add(prop);
     if (kind === 'boolean') {
       if (input.checked) attrs.push(prop);
       continue;
@@ -104,7 +108,9 @@ function buildSnippet(target) {
 
   const root = sourceRoot(section, target.id),
     authored = root
-      ? [...root.attributes].filter(({ name }) => name !== 'id').map(formatAttr)
+      ? [...root.attributes]
+          .filter(({ name }) => name !== 'id' && !controlled.has(name))
+          .map(formatAttr)
       : [],
     authoredNames = new Set(authored.map(attr => attr.split('=')[0])),
     markup = formatElement(
@@ -332,6 +338,22 @@ function buildAllSnippets() {
   });
 }
 
+/** Initialises the property controls from the attributes the preview markup sets, so they show what is rendered. */
+function syncAuthoredValues() {
+  document
+    .querySelectorAll('.property-input:not([data-kind^="css"])')
+    .forEach(input => {
+      const section = input.closest('.element-section'),
+        prop = input.dataset.property,
+        attr = section
+          ? sourceRoot(section, input.dataset.target)?.getAttribute(prop)
+          : null;
+      if (attr === null || attr === undefined) return;
+      if (input.dataset.kind === 'boolean') input.checked = attr !== 'false';
+      else input.value = attr;
+    });
+}
+
 /** Selects the theme variable (or fills in the value) a custom property currently resolves to, when no default is documented. */
 function resolveCssDefaults() {
   const root = getComputedStyle(document.documentElement);
@@ -364,6 +386,7 @@ window.addEventListener('load', () => {
   document
     .querySelectorAll('[data-kind="css-var"]')
     .forEach(input => syncSwatch(input));
+  syncAuthoredValues();
   resolveCssDefaults();
   buildAllSnippets();
 });

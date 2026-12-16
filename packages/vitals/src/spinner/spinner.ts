@@ -15,11 +15,11 @@ import styles from './spinner.css?inline';
  *
  * @csspart base - The component's base wrapper.
  *
- * @cssproperty [--mh-spinner__size-radius=2em] - The size (width and height) of the spinner.
- * @cssproperty [--mh-spinner__size-width-track=2px] - The stroke width of the circular track.
- * @cssproperty [--mh-spinner__color-track=var(--mh-color-neutral-fill-quiet)] - The color of the background track ring.
- * @cssproperty [--mh-spinner__color-indicator=var(--mh-color-brand-fill)] - The color of the animated arc.
- * @cssproperty [--mh-spinner__animation-speed=2s] - The duration of one full rotation cycle.
+ * @cssproperty --mh-spinner__size-radius - The size (width and height) of the spinner.
+ * @cssproperty --mh-spinner__size-width-track - The stroke width of the circular track.
+ * @cssproperty --mh-spinner__color-track - The color of the background track ring.
+ * @cssproperty --mh-spinner__color-indicator - The color of the animated arc.
+ * @cssproperty --mh-spinner__animation-speed - The duration of one full rotation cycle.
  */
 @customElement('mh-spinner')
 export class Spinner extends LitElement {

@@ -30,6 +30,14 @@ import appearance from './nav-menu.css?inline';
  * but you use it as if it were a regular default slot.
  *
  * @event mh-nav-group-open - Emitted by a group when it opens. Used by the menu to close the other groups.
+ *
+ * @cssproperty --mh-nav-item__color-border - The border color of the items.
+ * @cssproperty --mh-nav-item__color-border__hover - The border color of the items on hover.
+ * @cssproperty --mh-nav-item__color-border__focus - The border and outline color of the items when focused.
+ * @cssproperty --mh-nav-item__color-fill - The background color of the items.
+ * @cssproperty --mh-nav-item__color-fill__hover - The background color of the items on hover.
+ * @cssproperty --mh-nav-item__color-fill__focus - The background color of the items when focused.
+ * @cssproperty --mh-nav-item__color-fill__active - The background color of the items when pressed.
  */
 @customElement('mh-nav-menu')
 export class NavMenu extends LitElement {
