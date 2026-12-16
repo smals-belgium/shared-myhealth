@@ -1,0 +1,13 @@
+{% macro render(previewId) %}
+  <div style="width: 100%; max-width: 20rem">
+    <mh-text-input
+      id="{{ previewId }}"
+      name="query"
+      placeholder="Type something"
+      hint="A hint"
+    >
+      <mh-icon slot="start" name="search"></mh-icon>
+      Label
+    </mh-text-input>
+  </div>
+{% endmacro %}

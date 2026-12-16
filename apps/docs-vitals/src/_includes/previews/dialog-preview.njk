@@ -1,0 +1,37 @@
+{% macro render(previewId) %}
+  <mh-button onclick="document.querySelector('#{{ previewId }}').showModal()">
+    Open dialog
+  </mh-button>
+
+  <mh-dialog id="{{ previewId }}" aria-label="Delete item">
+    <h2 slot="header-title">Delete item?</h2>
+
+    <mh-icon-button
+      slot="header-actions"
+      name="close"
+      label="Close dialog"
+      mh-dialog-close="dismissed"
+    ></mh-icon-button>
+
+    <p>
+      This action cannot be undone. Are you sure you want to permanently delete
+      this item?
+    </p>
+
+    <mh-button
+      slot="actions"
+      appearance="outlined"
+      mh-dialog-close="cancel"
+    >
+      Cancel
+    </mh-button>
+
+    <mh-button
+      slot="actions"
+      variant="danger"
+      mh-dialog-close="confirm"
+    >
+      Delete
+    </mh-button>
+  </mh-dialog>
+{% endmacro %}

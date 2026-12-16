@@ -1,0 +1,21 @@
+{% macro render(previewId) %}
+  <div style="width: 100%; max-width: 24rem">
+    <mh-nav-menu id="{{ previewId }}">
+      <mh-a href="#">Item 1</mh-a>
+      <mh-button>Item 2</mh-button>
+      <mh-nav-group>
+        <h3 slot="header">Group 1</h3>
+        <mh-button>Group item 1</mh-button>
+        <mh-button>Group item 2</mh-button>
+        <mh-button disabled>Group item 3 is disabled</mh-button>
+      </mh-nav-group>
+      <mh-nav-group>
+        <h3 slot="header">Group 2</h3>
+        <mh-callout variant="info">
+          <span slot="title">Information</span>
+          Groups can hold any content.
+        </mh-callout>
+      </mh-nav-group>
+    </mh-nav-menu>
+  </div>
+{% endmacro %}

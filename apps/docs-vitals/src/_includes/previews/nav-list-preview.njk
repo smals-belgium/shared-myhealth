@@ -1,0 +1,14 @@
+{% macro render(previewId) %}
+  <div style="width: 100%; max-width: 24rem">
+    <mh-nav-list id="{{ previewId }}" label="Navigation">
+      <mh-a href="#">Item 1</mh-a>
+      <mh-button>Item 2</mh-button>
+      <mh-nav-group>
+        <h4 slot="header">Group 1</h4>
+        <mh-button>Group item 1</mh-button>
+        <mh-button>Group item 2</mh-button>
+        <mh-button disabled>Group item 3 is disabled</mh-button>
+      </mh-nav-group>
+    </mh-nav-list>
+  </div>
+{% endmacro %}

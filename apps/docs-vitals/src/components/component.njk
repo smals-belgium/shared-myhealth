@@ -41,6 +41,7 @@ permalink: "components/{{ component.slug }}/index.html"
       {% if element.description %}
         <p class="element-description">{{ element.description }}</p>
       {% endif %}
+      {% set previewHtml %}{{ preview.render(element, previewId) }}{% endset %}
       {# ── Canvas ── #}
       <div class="canvas" aria-label="{{ element.tag }} live preview">
         <button type="button" class="canvas-background-toggle" aria-pressed="false" title="Toggle colored background">
@@ -48,8 +49,9 @@ permalink: "components/{{ component.slug }}/index.html"
           <span class="visually-hidden">Colored background</span>
         </button>
         <div class="canvas-inner">
-          {{ preview.render(element, previewId) }}
+          {{ previewHtml | safe }}
         </div>
+        <template class="snippet-source">{{ previewHtml | safe }}</template>
       </div>
       {# ── Code snippet ── #}
       <div class="snippet-panel">

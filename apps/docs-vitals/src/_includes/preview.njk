@@ -1,45 +1,74 @@
+{% import "previews/card-preview.njk" as cardPreview %}
+{% import "previews/divider-preview.njk" as dividerPreview %}
+{% import "previews/dialog-preview.njk" as dialogPreview %}
+{% import "previews/callout-preview.njk" as calloutPreview %}
+{% import "previews/expandable-callout-preview.njk" as expandableCalloutPreview %}
+{% import "previews/iterator-preview.njk" as iteratorPreview %}
+{% import "previews/nav-list-preview.njk" as navListPreview %}
+{% import "previews/nav-menu-preview.njk" as navMenuPreview %}
+{% import "previews/popover-menu-preview.njk" as popoverMenuPreview %}
+{% import "previews/select-preview.njk" as selectPreview %}
+{% import "previews/snackbar-preview.njk" as snackbarPreview %}
+{% import "previews/table-preview.njk" as tablePreview %}
+{% import "previews/tabs-preview.njk" as tabsPreview %}
+{% import "previews/text-input-preview.njk" as textInputPreview %}
+{% import "previews/tooltip-preview.njk" as tooltipPreview %}
 {% macro render(element, previewId) %}
   {% if element.tag === 'mh-button' %}
-            <mh-button id="{{ previewId }}">Button</mh-button>
-          {% elseif element.tag === 'mh-a' %}
-            <mh-a id="{{ previewId }}" href="#">Anchor</mh-a>
-          {% elseif element.tag === 'mh-card' %}
-            <mh-card id="{{ previewId }}">
-              <span slot="header-title">Card Title</span>
-              Card content goes here.
-              <span slot="footer-start">Footer</span>
-            </mh-card>
-          {% elseif element.tag === 'mh-icon' %}
-            <mh-icon id="{{ previewId }}" name="search"></mh-icon>
-          {% elseif element.tag === 'mh-icon-button' %}
-            <mh-icon-button id="{{ previewId }}" name="search" title="Search"></mh-icon-button>
-          {% elseif element.tag === 'mh-spinner' %}
-            <mh-spinner id="{{ previewId }}"></mh-spinner>
-          {% elseif element.tag === 'mh-divider' %}
-            <div style="width: 100%">
-              <mh-divider id="{{ previewId }}"></mh-divider>
-            </div>
-          {% elseif element.tag === 'mh-dialog' %}
-            <mh-dialog id="{{ previewId }}" aria-label="Dialog preview">
-              <h2 slot="header-title">Dialog title</h2>
-              <p>This is a dialog preview in the docs canvas.</p>
-              <mh-button slot="actions" appearance="outlined" dialog-close="cancel">
-                Cancel
-              </mh-button>
-              <mh-button slot="actions" dialog-close="confirm">Confirm</mh-button>
-            </mh-dialog>
-            <mh-button data-dialog-open="{{ previewId }}">Open dialog</mh-button>
-          {% elseif element.tag === 'mh-callout' %}
-            <mh-callout id="{{ previewId }}">
-              <span slot="title">Callout title</span>
-              <span slot="description">This is a callout preview in the docs canvas.</span>
-            </mh-callout>
-          {% elseif element.tag === 'mh-expandable-callout' %}
-            <mh-expandable-callout id="{{ previewId }}" open>
-              <span slot="title">Expandable callout title</span>
-              <span slot="description">This is an expandable callout preview in the docs canvas.</span>
-            </mh-expandable-callout>
-          {% else %}
-            <{{ element.tag }} id="{{ previewId }}">{{ element.tag | replace('mh-', '') }}</{{ element.tag }}>
-          {% endif %}
+    <mh-button id="{{ previewId }}">Button</mh-button>
+  {% elseif element.tag === 'mh-a' %}
+    <mh-a id="{{ previewId }}" href="#">Anchor</mh-a>
+  {% elseif element.tag === 'mh-icon' %}
+    <mh-icon id="{{ previewId }}" name="search" label="Search"></mh-icon>
+  {% elseif element.tag === 'mh-icon-button' %}
+    <mh-icon-button id="{{ previewId }}" name="search" label="Search"></mh-icon-button>
+  {% elseif element.tag === 'mh-spinner' %}
+    <mh-spinner id="{{ previewId }}"></mh-spinner>
+  {% elseif element.tag === 'mh-checkbox' %}
+    <mh-checkbox id="{{ previewId }}" name="prefs" value="a">I like checkboxes</mh-checkbox>
+  {% elseif element.tag === 'mh-radio' %}
+    <mh-radio id="{{ previewId }}" name="gender" value="m">I'm a gentleman</mh-radio>
+  {% elseif element.tag === 'mh-switch' %}
+    <mh-switch id="{{ previewId }}" name="settings" value="notifications">Enable notifications</mh-switch>
+  {% elseif element.tag === 'mh-chip' %}
+    <mh-chip id="{{ previewId }}">Chip</mh-chip>
+  {% elseif element.tag === 'mh-selectable-chip' %}
+    <mh-selectable-chip id="{{ previewId }}">Selectable</mh-selectable-chip>
+  {% elseif element.tag === 'mh-removable-chip' %}
+    <mh-removable-chip id="{{ previewId }}" value="amoxicillin">Amoxicillin</mh-removable-chip>
+  {% elseif element.tag === 'mh-skeleton' %}
+    <div style="width: 100%"><mh-skeleton id="{{ previewId }}" animation="sheen"></mh-skeleton></div>
+  {% elseif element.tag === 'mh-card' %}
+    {{ cardPreview.render(previewId) }}
+  {% elseif element.tag === 'mh-divider' %}
+    {{ dividerPreview.render(previewId) }}
+  {% elseif element.tag === 'mh-dialog' %}
+    {{ dialogPreview.render(previewId) }}
+  {% elseif element.tag === 'mh-callout' %}
+    {{ calloutPreview.render(previewId) }}
+  {% elseif element.tag === 'mh-expandable-callout' %}
+    {{ expandableCalloutPreview.render(previewId) }}
+  {% elseif element.tag === 'mh-iterator' %}
+    {{ iteratorPreview.render(previewId) }}
+  {% elseif element.tag === 'mh-nav-list' %}
+    {{ navListPreview.render(previewId) }}
+  {% elseif element.tag === 'mh-nav-menu' %}
+    {{ navMenuPreview.render(previewId) }}
+  {% elseif element.tag === 'mh-popover-menu' %}
+    {{ popoverMenuPreview.render(previewId) }}
+  {% elseif element.tag === 'mh-select' %}
+    {{ selectPreview.render(previewId) }}
+  {% elseif element.tag === 'mh-snackbar' %}
+    {{ snackbarPreview.render(previewId) }}
+  {% elseif element.tag === 'mh-table' %}
+    {{ tablePreview.render(previewId) }}
+  {% elseif element.tag === 'mh-tab-group' %}
+    {{ tabsPreview.render(previewId) }}
+  {% elseif element.tag === 'mh-text-input' %}
+    {{ textInputPreview.render(previewId) }}
+  {% elseif element.tag === 'mh-tooltip' %}
+    {{ tooltipPreview.render(previewId) }}
+  {% else %}
+    <{{ element.tag }} id="{{ previewId }}">{{ element.tag | replace('mh-', '') }}</{{ element.tag }}>
+  {% endif %}
 {% endmacro %}

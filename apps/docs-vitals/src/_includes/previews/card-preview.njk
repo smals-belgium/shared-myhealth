@@ -1,0 +1,32 @@
+{% macro render(previewId) %}
+  <style>
+    mh-card {
+      width: 200px;
+    }
+  </style>
+
+  <mh-card id="{{ previewId }}">
+    <h2 slot="header-title">Card title</h2>
+
+    <mh-icon-button
+      slot="header-extras-end"
+      name="menu"
+      label="Card menu"
+    ></mh-icon-button>
+
+    Card content goes here.
+
+    <mh-button
+      slot="footer"
+      appearance="link"
+      size="s"
+    >
+      Details
+
+      <mh-icon
+        slot="end"
+        name="chevron_right"
+      ></mh-icon>
+    </mh-button>
+  </mh-card>
+{% endmacro %}

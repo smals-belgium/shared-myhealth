@@ -1,0 +1,7 @@
+{% macro render(previewId) %}
+  <mh-button onclick="document.querySelector('#{{ previewId }}').open()">
+    Show snackbar
+  </mh-button>
+
+  <mh-snackbar id="{{ previewId }}">Message archived</mh-snackbar>
+{% endmacro %}

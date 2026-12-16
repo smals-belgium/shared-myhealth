@@ -12,37 +12,68 @@ const shikiUrl = new URL(
 );
 let highlightHtml = null;
 
-const indent = text =>
-  text
-    .split('\n')
-    .map(line => (line ? `  ${line}` : line))
-    .join('\n');
+const escapeAttr = value => value.replaceAll('"', '&quot;');
 
-/** Removes Lit's comment markers and the template's common indentation from the element's light DOM. */
-function slotContent(target) {
-  const lines = target.innerHTML
-    .replace(/<!--[\s\S]*?-->/g, '')
-    .split('\n')
-    .map(line => line.trimEnd());
-  while (lines.length && !lines[0].trim()) lines.shift();
-  while (lines.length && !lines.at(-1).trim()) lines.pop();
-  const margin = Math.min(
-    ...lines
-      .filter(line => line.trim())
-      .map(line => /^ */.exec(line)[0].length),
-  );
-  return lines.map(line => line.slice(margin)).join('\n');
+const formatAttr = ({ name, value }) =>
+  value === '' ? name : `${name}="${escapeAttr(value)}"`;
+
+// Code area is 846px wide at 13px monospace (~7.8px per character); rounded down
+const MAX_LINE_LENGTH = 100;
+
+/** The collapsed text of a node that has no element children, otherwise null. */
+function textOnly(node) {
+  if ([...node.childNodes].some(child => child.nodeType === Node.ELEMENT_NODE))
+    return null;
+  return node.textContent.replace(/\s+/g, ' ').trim();
 }
 
-/** One attribute stays on the tag line; more are listed one per line. Content goes on its own lines. */
-function formatSnippet(tag, attrs, content) {
-  const open =
-    attrs.length > 1
-      ? `<${tag}\n${attrs.map(attr => `  ${attr}`).join('\n')}\n>`
-      : `<${tag}${attrs.length ? ` ${attrs[0]}` : ''}>`;
-  return content
-    ? `${open}\n${indent(content)}\n</${tag}>`
-    : `${open}</${tag}>`;
+/**
+ * One attribute stays on the tag line; more are listed one per line.
+ * Text-only content shares the line when there is at most one attribute and it fits.
+ */
+function formatElement(tag, attrs, children, depth, text = null) {
+  const pad = '  '.repeat(depth),
+    open =
+      attrs.length > 1
+        ? [`${pad}<${tag}`, ...attrs.map(attr => `${pad}  ${attr}`), `${pad}>`]
+        : [`${pad}<${tag}${attrs.length ? ` ${attrs[0]}` : ''}>`];
+  if (!children.length) {
+    open[open.length - 1] += `</${tag}>`;
+    return open;
+  }
+  if (text && attrs.length <= 1) {
+    const line = `${open[0]}${text}</${tag}>`;
+    if (line.length <= MAX_LINE_LENGTH) return [line];
+  }
+  return [...open, ...children, `${pad}</${tag}>`];
+}
+
+/** Serializes the authored markup of a node's children, one tag or text run per line. */
+function formatChildren(node, depth) {
+  const lines = [];
+  for (const child of node.childNodes) {
+    if (child.nodeType === Node.TEXT_NODE) {
+      const text = child.textContent.replace(/\s+/g, ' ').trim();
+      if (text) lines.push(`${'  '.repeat(depth)}${text}`);
+    } else if (child.nodeType === Node.ELEMENT_NODE) {
+      lines.push(
+        ...formatElement(
+          child.localName,
+          [...child.attributes].map(formatAttr),
+          formatChildren(child, depth + 1),
+          depth,
+          textOnly(child),
+        ),
+      );
+    }
+  }
+  return lines;
+}
+
+/** The preview's authored markup (the page keeps a copy in a `<template>`, so reflected attributes don't leak in). */
+function sourceRoot(section, targetId) {
+  const source = section.querySelector('.snippet-source');
+  return source?.content.getElementById(targetId) ?? null;
 }
 
 /** @param {HTMLElement} target */
@@ -68,10 +99,24 @@ function buildSnippet(target) {
     if (!value || value === defaultValue) continue;
     if (kind === 'css-var') styles.push(`${prop}: var(${value})`);
     else if (kind === 'css-text') styles.push(`${prop}: ${value}`);
-    else attrs.push(`${prop}="${value.replaceAll('"', '&quot;')}"`);
+    else attrs.push(`${prop}="${escapeAttr(value)}"`);
   }
 
-  const markup = formatSnippet(tag, attrs, slotContent(target)),
+  const root = sourceRoot(section, target.id),
+    authored = root
+      ? [...root.attributes].filter(({ name }) => name !== 'id').map(formatAttr)
+      : [],
+    authoredNames = new Set(authored.map(attr => attr.split('=')[0])),
+    markup = formatElement(
+      tag,
+      [
+        ...authored,
+        ...attrs.filter(attr => !authoredNames.has(attr.split('=')[0])),
+      ],
+      root ? formatChildren(root, 1) : [],
+      0,
+      root ? textOnly(root) : null,
+    ).join('\n'),
     code = styles.length
       ? `<style>\n  ${tag} {\n${styles.map(rule => `    ${rule};`).join('\n')}\n  }\n</style>\n\n${markup}`
       : markup,
@@ -155,16 +200,6 @@ document.addEventListener('click', event => {
   const colored = toggle.getAttribute('aria-pressed') !== 'true';
   toggle.setAttribute('aria-pressed', String(colored));
   toggle.closest('.canvas')?.classList.toggle('canvas--colored', colored);
-});
-
-// Open the dialog preview from its explicit trigger button in docs canvas.
-document.querySelectorAll('[data-dialog-open]').forEach(button => {
-  button.addEventListener('click', () => {
-    const dialog = document.getElementById(
-      button.getAttribute('data-dialog-open'),
-    );
-    dialog?.open?.();
-  });
 });
 
 // Build initial snippets for all previews on page load
