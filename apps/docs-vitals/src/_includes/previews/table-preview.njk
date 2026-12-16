@@ -1,0 +1,24 @@
+{% macro render(previewId) %}
+  <div style="width: 100%">
+    <mh-table id="{{ previewId }}" caption="Team members">
+      <mh-table-header-cell slot="header">Name</mh-table-header-cell>
+      <mh-table-header-cell slot="header">Status</mh-table-header-cell>
+      <mh-table-header-cell slot="header">Role</mh-table-header-cell>
+      <mh-table-row value="alice">
+        <mh-table-cell>Alice Dupont</mh-table-cell>
+        <mh-table-cell>Active</mh-table-cell>
+        <mh-table-cell>Admin</mh-table-cell>
+      </mh-table-row>
+      <mh-table-row value="bob">
+        <mh-table-cell>Bob Martin</mh-table-cell>
+        <mh-table-cell>Inactive</mh-table-cell>
+        <mh-table-cell>User</mh-table-cell>
+      </mh-table-row>
+      <mh-table-row value="carol" disabled>
+        <mh-table-cell>Carol Peeters</mh-table-cell>
+        <mh-table-cell>Active</mh-table-cell>
+        <mh-table-cell>Editor</mh-table-cell>
+      </mh-table-row>
+    </mh-table>
+  </div>
+{% endmacro %}

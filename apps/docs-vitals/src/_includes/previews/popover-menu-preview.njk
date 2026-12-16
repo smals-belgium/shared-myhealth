@@ -1,0 +1,13 @@
+{% macro render(previewId) %}
+  <mh-icon-button
+    name="more_vert"
+    label="Open menu"
+    popovertarget="{{ previewId }}"
+  ></mh-icon-button>
+
+  <mh-popover-menu id="{{ previewId }}" label="Item actions">
+    <mh-button>Edit</mh-button>
+    <mh-a href="#">Delete</mh-a>
+    <mh-a disabled>Disabled</mh-a>
+  </mh-popover-menu>
+{% endmacro %}

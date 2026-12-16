@@ -1,0 +1,15 @@
+{% macro render(previewId) %}
+  <div style="width: 100%; max-width: 20rem">
+    <mh-select
+      id="{{ previewId }}"
+      name="gender"
+      placeholder="Choose one"
+      hint="A hint"
+    >
+      Gender
+      <mh-option value="f">I'm a lady</mh-option>
+      <mh-option value="m">I'm a gentleman</mh-option>
+      <mh-option value="x" disabled>I don't know</mh-option>
+    </mh-select>
+  </div>
+{% endmacro %}

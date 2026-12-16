@@ -1,0 +1,18 @@
+{% macro render(previewId) %}
+  <div style="width: 100%">
+    <mh-tab-group id="{{ previewId }}">
+      <mh-tab label="Account">
+        <p>Manage your account details here.</p>
+      </mh-tab>
+      <mh-tab label="Notifications">
+        <p>Manage your notification preferences here.</p>
+      </mh-tab>
+      <mh-tab label="Archived" disabled>
+        <p>Archived content.</p>
+      </mh-tab>
+      <mh-tab label="Privacy">
+        <p>Manage your privacy settings here.</p>
+      </mh-tab>
+    </mh-tab-group>
+  </div>
+{% endmacro %}

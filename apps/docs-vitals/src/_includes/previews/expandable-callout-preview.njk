@@ -1,0 +1,7 @@
+{% macro render(previewId) %}
+  <mh-expandable-callout id="{{ previewId }}" open>
+    <span slot="title">Expandable callout title</span>
+    Click the title or the chevron to expand and collapse this callout.
+    <mh-button slot="actions" mh-callout-close>Mark as read</mh-button>
+  </mh-expandable-callout>
+{% endmacro %}
