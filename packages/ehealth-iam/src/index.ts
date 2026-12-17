@@ -12,6 +12,7 @@ export * from './claims/locale-claim.js';
 export * from './claims/mandated-profile-claim.js';
 export * from './claims/may-act-claim.js';
 export * from './claims/organization-claim.js';
+export * from './claims/specialist-claim.js';
 export * from './claims/user-profile-claim.js';
 
 export * from './std-models/oidc-authorize-query-params.js';

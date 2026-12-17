@@ -233,9 +233,9 @@ function constFunctionsToFunctions(markdown) {
 /** Escapes backslashes first, then pipes, so the result is a valid table cell. */
 const escapeCell = text => text.replace(/\\/g, '\\\\').replace(/\|/g, '\\|');
 
-const MAPPED = /^(Pick|Omit|Required|Partial)$/;
+const MAPPED = /^(Pick|Omit|Required|Partial|OneOf|NoneOf|NoneOrOneOf)$/;
 
-/** Intersections built with Pick/Omit/Required/Partial; Record is left alone. */
+/** Intersections built with Pick/Omit/Required/Partial/OneOf; Record is left alone. */
 function isComposedType(node) {
   let intersection = false;
   let mapped = false;
@@ -302,12 +302,29 @@ function resolveComposedTypes(markdown, program) {
         const description = (
           own ? docs : docs.split(/(?<=[.!?])\s+(?=[A-Z])/)[0]
         ).replace(/\s*\n\s*/g, ' ');
-        return `| \`${property.name}${optional ? '?' : ''}\` | \`${escapeCell(text)}\` | ${origin ? `\`${origin}\`` : ''} | ${escapeCell(description)} |`;
+        return {
+          property: `\`${property.name}${optional ? '?' : ''}\``,
+          type: `\`${escapeCell(text)}\``,
+          from: origin ? `\`${origin}\`` : '',
+          description: escapeCell(description),
+        };
       })
-      .sort();
+      .sort((a, b) => a.property.localeCompare(b.property));
     if (!rows.length) continue;
 
-    const table = `#### Properties\n\n| Property | Type | From | Description |\n| --- | --- | --- | --- |\n${rows.join('\n')}\n\n`;
+    // The "From" column is only useful when some property is inherited.
+    const columns = [
+      ['Property', 'property'],
+      ['Type', 'type'],
+      ...(rows.some(row => row.from) ? [['From', 'from']] : []),
+      ['Description', 'description'],
+    ];
+    const line = cells => `| ${cells.join(' | ')} |`;
+    const table = `#### Properties\n\n${[
+      line(columns.map(([title]) => title)),
+      line(columns.map(() => '---')),
+      ...rows.map(row => line(columns.map(([, key]) => row[key]))),
+    ].join('\n')}\n\n`;
     const start = result.indexOf(match);
     const rest = result.slice(start + match.length);
     const end = rest.search(/^\*\*\*$|^## |(?![\s\S])/m);
